@@ -1,9 +1,13 @@
-/* 인터넷이 되면 늘 새 것을 받고, 끊기면 마지막에 받은 화면을 연다. 여행 내용(Supabase)은 여기 담지 않는다 */
-const C='jaturi-trip-1',FONT=/^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
+/* 새 화면을 먼저 받아 보되, 2초 안에 답이 없으면 마지막에 받은 화면을 먼저 연다. 늦게 온 새 화면은 다음에 열 때 쓴다. 여행 내용(Supabase)은 여기 담지 않는다 */
+const C='jaturi-trip-1',WAIT=2000;
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','manifest.webmanifest','icon-192.png'])))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(k=>k.startsWith('jaturi-trip-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
-  const r=e.request,own=r.url.startsWith(self.registration.scope);if(r.method!=='GET'||!own&&!FONT.test(r.url))return;
-  e.respondWith((async()=>{const c=await caches.open(C),key=r.mode==='navigate'?'./':r;
-    if(!own){const h=await c.match(key);if(h)return h}
-    try{const x=await fetch(r,own?{cache:'no-cache'}:{});if(x.ok||x.type==='opaque')c.put(key,x.clone());return x}catch(err){const h=await c.match(key);if(h)return h;throw err}})())});
+  const r=e.request;if(r.method!=='GET'||!r.url.startsWith(self.registration.scope))return;
+  const key=r.mode==='navigate'?'./':r,net=caches.open(C).then(async c=>{const x=await fetch(r,{cache:'no-cache'});if(x.ok)await c.put(key,x.clone());return x});
+  e.waitUntil(net.catch(()=>{}));
+  e.respondWith((async()=>{const old=()=>caches.open(C).then(c=>c.match(key));
+    try{const x=await Promise.race([net,new Promise(f=>setTimeout(f,WAIT))]);if(x&&x.status<500)return x;return await old()||x||await net}catch(err){const h=await old();if(h)return h;throw err}})())});
+/* 출발 알림 */
+self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch(x){}e.waitUntil(self.registration.showNotification(d.title||'가족 여행',{body:d.body||'',tag:d.tag||'trip',icon:'icon-192.png'}))});
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{const w=l.find(c=>c.url.startsWith(self.registration.scope));return w?w.focus():self.clients.openWindow('./')}))});
