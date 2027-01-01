@@ -120,7 +120,7 @@ input.qa{font-size:40px!important;font-weight:700;min-height:72px!important;text
 .gx{background:var(--card);border-radius:24px;padding:15px 16px}.gx h3{font-size:17px;font-weight:600;margin:0}.gx li{padding-top:8px;font-size:16px}.gu{background:var(--warm)}.gu h3{color:var(--gold)}.gp{padding-top:12px}.gp+.gp{margin-top:12px;border-top:.5px solid var(--line)}.gp small,.gp span{display:block;font-size:15px;color:var(--mute)}.gp b{display:block;font-size:23px;line-height:1.4}
 .gr{background:var(--card);border-radius:24px;padding:0 16px}.gr summary{min-height:50px;display:flex;align-items:center;cursor:pointer;list-style:none}.gr a,.gr span{display:flex;align-items:center;min-height:46px;border-top:.5px solid var(--line);font-size:16px}.gr a{color:var(--link);text-decoration:none}.gr .note{padding-bottom:14px}
 /* 노선도: 그림은 어두운 모드에서도 밝은 바탕에 둔다 */
-.rf{grid-template-columns:minmax(0,1fr)}.rf .row,.rf .sg{margin:0}#rt .rf{display:grid;gap:14px}#rt .rf>.row{display:none}.rv{position:relative}.rp{height:min(54dvh,520px);overflow:auto;border-radius:24px;background:#fff;touch-action:pan-x pan-y;overscroll-behavior:contain}#rt .rp{height:min(56dvh,600px)}.rp svg{display:block;max-width:none;height:auto}.rk{font:600 21px var(--f);fill:#1c1c1e;paint-order:stroke;stroke:#fff;stroke-width:5px}.ru{fill:#d70015}.rj{font:400 16px var(--f);fill:#5b5b60;paint-order:stroke;stroke:#fff;stroke-width:4px}.rn{font:400 18px var(--f);fill:#1c1c1e}.rc{font:600 18px var(--f);fill:#d70015}.rw{font:600 21px var(--f);fill:#fff}.rx{font:400 17px var(--f);fill:#fff}
+.rf{grid-template-columns:minmax(0,1fr)}.rf .row,.rf .sg{margin:0}#rt .rf{display:grid;gap:14px}#rt .rf>.row{display:none}.rv{position:relative}.rp{height:min(54dvh,520px);overflow:auto;border-radius:24px;background:#fff;touch-action:pan-x pan-y;overscroll-behavior:contain}#rt .rp{height:min(56dvh,600px)}.rp svg{display:block;max-width:none;height:auto}.rk{font:600 21px var(--f);fill:#1c1c1e;paint-order:stroke;stroke:#fff;stroke-width:5px}.ru{fill:#d70015}.rj{font:400 16px var(--f);fill:#5b5b60;paint-order:stroke;stroke:#fff;stroke-width:4px}.bw{font:600 18px var(--f);fill:#fff}.rn{font:400 18px var(--f);fill:#1c1c1e}.rc{font:600 18px var(--f);fill:#d70015}.rw{font:600 21px var(--f);fill:#fff}.rx{font:400 17px var(--f);fill:#fff}
 .rzb{position:absolute;right:10px;bottom:10px;display:grid;border-radius:23px;background:#ffffffd9;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 3px 14px #0003}.rzb button{width:46px;height:46px;font-size:25px;font-weight:300;text-align:center;color:#1c1c1e}
 .rl{background:var(--card);border-radius:24px;padding:0 16px}.rl li{display:flex;gap:12px;align-items:center;padding:11px 0}.rl li+li{border-top:.5px solid var(--line)}.rl li div{flex:1}.rl b,.rl small{display:block}.rl small{color:var(--mute);font-size:14px}.rl b span{font-weight:400}.rb{flex:none;min-width:36px;height:36px;padding:0 6px;border-radius:18px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:15px}.rs{background:var(--tint);color:#fff}.rg{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.rg li:nth-child(2){border-top:0}
 .wy{padding:16px 16px 6px}.wy h3{font-size:18px;margin:0}.wy .rl{padding:0;background:none;border-radius:0}.wy .fr{padding:8px 0}.rf>.fr{padding:0}
@@ -630,21 +630,37 @@ function fujiSvg(on){
   <path d="M235 1046V1165" fill="none" stroke="#1c1c1e" stroke-width="5" stroke-dasharray="3 10" stroke-linecap="round"/><path d="M235 1180V1310" stroke="#ff3b30" stroke-width="12"/>
   ${t(205,1115,'걸어서 약 15분','rn','end')}${dot(1180,1)}${t(268,1179,'후지산 파노라마 로프웨이','rk')}${ja(268,1201,'遊覧船・ロープウェイ入口')}
   ${t(205,1240,'레드라인 버스','rk','end')}<text x="205" y="1260" class="rj" text-anchor="end" lang="ja">レッドライン</text>${t(205,1284,'약 20분','rn','end')}${dot(1310,1)}${t(268,1309,'오이시공원','rk')}${ja(268,1331,'大石公園・河口湖自然生活館')}${t(300,1374,'돌아올 때는 공원에서 가와구치코역까지 버스로 약 27분','rn','middle')}</svg>`}
+/* 고속버스 구간: rt의 네 번째 값이 'B'면 전철이 아니라 신주쿠~가와구치코 고속버스다 */
+const BSN={新宿:['바스타 신주쿠','バスタ新宿'],下吉田:['주오도 시모요시다','中央道下吉田'],河口湖:['가와구치코역','河口湖駅']},busd=t=>t.plan.some(x=>(x.rt||[]).some(r=>r[0]==='F'&&r[3]==='B')),BY={新宿:130,下吉田:560,河口湖:740};
+function busSvg(on){
+  const t=(x,y,s,c='rn',a='start')=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${s}</text>`,ja=(x,y,s,a='start')=>`<text x="${x}" y="${y}" class="rj" text-anchor="${a}" lang="ja">${s}</text>`,ln=(d,c,w=14)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`,wk=(a,b)=>`<path d="M215 ${a}V${b}" fill="none" stroke="#1c1c1e" stroke-width="5" stroke-dasharray="3 10" stroke-linecap="round"/>`,dot=(y,u)=>`<circle cx="215" cy="${y}" r="${u?14:10}" fill="#fff" stroke="${u?'#ff3b30':'#1c1c1e'}" stroke-width="${u?6:4}"/>`,st=(y,k,j,u,z=0)=>dot(y,u)+t(246,y-1+z,k,'rk')+ja(246,y+21+z,j),L=(y,a,b,c)=>t(188,y,a,'rk','end')+(b?ja(188,y+20,b,'end'):'')+t(188,y+44,c,'rn','end'),O=s=>on.includes(s);
+  return `<svg viewBox="0 0 600 1230" role="img" aria-label="신주쿠에서 고속버스로 후지산 가와구치코까지 다녀오는 길">
+  <rect x="20" y="10" width="560" height="62" rx="18" fill="#14402c"/>${t(300,49,'고속버스로 다녀오는 길 高速バス','rw','middle')}
+  ${ln('M215 130V330','#7b4fa3')}${ln('M215 560V740','#1b8a97')}${ln('M232 740H520Q545 740 545 715V155Q545 130 520 130H232','#7b4fa3',9)}
+  ${st(130,'바스타 신주쿠','バスタ新宿',O('新宿'),32)}${L(225,'고속버스','高速バス','약 1시간 35분')}
+  ${st(330,'주오도 시모요시다','中央道下吉田',O('下吉田'))}${wk(346,426)}${t(188,390,'걸어서 약 20분','rn','end')}
+  ${dot(442,1)}${t(246,441,'후지요시다 혼초 거리','rk')}${ja(246,463,'本町通り')}${wk(458,544)}${t(188,505,'걸어서 약 10분','rn','end')}
+  ${st(560,'시모요시다역','下吉田',O('下吉田'))}${L(630,'후지큐행선 보통','富士急行線','약 15분')}
+  ${st(740,'가와구치코역','河口湖',O('河口湖'),32)}
+  <rect x="385" y="222" width="200" height="82" rx="16" fill="#7b4fa3"/>${t(485,256,'돌아올 때 고속버스','bw','middle')}${t(485,285,'약 1시간 45분','bw','middle')}
+  ${wk(758,886)}${t(188,830,'걸어서 약 15분','rn','end')}${ln('M215 902V1060','#ff3b30',12)}
+  ${dot(902,1)}${t(246,901,'후지산 파노라마 로프웨이','rk')}${ja(246,923,'遊覧船・ロープウェイ入口')}${L(965,'레드라인 버스','レッドライン','약 20분')}
+  ${dot(1060,1)}${t(246,1059,'오이시공원','rk')}${ja(246,1081,'大石公園')}${t(300,1140,'오이시공원에서 가와구치코역까지는','rn','middle')}${t(300,1166,'레드라인 버스로 약 27분이에요','rn','middle')}</svg>`}
 const bdg=l=>`<i class="rb" style="background:${LN[l][2]};color:${LN[l][3]}">${l}</i>`;
 const gdir=(a,b)=>`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(a+'駅')}&destination=${encodeURIComponent(b+'駅')}&travelmode=transit`;
 const FS=[['JC','#f15a22','新宿','高尾','주오선 쾌속 中央線 快速','약 1시간','다카오 방면 高尾方面','신주쿠·도쿄 방면 新宿・東京方面'],['JC','#1f5fb0','高尾','大月','주오본선 보통 中央本線 普通','약 40분','오쓰키·고후 방면 大月・甲府方面','다카오·도쿄 방면 高尾・東京方面'],['FJ','#1b8a97','大月','河口湖','후지큐행선 보통 富士急行線 普通','약 55분','가와구치코 방면 河口湖方面','오쓰키 방면 大月方面']];
 const fi=j=>FJ.findIndex(x=>x[0]===j),fk=j=>FJ[fi(j)]?.[1]||ST[j]?.[0]||j;
-const fleg=(a,b)=>{const i=fi(a),k=fi(b);if(i<0||k<0||i===k)return [];const up=k>i,lo=Math.min(i,k),hi=Math.max(i,k),l=FS.map(s=>{const p=Math.max(lo,fi(s[2])),q=Math.min(hi,fi(s[3]));return p<q&&{s,a:FJ[up?p:q][0],b:FJ[up?q:p][0],m:p===fi(s[2])&&q===fi(s[3])?', '+s[5]:'',d:s[up?6:7]}}).filter(Boolean);return up?l:l.reverse()};
+const fleg=(a,b,c)=>{const i=fi(a),k=fi(b);if(i<0||k<0||i===k)return [];if(c==='B')return [{s:['버스','#7b4fa3',a,b,'주오 고속버스 中央高速バス'],a,b,bus:1,m:[a,b].includes('下吉田')?', 약 1시간 35분':', 약 1시간 45분',d:k>i?'가와구치코 방면 河口湖方面':'신주쿠 방면 新宿方面'}];const up=k>i,lo=Math.min(i,k),hi=Math.max(i,k),l=FS.map(s=>{const p=Math.max(lo,fi(s[2])),q=Math.min(hi,fi(s[3]));return p<q&&{s,a:FJ[up?p:q][0],b:FJ[up?q:p][0],m:p===fi(s[2])&&q===fi(s[3])?', '+s[5]:'',d:s[up?6:7]}}).filter(Boolean);return up?l:l.reverse()};
 const trow=g=>{const a=stn(g.l,g.x[1]),b=stn(g.l,g.x[2]);return `<li>${bdg(g.l)}<div><b>${jn(a[0],a[1])}<br>→ ${jn(b[0],b[1])}</b><small>${J(g.L[0].replace('도큐 ',''))}, ${g.l==='KS'?'약 50~60분':TMN[g.l]?g.n===g.L[4].length-1?TMN[g.l]:'급행이나 각역정차':`${g.n} 정거장`}<br>${g.d}</small></div><a class="lk" href="${E(gdir(a[1],b[1]))}" target="_blank" rel="noopener" aria-label="${a[0]}에서 ${b[0]}까지 지금 시각표 보기">시각</a></li>`};
-const frow=x=>`<li><i class="rb" style="background:${x.s[1]};color:#fff">${x.s[0]}</i><div><b>${jn(fk(x.a),x.a)}<br>→ ${jn(fk(x.b),x.b)}</b><small>${J(x.s[4]+x.m)}<br>${x.d}</small></div><a class="lk" href="${E(gdir(x.a,x.b))}" target="_blank" rel="noopener" aria-label="${fk(x.a)}에서 ${fk(x.b)}까지 지금 시각표 보기">시각</a></li>`;
+const frow=x=>{const [a,b]=x.bus?[BSN[x.a],BSN[x.b]]:[[fk(x.a),x.a],[fk(x.b),x.b]];return `<li><i class="rb" style="background:${x.s[1]};color:#fff">${x.s[0]}</i><div><b>${jn(a[0],a[1])}<br>→ ${jn(b[0],b[1])}</b><small>${J(x.s[4]+x.m)}<br>${x.d}</small></div><a class="lk" href="${E(x.bus?gto(a[1],b[1]):gdir(x.a,x.b))}" target="_blank" rel="noopener" aria-label="${a[0]}에서 ${b[0]}까지 지금 시각표 보기">시각</a></li>`};
 const frt=f=>`${f?.ps?f.y?`한 사람 ${num(f.y)}엔, 네 사람 ${num(f.y*4)}엔 (${f.ps})`:`${f.ps}로 타요`:f?`한 사람 ${fyen(f)}, 네 사람 ${f.max?'최대 ':f.ap?'약 ':''}${num(f.y*4)}엔`:fyen(f)}`;
-const wl=w=>`${w.R.length?`<ul class="rl">${w.R.map(x=>x[0]==='F'?fleg(x[1],x[2]).map(frow).join(''):trow(leg(x))).join('')}</ul>`:''}<p class="fr">교통비 ${E(frt(w.f))}${w.f?.p?.length>1?`<small>${w.f.p.map(p=>`${p.o} ${num(p.y)}엔`).join(' + ')}</small>`:''}</p>`;
+const wl=w=>`${w.R.length?`<ul class="rl">${w.R.map(x=>x[0]==='F'?fleg(x[1],x[2],x[3]).map(frow).join(''):trow(leg(x))).join('')}</ul>`:''}<p class="fr">교통비 ${E(frt(w.f))}${w.f?.p?.length>1?`<small>${w.f.p.map(p=>`${p.o} ${num(p.y)}엔`).join(' + ')}</small>`:''}</p>`;
 function rail(el){
-  const t=T(),it=ri&&t.plan.find(x=>x.id===ri),F=rm==='F',sv=rm==='S'&&!it,V=sv?visit(t):null,R=sv?[]:rts(t),legs=sv?V.legs:R.map(leg).filter(Boolean),fr=R.find(x=>x[0]==='F'),W=it?[{x:it,...trip1(t,it)}].map(w=>({...w,f:cost(it,w.R)})):!sv&&rd>=0?dayway(t,rd):[],fm=!!W[0]?.from&&!!it,st=it&&(!R.length||fm)?near(it):'',fl=it?(fr?fleg(fr[1],fr[2]):[]):fleg('新宿','河口湖'),fon=st&&!fm?[st]:it&&fr?[fr[1],fr[2],...fl.map(x=>x.a)]:['新宿','高尾','大月','下吉田','河口湖'],dl=el===$('dlg'),has=t.days.map((_,i)=>dayway(t,i).length?i:-1).filter(i=>i>=0),dsu=it?null:daysum(W);
+  const t=T(),it=ri&&t.plan.find(x=>x.id===ri),F=rm==='F',sv=rm==='S'&&!it,V=sv?visit(t):null,R=sv?[]:rts(t),legs=sv?V.legs:R.map(leg).filter(Boolean),fr=R.find(x=>x[0]==='F'),W=it?[{x:it,...trip1(t,it)}].map(w=>({...w,f:cost(it,w.R)})):!sv&&rd>=0?dayway(t,rd):[],fm=!!W[0]?.from&&!!it,st=it&&(!R.length||fm)?near(it):'',bs=busd(t),fl=it?(fr?fleg(fr[1],fr[2],fr[3]):[]):bs?t.plan.filter(x=>x.rt?.some(r=>r[0]==='F')).sort((a,b)=>a.at<b.at?-1:1).flatMap(x=>x.rt.filter(r=>r[0]==='F').flatMap(r=>fleg(r[1],r[2],r[3]))):fleg('新宿','河口湖'),fon=st&&!fm?[st]:it&&fr?[fr[1],fr[2],...fl.map(x=>x.a)]:['新宿','高尾','大月','下吉田','河口湖'],dl=el===$('dlg'),has=t.days.map((_,i)=>dayway(t,i).length?i:-1).filter(i=>i>=0),dsu=it?null:daysum(W);
   el.innerHTML=`<${dl?'form method="dialog"':'div'} class="rf"><div class="row"><h2 ${dl?'id="dh"':''}>${it?J(it.t):'노선도'}</h2>${dl?'<button type="button" class="lk" data-x>닫기</button>':''}</div>${it?'':`<div class="sg"><button type="button" data-rm="T" aria-pressed="${!F&&!sv}">도쿄</button><button type="button" data-rm="F" aria-pressed="${F}">후지산 가는 길</button><button type="button" data-rm="S" aria-pressed="${sv}">역 도장</button></div>`}
   ${!it&&!F&&!sv&&has.length?`<div class="chips" id="rc"><button type="button" data-rd="-1" aria-pressed="${rd<0}">전체</button>${has.map(i=>`<button type="button" data-rd="${i}" aria-pressed="${rd===i}">${i+1}일차${t.start?`<small>${md(dt(t,i))}</small>`:''}</button>`).join('')}</div>`:''}
-  <div class="rv"><div class="rp" id="rp" tabindex="0" aria-label="노선도, 밀어서 움직이기">${F?fujiSvg(fon):tokyoSvg(legs,fm?'':st,sv&&V.on)}</div><div class="rzb"><button type="button" data-rz="1.35" aria-label="크게">+</button><button type="button" data-rz="0.74" aria-label="작게">−</button></div></div>
-  ${sv?stbook(t,V):st?`<ul class="rl"><li><i class="rb rs">역</i><div><small>가까운 역</small><b>${jn(fk(st),st)}</b></div><a class="lk" href="${E(gto('',it.gd?.[1]||it.q||st+'駅'))}" target="_blank" rel="noopener" aria-label="지금 있는 곳에서 길찾기">여기서 길찾기</a></li></ul>${fm?`<h3>앞 일정에서 오는 길</h3>${wl(W[0])}`:it&&W[0].f?`<p class="fr">${E(frt(W[0].f))}</p>`:''}`:it?wl(W[0]):F?`${fl.length?`<ul class="rl">${fl.map(frow).join('')}</ul>`:''}<p class="note">${it?'':'신주쿠에서 가와구치코까지 약 2시간 30분~3시간, 편도 약 2,580엔이에요. '}예매 없이 교통카드로 타세요. 特急이라고 적힌 열차는 표를 따로 사야 하니 타지 마세요.</p>`
+  <div class="rv"><div class="rp" id="rp" tabindex="0" aria-label="노선도, 밀어서 움직이기">${F?(bs?busSvg:fujiSvg)(fon):tokyoSvg(legs,fm?'':st,sv&&V.on)}</div><div class="rzb"><button type="button" data-rz="1.35" aria-label="크게">+</button><button type="button" data-rz="0.74" aria-label="작게">−</button></div></div>
+  ${sv?stbook(t,V):st?`<ul class="rl"><li><i class="rb rs">역</i><div><small>가까운 역</small><b>${jn(fk(st),st)}</b></div><a class="lk" href="${E(gto('',it.gd?.[1]||it.q||st+'駅'))}" target="_blank" rel="noopener" aria-label="지금 있는 곳에서 길찾기">여기서 길찾기</a></li></ul>${fm?`<h3>앞 일정에서 오는 길</h3>${wl(W[0])}`:it&&W[0].f?`<p class="fr">${E(frt(W[0].f))}</p>`:''}`:it?wl(W[0]):F?`${fl.length?`<ul class="rl">${fl.map(frow).join('')}</ul>`:''}<p class="note">${bs?'고속버스는 한 사람 편도 2,200엔 안팎이고, 자리를 미리 예매해야 해요. 예매 사이트는 준비물 탭의 ‘예약 표’에 있어요.':`${it?'':'신주쿠에서 가와구치코까지 약 2시간 30분~3시간, 편도 약 2,580엔이에요. '}예매 없이 교통카드로 타세요. 特急이라고 적힌 열차는 표를 따로 사야 하니 타지 마세요.`}</p>`
   :W.length?`${dsu?`<p class="fr">이날 교통비 ${E(frt(dsu))}</p>`:''}${W.map(w=>`<section class="wy"><h3>${J(w.x.t)}</h3>${w.from?'<small>앞 일정에서 오는 길</small>':''}${wl(w)}</section>`).join('')}${R.some(x=>x[0]==='F')?'<button type="button" class="btn" data-rm="F">후지산 가는 길 노선도 보기</button>':''}`
   :`<ul class="rl rg">${Object.keys(LN).map(l=>`<li>${bdg(l)}<div><b>${LN[l][0]}</b><small lang="ja">${LN[l][1]}</small></div></li>`).join('')}</ul>`}
   <p class="note">보기 쉽게 직접 그린 약도라 거리와 방향은 실제와 달라요. 주요 노선만 넣었고, 타기 전에 ‘시각’이나 역 안내에서 운행을 확인하세요. 교통비는 어른이 교통카드로 탈 때 값이고, 2026년 12월에 확인했어요.</p></${dl?'form':'div'}>`;
@@ -653,7 +669,7 @@ function rail(el){
   else rz=1324;
   s.style.width=rz+'px';if(!F&&!pts.length){p.scrollLeft=rz*.6-p.clientWidth/2;p.scrollTop=rz*.3}
   if(it&&!F&&legs.length){const v=pts.map(n=>ST[n]),k=rz/1980,g=i=>v.map(q=>q[i]),w=i=>(Math.max(...g(i))-Math.min(...g(i)))*k;if(w(1)>p.clientWidth-90)p.scrollLeft=(v[0][1]+330)*k-p.clientWidth/2;if(w(2)>p.clientHeight-90)p.scrollTop=(v[0][2]+20)*k-p.clientHeight/2}
-  if(F&&it){const k=rz/600,y=FJ[fi(fon[0])][2];p.scrollTop=fr&&fi(fr[1])>fi(fr[2])?(y+130)*k-p.clientHeight:(y-130)*k}
+  if(F&&it){const k=rz/600,y=bs?BY[fon[0]]||130:FJ[fi(fon[0])][2];p.scrollTop=!bs&&fr&&fi(fr[1])>fi(fr[2])?(y+130)*k-p.clientHeight:(y-130)*k}
   const c=$('rc')?.querySelector('[aria-pressed=true]');if(c)c.parentNode.scrollLeft=c.offsetLeft-c.parentNode.offsetLeft-90;
   let d0=0,z0=0;const ds=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
   p.ontouchstart=e=>{if(e.touches.length===2){d0=ds(e);z0=rz}};p.ontouchmove=e=>{if(e.touches.length===2&&d0){e.preventDefault();zoom(z0*ds(e)/d0/rz)}};p.ontouchend=()=>{d0=0}}
@@ -788,6 +804,9 @@ KITTE 마루노우치|KITTE丸の内|킷테 마루노우치
 하치코 동상|ハチ公像|하치코조
 규카츠 모토무라 시부야|牛かつもと村 渋谷|규카쓰 모토무라 시부야
 후지요시다|富士吉田|
+주오도 시모요시다|中央道下吉田|
+주오 고속버스|中央高速バス|주오 고소쿠 바스
+바스타 신주쿠|バスタ新宿|
 후지요시다 혼초 거리|富士吉田 本町通り|후지요시다 혼초도리
 가와구치코 후지산 파노라마 로프웨이|河口湖 富士山パノラマロープウェイ|가와구치코 후지산 파노라마 로푸웨이
 오이시공원|大石公園|오이시 코엔
@@ -845,7 +864,7 @@ const FX={'押上新宿':328};
 const km=x=>{const a=LN[x[0]][4].indexOf(x[1]),b=LN[x[0]][4].indexOf(x[2]),d=Math.abs(KM[x[0]][a]-KM[x[0]][b]);return x[0]==='JY'?Math.min(d,34.5-d):d};
 function fare(R){
   const P=[];for(const x of R){const o=OP[x[0]],l=P.at(-1);l&&l.o===o&&o!=='JR·후지큐행선'?l.r.push(x):P.push({o,r:[x]})}
-  let sum=0,ap=false;for(const p of P){const x=p.r[0];if(x[0]==='F')p.y=FF[x[1]+x[2]]||FF[x[2]+x[1]],ap=ap||p.y!==2569;else if(x[0]==='KS')p.y=['押上空港第2ビル','空港第2ビル押上'].includes(x[1]+x[2])?1194:0;else if(TMN[x[0]])p.y=p.r.reduce((s,x)=>s+(HF[x[1]+x[2]]||HF[x[2]+x[1]]||NaN),0);else{const d=p.r.reduce((s,x)=>s+km(x),0);p.y=BAND[p.o]?.find(b=>d<=b[0])?.[1];if(p.o==='JR'&&p.y!==199&&p.y!==528)ap=true}if(!p.y)return null;sum+=p.y}
+  let sum=0,ap=false;for(const p of P){const x=p.r[0];if(x[3]==='B')p.y=2200,p.o='고속버스';else if(x[0]==='F')p.y=FF[x[1]+x[2]]||FF[x[2]+x[1]],ap=ap||p.y!==2569;else if(x[0]==='KS')p.y=['押上空港第2ビル','空港第2ビル押上'].includes(x[1]+x[2])?1194:0;else if(TMN[x[0]])p.y=p.r.reduce((s,x)=>s+(HF[x[1]+x[2]]||HF[x[2]+x[1]]||NaN),0);else{const d=p.r.reduce((s,x)=>s+km(x),0);p.y=BAND[p.o]?.find(b=>d<=b[0])?.[1];if(p.o==='JR'&&p.y!==199&&p.y!==528)ap=true}if(!p.y)return null;sum+=p.y}
   const i=P.findIndex((p,i)=>P[i+1]&&[p.o,P[i+1].o].sort().join()==='도영,도쿄메트로');if(i>=0){const a=P[i],b=P[i+1],u=a.r[0][1],v=b.r.at(-1)[2],f=FX[u+v]||FX[v+u];sum-=a.y+b.y;const y=f||a.y+b.y-70;sum+=y;P.splice(i,2,{o:'도쿄메트로와 도영',y});if(!f&&!(a.y===178&&b.y===178))ap=true}
   return {y:sum,ap,p:P}}
 /* 역 이름 찾기: 글에 마지막으로 나오는 역 */
@@ -953,11 +972,11 @@ function edit(t,v){
 const PF={Z押上6:'주로 1번',Z渋谷5:'2번',Z九段下5:'4번',Z九段下6:'3번',Z大手町6:'7번',Z大手町5:'8번',S九段下6:'5번',S九段下5:'6번',S新宿5:'5번',C表参道6:'1번',M大手町5:'2번',M大手町6:'1번',A押上5:'주로 1번',A東銀座5:'1번',A東銀座6:'2번',A浅草5:'1번',A浅草6:'2번',G上野5:'2번',G上野6:'1번',TY渋谷5:'3·4번',TY自由が丘5:'3·4번',TY自由が丘6:'5·6번',TY中目黒5:'1번',TY中目黒6:'4번',JY池袋5:'7·8번',JY池袋6:'5·6번',KS押上6:'주로 4번'};
 const ja1=s=>(s.match(/[぀-ヿ㐀-鿿].*$/)||[''])[0],ko1=s=>s.replace(ja1(s),'').trim();
 function autog(R){const o=[];let end='';
-  for(const r of R){const L=r[0]==='F'?fleg(r[1],r[2]).map(v=>({a:[fk(v.a),v.a],b:[fk(v.b),v.b],n:ko1(v.s[4]),j:ja1(v.s[4]),d:v.d,c:v.m.replace(', ','')})):[leg(r)].filter(Boolean).map(g=>({a:stn(g.l,g.x[1]),b:stn(g.l,g.x[2]),n:g.L[0],j:g.L[1],d:g.d,c:g.l==='KS'?'약 50~60분':g.n+' 정거장',p:PF[g.l+g.x[1]+(g.d===g.L[5]?5:6)]}));
-    for(const v of L){o.push(o.length?[`${v.a[0]}역에서 내려 ${v.n} 표지를 따라 갈아타요.`,v.j]:[`${v.a[0]}역 개찰구에서 교통카드를 찍고 들어가요.`,'改札','가이사쓰','개찰구']);
+  for(const r of R){const L=r[0]==='F'?fleg(r[1],r[2],r[3]).map(v=>({a:[fk(v.a),v.a],b:[fk(v.b),v.b],n:ko1(v.s[4]),j:ja1(v.s[4]),d:v.d,c:v.m.replace(', ','')})):[leg(r)].filter(Boolean).map(g=>({a:stn(g.l,g.x[1]),b:stn(g.l,g.x[2]),n:g.L[0],j:g.L[1],d:g.d,c:g.l==='KS'?'약 50~60분':g.n+' 정거장',p:PF[g.l+g.x[1]+(g.d===g.L[5]?5:6)]}));
+    if(r[3]==='B'){const v=L[0],a=BSN[v.a],b=BSN[v.b];o.push([`${a[0]}에서 고속버스 표를 보여 주고 타요.`,a[1]],[`${b[0]}에서 내려요. ${v.c}이에요.`,b[1]]);end='';continue}for(const v of L){o.push(o.length?[`${v.a[0]}역에서 내려 ${v.n} 표지를 따라 갈아타요.`,v.j]:[`${v.a[0]}역 개찰구에서 교통카드를 찍고 들어가요.`,'改札','가이사쓰','개찰구']);
       o.push([`${v.p?v.p+' 승강장에서 ':''}${v.n} ${ko1(v.d)} 열차를 타고 ${v.c?v.c+' 가서 ':''}${v.b[0]}역에서 내려요.`,v.j+' '+ja1(v.d),'',v.n+' '+ko1(v.d)]);end=v.b}}
   if(end)o.push([`${end[0]}역에서 출구 표지를 따라 교통카드를 찍고 나와요.`,'出口','데구치','출구']);return o}
-O.guide=a=>{const t=T(),x=t.plan.find(x=>x.id===a);if(!x)return;const w=trip1(t,x),f=cost(x,w.R),G=x.gu?.k===x.t?x.gu:null,g=G||{s:t.cur==='JPY'?autog(w.R):[]},R=w.from?[]:w.R,z=R.at(-1)?.[2],show=t.cur!=='JPY'||/空港|航/.test(x.q||'')?'':z?z+'駅':/[぀-ヿ㐀-鿿]/.test(x.q||'')?x.q:'';let pre=x.t;
+O.guide=a=>{const t=T(),x=t.plan.find(x=>x.id===a);if(!x)return;const w=trip1(t,x),f=cost(x,w.R),G=x.gu?.k===x.t?x.gu:null,g=G||{s:t.cur==='JPY'?autog(w.R):[]},R=w.from?[]:w.R,z=R.at(-1)?.[2],show=t.cur!=='JPY'||/空港|航/.test(x.q||'')?'':z?R.at(-1)[3]==='B'?BSN[z][1]:z+'駅':/[぀-ヿ㐀-鿿]/.test(x.q||'')?x.q:'';let pre=x.t;
   const j=s=>{const h=J(s,pre);pre+=' '+s;return h},sec=(h,l,c='')=>l?.length?`<section class="gx ${c}"><h3>${h}</h3><ul>${l.map(s=>`<li>${j(s)}</li>`).join('')}</ul></section>`:'';
   $('dlg').innerHTML=`<form method="dialog" class="gd"><div class="row"><small>${x.d+1}일차 ${E(x.at)}</small><button type="button" class="lk" data-x>닫기</button></div><h2 id="dh">${J(x.t)}</h2>${a0(x)?`<p class="gm">처음 시간은 ${E(a0(x))}이에요. 아래에 적힌 열차 시각도 처음 계획 기준이에요.</p>`:''}${x.m?`<p class="gm">${j(x.m)}</p>`:''}
   <div class="fa gb"><button type="button" class="btn q" data-o="item" data-a="${E(x.id)}">일정 고치기</button></div>${(s=>s&&`<div class="lk2">${s}</div>`)(links(t,x))}${f||w.R.length?`<p class="gf">${w.from?'앞 일정에서 오는 교통비':'교통비'} ${E(frt(f))}</p>`:''}
@@ -1035,7 +1054,7 @@ const tell=(t,s)=>{if(ON)t.al={u:UID(),s,at:Date.now()}};
 function late1(l,i,D){
   const o=[];let d=D,pf=false,pv=-1;
   for(let j=i;j<l.length;j++){const x=l[j],a=mins(x.at),k=tk(x),w=[];let n=a+d,tr='',nd=d,ok='';
-    if(k.fx&&!(j===i||pf)){n=a;nd=0;pf=false;if(pv>=a)w.push('앞 일정이 늦어져 이 시각을 지킬 수 없어요. 앞 일정을 빼야 해요.')}
+    if(k.fx&&!(j===i||pf)){n=a;nd=0;pf=false;if(pv+(d>0&&k.mn||0)>=a)w.push(k.fw||'앞 일정이 늦어져 이 시각을 지킬 수 없어요. 앞 일정을 빼야 해요.')}
     else{pf=!!k.fx;if(j>i&&k.sl&&d>0){n=a+Math.max(0,d-k.sl);nd=n-a;if(n===a)ok='앞 일정을 조금 줄이면 처음 계획한 시각에 탈 수 있어요.'}
       if(k.l&&n>a){const lag=mins(k.l[0][0])-mins(k.a),dep=e=>mins(e[0])-lag,was=k.l.find(e=>dep(e)===a)||k.l[0],len=e=>e[1]?mins(e[1])-mins(e[0]):null,g=k.l.find(e=>dep(e)>=n||j===i&&dep(e)>a&&mins(e[0])>=n);
         if(g){tr=g[0];n=dep(g);nd=n-a+(len(g)!==null&&len(was)!==null?len(g)-len(was):0)}else w.push(k.n||`${k.l.at(-1)[0]} 뒤의 열차는 앱에 없어요. 역 전광판을 보세요.`)}}
@@ -1060,7 +1079,7 @@ const fday=t=>t.plan.find(x=>(x.rt||[]).some(r=>r[0]==='F'))?.d;
 function swapd(t,a,b){for(const x of t.plan)x.d=x.d===a?b:x.d===b?a:x.d;for(const x of t.gift||[])x.d=x.d===a?b:x.d===b?a:x.d;t.days=t.days.map((x,i)=>i===a?t.days[b]:i===b?t.days[a]:x);if(day===a)day=b;tell(t,`후지산 가는 날이 ${md(dt(t,b))}요일로 바뀌었어요.`)}
 const swb=t=>{const f=fday(t),l=fdays(t);return t.start&&f===day&&off(t)<=f&&l.some(i=>i!==f&&i>=off(t))?`<button class="btn q full rbt" data-o="swap" data-k="sw">${ic('swap')}후지산 날을 다른 날과 바꾸기</button>`:''};
 O.swap=()=>{const t=T(),f=fday(t),o=off(t),l=fdays(t).filter(i=>i!==f&&i>=o),bk=(t.pack||[]).filter(x=>x.g==='예약'&&(x.d===f||l.includes(x.d))&&x.ok&&full(x)),wl=i=>{const w=wxd(t,i)[1];return w&&w[4]!=null?`${wxi({a:'sun',b:'part'}[seen(w)[0]]||((w[3]??0)<60?'cloud':WXN(w[0])[0]))}<span>${seen(w)[1]}<small>구름 ${w[4]}%</small></span>`:'<span><small>예보 없음</small></span>'};
-  pan(`<form method="dialog" class="sw"><h2 id="dh">후지산 날 바꾸기</h2><p class="note">두 날의 일정, 만날 곳, 길 안내가 통째로 바뀌어요. 쓴 돈 기록은 그대로 있어요.</p>
+  pan(`<form method="dialog" class="sw"><h2 id="dh">후지산 날 바꾸기</h2><p class="note">두 날의 일정, 만날 곳, 길 안내가 통째로 바뀌어요. 쓴 돈 기록은 그대로 있어요.${busd(t)?' 고속버스 표는 바뀌지 않으니, 바꿀 날에 자리가 있는지 먼저 보고 취소한 뒤 새로 사세요.':''}</p>
   <div class="s0"><small>지금 ${md(dt(t,f))}</small>${wl(f)}</div>
   ${l.map(i=>`<button type="button" data-z="sgo" data-n="${i}"><b>${md(dt(t,i))}요일로 바꾸기</b>${wl(i)}<small>${md(dt(t,f))}요일에는 ${J(t.days[i].t)}</small></button>`).join('')}
   ${bk.length?`<p class="note">예약한 것이 있어요: ${bk.map(x=>E(`${md(dt(t,x.d))} ${x.t}`)).join(', ')}. 예약 날짜는 바뀌지 않으니 먼저 확인하세요.</p>`:''}<button type="button" class="btn q full" data-x>그대로 두기</button></form>`)};
@@ -1131,7 +1150,7 @@ cmbk=(t,i)=>{const l=cmday(t,i),g=[...new Set(l.map(x=>x.p))];return l.length?`<
 function visit(t){
   const o=off(t),m=nowm(),M=new Map(),legs=[],ls=new Set();
   t.days.forEach((_,d)=>{const l=dayl(t,d);for(const w of dayway(t,d)){const i=l.indexOf(w.x),e=i<0?1440:i<l.length-1?mins(l[i+1].at):mins(w.x.at)+60,ok=o!==null&&(d<o||d===o&&m>=e);
-    for(const r of w.R){const F=r[0]==='F',S=F?fleg(r[1],r[2]).flatMap(v=>[v.a,v.b]):[r[1],r[2]];if(ok){if(!F){const g=leg(r);if(g)legs.push(g)}ls.add(r[0])}
+    for(const r of w.R){const F=r[0]==='F',S=F?fleg(r[1],r[2],r[3]).flatMap(v=>[v.a,v.b]):[r[1],r[2]];if(ok){if(!F){const g=leg(r);if(g)legs.push(g)}ls.add(r[0])}
       for(const s of S){const v=M.get(s);if(!v)M.set(s,{s,d,ok,c:F?'#1b8a97':LN[r[0]][2]});else if(ok&&!v.ok){v.ok=true;v.d=d}}}}});
   for(const [s,d] of Object.entries(t.stp||{})){const v=M.get(s);if(d<0){if(v)v.ok=false}else if(v){v.ok=true;v.d=d}else if(ST[s]||fi(s)>=0)M.set(s,{s,d,ok:true,c:'#1f7a4d'})}
   const all=[...M.values()],on=new Set(all.filter(x=>x.ok).map(x=>x.s));return {all,on,legs:legs.filter(g=>on.has(g.x[1])&&on.has(g.x[2])),ls}}
