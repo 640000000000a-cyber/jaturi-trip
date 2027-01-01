@@ -172,6 +172,9 @@ body::after{content:"";position:fixed;inset:0;z-index:8;background:#0006;opacity
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}button:active,a:active{transform:none}dialog{transform:none!important}}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){nav div,#bar{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}#bar{-webkit-mask:none;mask:none;border-bottom:1px solid var(--line)}}
 @media(prefers-contrast:more){:root{--mute:#3f4a44}nav div,.btn.q{box-shadow:inset 0 0 0 1px var(--ink)}}
+.wvb{display:flex;gap:14px;align-items:center;width:100%;text-align:left;margin-top:14px;padding:13px 14px;border-radius:20px;background:var(--soft)}.wvb>span{flex:1;min-width:0}.wvb b{display:block;font-weight:600;font-size:17px;line-height:1.4}.wvb small{display:block;color:var(--mute);font-size:14px}.now>.wvb{margin:0 0 16px}.wsd{flex:none;width:34px;height:44px;color:var(--mute)}
+.wsi{display:flex;gap:16px;align-items:center;background:var(--card);border-radius:24px;padding:16px}.wsi p{flex:1;min-width:0;margin:0}.wsi b{display:block;font-size:20px;font-weight:600}.wsi small{display:block;color:var(--mute);font-size:15px;margin-top:4px}.wsi .wsd{width:44px;height:57px}
+.gd .wvl>li{grid-template-columns:52px minmax(0,1fr)}.gd .wvl>li::before{content:none}.wvl time{font-variant-numeric:tabular-nums;font-weight:600;padding-top:2px}.wvl b{font-weight:600;color:var(--link)}.wvl p,.tx8 ol p{margin:2px 0 0}.tx8 ol p{color:var(--mute);font-size:16px}.tx8 ol b{font-weight:600}.gd .wvl>li.on{background:var(--soft);margin:0 -16px;padding:14px 16px;border-radius:18px}
 </style>
 </head>
 <body>
@@ -394,10 +397,10 @@ const moving=x=>!x.t.includes(': ')&&/(이동|가기|돌아오기|출발|로)$/.
 function nowc(t){
   const n=t.days.length,o=off(t),all=t.plan.filter(x=>x.at&&x.d<n).sort((a,b)=>a.d-b.d||(a.at<b.at?-1:a.at>b.at?1:(a.o||0)-(b.o||0)));if(o===null||!all.length)return '';
   const c=new Date(),m=c.getHours()*60+c.getMinutes(),i=o>=n?-1:all.findIndex(x=>x.d>o||x.d===o&&mins(x.at)>=m),hb=t.home?`<button data-o="home" data-k="hm">숙소 주소</button>`:'';
-  if(i<0)return `<section class="now" id="now"><p class="nl">여행 일정이 모두 끝났어요</p><h2>여행을 한 권으로 모아 볼까요?</h2><div class="nb"><button data-o="lines" data-k="nbk">여행 기록장 보기</button><button data-o="settle" data-k="ns">쓴 돈 정산</button></div></section>`;
+  if(i<0)return `<section class="now" id="now">${wvc(t,all,o,m)}<p class="nl">여행 일정이 모두 끝났어요</p><h2>여행을 한 권으로 모아 볼까요?</h2><div class="nb"><button data-o="lines" data-k="nbk">여행 기록장 보기</button><button data-o="settle" data-k="ns">쓴 돈 정산</button></div></section>`;
   const x=all[i],cur=all[i-1]?.d===o&&o>=0?all[i-1]:null,lv=x.mv?mins(x.at)-x.mv:mins(x.at),go=x.mv||moving(x),w=x.d>o?(x.d-o===1?'내일':`${x.d-o}일 뒤`):lv>m?`${span(lv-m)} 뒤${go?' 출발':''}`:go?'지금 출발하세요':'지금';
   const dst=x.q?x:moving(x)?all.find((y,j)=>j>i&&y.d===x.d&&y.q)||(t.home&&x.d<n-1?{q:t.home.n+' '+t.home.a,t:'숙소'}:null):null;
-  return `<section class="now" id="now"><p class="nl"><span>${x.d>o?`${t.start?md(dt(t,x.d)):''} 첫 일정`:'다음 일정'}</span><b>${w}</b></p><button class="nt2" data-day="${x.d}" data-k="nw"><h2>${J(x.t)}</h2><p><strong>${x.mv?hhmm(lv):E(x.at)}</strong>${x.mv?`에 출발하면 ${E(x.at)}에 도착해요`:moving(x)?'에 출발':'부터'}</p>${x.m?`<small>${J(x.m.split('\n')[0],x.t)}</small>`:''}</button><div class="nb"><button data-o="guide" data-a="${E(x.id)}" data-k="ng2">길 안내</button>${links(t,x)||(dst?`<a href="https://www.google.com/maps/search/?api=1&query=${E(encodeURIComponent(dst.q))}" target="_blank" rel="noopener" aria-label="${E(dst.t)} 지도 열기">${dst===x?'지도':'다음 장소 지도'}</a>`:'')}${o>=0&&(x.d===o||cur)?`<button data-o="late" data-a="${o}" data-k="nlt">늦었어요</button>`:''}${hb}</div>${o+1<n&&o>=-1&&(x.d>o||m>=900)?cardb(t,o+1,'내일'):''}${cur?`<p class="nc">지금은 ${J(cur.t)}</p>`:''}</section>`}
+  return `<section class="now" id="now">${wvc(t,all,o,m,x)}<p class="nl"><span>${x.d>o?`${t.start?md(dt(t,x.d)):''} 첫 일정`:'다음 일정'}</span><b>${w}</b></p><button class="nt2" data-day="${x.d}" data-k="nw"><h2>${J(x.t)}</h2><p><strong>${x.mv?hhmm(lv):E(x.at)}</strong>${x.mv?`에 출발하면 ${E(x.at)}에 도착해요`:moving(x)?'에 출발':'부터'}</p>${x.m?`<small>${J(x.m.split('\n')[0],x.t)}</small>`:''}</button><div class="nb"><button data-o="guide" data-a="${E(x.id)}" data-k="ng2">길 안내</button>${links(t,x)||(dst?`<a href="https://www.google.com/maps/search/?api=1&query=${E(encodeURIComponent(dst.q))}" target="_blank" rel="noopener" aria-label="${E(dst.t)} 지도 열기">${dst===x?'지도':'다음 장소 지도'}</a>`:'')}${o>=0&&(x.d===o||cur)?`<button data-o="late" data-a="${o}" data-k="nlt">늦었어요</button>`:''}${hb}</div>${o+1<n&&o>=-1&&(x.d>o||m>=900)?cardb(t,o+1,'내일'):''}${cur?`<p class="nc">지금은 ${J(cur.t)}</p>`:''}</section>`}
 setInterval(()=>{const e=$('now'),t=T();if(e&&t&&!document.hidden&&!$('dlg').open&&!e.contains(document.activeElement))e.outerHTML=nowc(t)},30000);
 function plan(t){
   const td=today(t);if(day===null)day=Math.max(td,0);day=Math.min(day,t.days.length-1);const D=t.days[day],l=t.plan.filter(x=>x.d===day).sort((a,b)=>(a.at||'99')<(b.at||'99')?-1:(a.at||'99')>(b.at||'99')?1:0);
@@ -686,6 +689,26 @@ const GL=(()=>{
   const m={},R={'空港第2ビル':'쿠코 다이니비루','成田空港':'나리타 쿠코','国会議事堂前':'콧카이 기지도 마에','高輪ゲートウェイ':'다카나와 게토웨이','富士急ハイランド':'후지큐 하이란도'};
   for(const [j,k] of [...Object.entries(ST).map(([j,v])=>[j,v[0]]),...FJ.map(v=>[v[0],v[1]])]){const r=R[j]||'',p=r||k;if(k!=='간다')m[k]=[j,r];m[k+'역']=[j+'駅',p+' 에키'];m[k+'행']=[j+'行',p+' 유키']}
   for(const l of `액세스 특급|アクセス特急|아쿠세스 톳큐
+다마강|多摩川|다마가와
+아라카와강|荒川|아라카와
+후지노|藤野|후지노
+단고자카|談合坂|단고자카
+이시카와 휴게소|石川PA|이시카와 파킹구 에리아
+아지노모토 스타디움|味の素スタジアム|아지노모토 스타지아무
+도쿄 경마장|東京競馬場|도쿄 게이바조
+산토리 맥주 공장|サントリー武蔵野ビール工場|산토리 무사시노 비루 코조
+리니어 시험선|リニア実験線|리니아 짓켄센
+시주핫세강|四十八瀬川|시주핫세가와
+하야카와강|早川|하야카와
+하야카와 다리|早川橋梁|하야카와 쿄료
+오다와라성|小田原城|오다와라조
+인바누마 호수|印旛沼|인바누마
+도노사와|塔ノ沢|도노사와
+오히라다이역|大平台駅|오히라다이 에키
+요쓰기역|四ツ木駅|요쓰기 에키
+시부사와|渋沢|시부사와
+신마쓰다|新松田|신마쓰다
+가이세이|開成|가이세이
 게이세이 액세스 특급|京成 アクセス特急|게이세이 아쿠세스 톳큐
 한조몬선|半蔵門線|한조몬센
 신주쿠선|新宿線|신주쿠센
@@ -915,7 +938,7 @@ let ti=0,yen='1000';
 function info(t){
   const TIP=t.info||S.trips.find(x=>x.info)?.info||[];if(!TIP[ti])ti=0;const SRC=t.src||S.trips.find(x=>x.src)?.src||[];const u=unit(t.cur),j=t.cur==='JPY',g=n=>n>=10000&&n%10000===0?n/10000+'만':num(n);
   return `<div class="sum cv"><div class="two"><label>${u}<input id="cy" inputmode="decimal" autocomplete="off" value="${E(yen)}"></label><b>=</b><label>원<input id="cw" inputmode="numeric" autocomplete="off" value="${N(yen)===null?'':num(N(yen)*t.rate)}"></label></div>${j?`<div class="qy">${[500,1000,3000,5000,10000].map(n=>`<button data-y="${n}" data-k="y${n}">${g(n)}엔</button>`).join('')}</div>`:''}<p>${j?`100엔에 ${(t.rate*100).toFixed(2)}원`:`1${u}에 ${t.rate}원`}${t.rd?`, ${+t.rd.slice(5,7)}월 ${+t.rd.slice(8)}일 기준`:''} <button class="lk" data-o="trip" data-k="rr">환율 고치기</button></p></div><p class="note">은행에서 바꾸거나 카드로 낼 때는 수수료가 붙어 이보다 2~3% 더 들 수 있어요.</p>
-  ${j?`<button class="btn full sbt" data-o="sick" data-k="sick">아플 때 보여 주는 카드</button><section class="g"><h3>급할 때 전화</h3><ul>${TEL.map(([n,a,m])=>`<li><span class="tx"><b>${a}</b>${m?`<small>${m}</small>`:''}</span><a class="lk" href="tel:${n.replace(/-/g,'')}">${n}</a></li>`).join('')}</ul></section>
+  ${j?`<button class="btn full sbt" data-o="sick" data-k="sick">아플 때 보여 주는 카드</button><button class="btn q full" data-o="tax" data-k="tax">면세 환급, 이 순서대로</button><section class="g"><h3>급할 때 전화</h3><ul>${TEL.map(([n,a,m])=>`<li><span class="tx"><b>${a}</b>${m?`<small>${m}</small>`:''}</span><a class="lk" href="tel:${n.replace(/-/g,'')}">${n}</a></li>`).join('')}</ul></section>
   ${TIP.length?`<section class="g"><h3>알아 둘 것</h3><div class="chips tc">${TIP.map((x,i)=>`<button data-ti="${i}" data-k="ti${i}" aria-pressed="${i===ti}">${E(x[0])}</button>`).join('')}</div><ul class="tp">${TIP[ti][1].map(x=>`<li>${E(x)}</li>`).join('')}</ul></section>`:''}
   <section class="g"><h3>보여 주며 말하기</h3><p class="note">누르면 직원에게 보여 줄 수 있게 크게 나와요.</p><ul>${SAY.map((x,i)=>`<li><button class="ex" data-o="say" data-a="${i}" data-k="sy${i}"><span>${x[0]}<small>${x[2]}</small></span><span lang="ja">${x[1]}</span></button></li>`).join('')}</ul></section>
   ${SRC.length?`<details class="bk src"><summary>확인한 곳</summary><p class="note">2026년 12월 31일에 확인했어요. 떠나기 전에 한 번 더 보세요.</p>${SRC.filter(x=>/^https:/.test(x[1])).map(x=>`<p><a class="lk" href="${E(x[1])}" target="_blank" rel="noopener">${E(x[0])}</a></p>`).join('')}</details>`:''}`:''}`}
@@ -984,6 +1007,7 @@ O.guide=a=>{const t=T(),x=t.plan.find(x=>x.id===a);if(!x)return;const w=trip1(t,
   <div class="fa gb"><button type="button" class="btn q" data-o="item" data-a="${E(x.id)}">일정 고치기</button></div>${(s=>s&&`<div class="lk2">${s}</div>`)(links(t,x))}${f||w.R.length?`<p class="gf">${w.from?'앞 일정에서 오는 교통비':'교통비'} ${E(frt(f))}</p>`:''}
   ${g.s?.length?`<h3>${G?(moving(x)?'이렇게 가요':'이렇게 해요'):w.from?'앞 일정에서 이렇게 와요':'이렇게 가요'}</h3><ol>${g.s.map(([s,q,r,m])=>`<li><div>${j(s)}${q?`<button type="button" class="sg2" data-sp="${E(q)}" aria-label="${E(q)} 소리로 듣기"><div><b lang="ja">${E(q)}</b>${r||m?`<span>${E([r,m&&m!==r?m:''].filter(Boolean).join(' · '))}</span>`:''}</div>${ic('spk')}</button>`:''}</div></li>`).join('')}</ol>`:''}
   ${G?'':`<p class="note">${g.s?.length?'새로 넣거나 이름을 바꾼 일정이라 노선으로 자동으로 만든 안내예요. 출구는 지도에서 확인하세요.':'이 일정에는 아직 길 안내가 없어요. 아래 단추와 지도로 찾아가세요.'}</p>`}
+  ${(v=>v?`<button type="button" class="wvb" data-o="win" data-a="${E(x.id)}">${sid(v.c)}<span><small>창밖에는</small><b>${v.c==='양쪽'?'어느 쪽이나 좋아요':v.c+'을 보세요'}</b><small>보이는 것 ${v.l.length}가지를 시각과 함께 보기</small></span></button>`:'')(ride(x))}${t.cur==='JPY'&&/면세|영수증/.test(x.t)?'<button type="button" class="btn q full" data-o="tax">면세 환급 순서 보기</button>':''}
   ${x.fd?.length?`<section class="gx"><h3>근처 추천 식당</h3>${fdl(x)}</section>`:''}${sec('매표소와 입구',g.g)}${sec('알아 두기',g.h)}${sec('확인하지 못한 것',g.u,'gu')}
   ${show||g.p?.length?`<section class="gx"><h3>직원에게 보여 주기</h3>${[...(show?[['여기에 가고 싶어요',show+'に行きたいです','(곳 이름)니 이키타이데스']]:[]),...(g.p||[])].map(p=>`<div class="gp"><small>${E(p[0])}</small><b lang="ja">${E(p[1])}</b><span>${E(p[2])}</span>${spk(p[1])}${bgb(p[1],p[0])}</div>`).join('')}</section>`:''}
   <section class="gx"><h3>우리 가족 한마디</h3>${cml(t,x.id,1)}<button type="button" class="btn q full" data-o="cm" data-a="${E(x.id)}">한마디 남기기</button></section>
@@ -1172,6 +1196,44 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b
   if(z==='cma')cmadd();
   else if(z==='cmx'){const {i,p}=b.dataset;shut();cut(()=>t.line=t.line.filter(x=>x.id!==i),'한마디를 지웠어요.')}
   else if(z==='stt'){const s=b.dataset.s,on=b.dataset.n==='1';shut();setst(s,on?stday(t,s):-1,on?`${fk(s)}역에 도장을 찍었어요.`:`${fk(s)}역 도장을 지웠어요.`)}});
+/* ---------- 지금 창밖에는 ----------
+   타는 구간(첫 역>끝 역)이나 비행기 편마다 몇 분쯤 뒤 어느 쪽에 무엇이 보이는지. 출발 시각에서 셈하므로 늦춤과 날 바꾸기를 따라간다.
+   n 걸리는 분, c 볼 쪽, h 앉기 요령, l [몇 분 뒤, 쪽, 보이는 것], u 덧붙임, r 확인한 곳 */
+const RD={
+'新宿>下吉田':{n:95,c:'앞쪽',h:'예매한 자리에 앉아요. 후지산은 주로 버스 앞 유리 쪽에 나타나니, 통로 쪽에 앉은 사람도 앞을 보면 돼요.',l:[[3,'양쪽','신주쿠 높은 건물 사이 고가도로를 달려요.'],[22,'오른쪽','아지노모토 스타디움이 지나가요.'],[26,'양쪽','오른쪽은 도쿄 경마장, 왼쪽은 산토리 맥주 공장이에요. 방음벽 사이로 잠깐 보여요.'],[35,'앞쪽','이시카와 휴게소 무렵, 맑으면 후지산 꼭대기가 처음 보여요.'],[56,'왼쪽','후지노의 산비탈에 커다란 편지 봉투가 붙어 있어요. 산에 놓인 미술 작품이에요.'],[64,'앞쪽','단고자카 무렵 후지산 꼭대기가 다시 보여요.'],[74,'앞쪽','오쓰키 앞 터널과 터널 사이에서 후지산 전체가 보여요. 금방 지나가요.'],[80,'앞쪽','길이 후지산 쪽으로 꺾여요. 이제부터 정면에 점점 크게 보여요.'],[90,'앞쪽','곧 내려요. 안내가 나오면 벨을 눌러요.']],r:[['중앙고속도로 길 안내','https://www.tabi.cafe/entry/2020/04/16/221903'],['중앙고속도로에서 보는 후지산','https://m3-f.site/2021/12/16/drive-31/']]},
+'河口湖>新宿':{n:105,c:'뒤쪽',h:'예매한 자리에 앉아요. 떠나자마자 뒤를 돌아보면 후지산과 인사할 수 있어요.',l:[[3,'뒤쪽','후지산이 뒤로 멀어져요. 뒤쪽 창을 보세요.'],[27,'앞쪽','오쓰키에 닿기 전, 길 위를 가로지르는 아치 다리가 리니어 시험선이에요. 가장 빠른 열차를 시험하는 길이에요.'],[38,'양쪽','1월에는 이 무렵 해가 져요. 산 위 하늘빛을 보세요.'],[82,'왼쪽','아지노모토 스타디움을 지나면 도쿄에 거의 다 왔어요.'],[90,'양쪽','건물 불빛 사이 고가도로를 달려 신주쿠로 들어가요.']],u:'저녁에는 길이 막혀 뒤로 갈수록 늦어질 수 있어요.',r:[['중앙고속도로 리니어 시험선','https://ameblo.jp/kazkazgonta/entry-12833394438.html']]},
+'下吉田>河口湖':{n:15,c:'왼쪽',h:'후지산역에서 열차가 거꾸로 나가요. 그때 반대편 창이 진행 방향 왼쪽이 되니 자리를 바꿔 앉으면 좋아요.',l:[[1,'앞쪽','후지산을 바라보며 올라가요. 살짝 왼쪽 앞이에요.'],[6,'양쪽','후지산역이에요. 여기서 앞뒤가 바뀌어요.'],[8,'왼쪽','이제 진행 방향 왼쪽에 후지산이 보여요.'],[10,'왼쪽','후지큐 하이랜드의 롤러코스터가 바로 옆이에요.']],u:'어느 쪽인지는 역과 후지산의 위치로 계산했어요.',r:[['후지산역에서 방향이 바뀐다는 후기','https://4travel.jp/dm_shisetsu_tips/13116629']]},
+'新宿>箱根湯本':{n:125,c:'오른쪽',h:'후지산은 오른쪽 창이에요. 벽을 따라 놓인 긴 의자면 왼쪽에 앉아야 맞은편 창으로 편하게 보여요.',l:[[16,'양쪽','다마강을 건너요. 여기까지가 도쿄예요.'],[80,'양쪽','시부사와를 지나면 산골짜기예요. 시주핫세강을 여러 번 건너요.'],[88,'오른쪽','신마쓰다와 가이세이 사이에서 후지산이 가장 잘 보여요. 맑은 날 아침이 좋아요.'],[100,'양쪽','오다와라에서 하코네유모토행으로 갈아타요.'],[112,'왼쪽','떠나자마자 오다와라성 지붕이 잠깐 보여요.'],[118,'왼쪽','하야카와강을 따라 산으로 들어가요.']],r:[['오다큐선에서 후지산이 보이는 쪽','https://temari-magazine.com/romancecar-seat-left-right/'],['시부사와와 신마쓰다 사이','https://tetsudo-ch.com/9918606.html']]},
+'箱根湯本>大涌谷':{n:89,c:'왼쪽',h:'등산전철은 처음에 왼쪽, 로프웨이는 오른쪽 앞이 좋다는 후기가 많아요. 등산전철은 가는 도중 세 번 앞뒤가 바뀌어 보이는 쪽도 바뀌어요.',l:[[1,'양쪽','떠나자마자 가파른 비탈을 올라요.'],[7,'양쪽','도노사와와 터널 두 개를 지나면 하야카와 다리예요. 아래로 깊은 골짜기가 보여요.'],[10,'양쪽','첫 번째로 방향이 바뀌는 곳이에요. 방금 건넌 다리를 내려다보세요.'],[14,'양쪽','오히라다이역이에요. 여기서 앞뒤가 또 바뀌어요.'],[40,'앞쪽','고라에서 케이블카로 갈아타고 비탈을 곧장 올라요.'],[78,'앞쪽','로프웨이예요. 처음에는 나무만 보여요.'],[83,'오른쪽','산등성이를 넘는 순간 발아래에 오와쿠다니의 연기, 맑으면 오른쪽 앞에 후지산이 나타나요.']],u:'등산전철과 로프웨이에서 좋은 쪽은 다녀온 사람들의 후기예요.',r:[['하코네 등산전철 볼거리','https://www.travel.co.jp/guide/article/44195/'],['로프웨이에서 후지산이 보이는 곳','https://kanamari.net/hakone-travelogue-ropeway-mount-fuji/']]},
+'大涌谷>箱根湯本':{n:84,c:'뒤쪽',h:'로프웨이는 떠나자마자가 가장 좋아요. 올라온 쪽을 돌아보세요.',l:[[6,'뒤쪽','산등성이를 넘기 전까지 왼쪽 뒤로 후지산이 보여요. 2~3분뿐이에요.'],[30,'앞쪽','케이블카로 고라까지 내려가요.'],[70,'양쪽','오히라다이역을 지나 앞뒤가 바뀌며 내려가요.'],[77,'양쪽','하야카와 다리를 한 번 더 건너요. 마지막 높은 다리예요.']],u:'후지산이 보이는 쪽은 갈 때의 반대로 계산했어요.'},
+'空港第2ビル>押上':{n:60,c:'앞쪽',h:'해가 진 뒤라 오시아게에 가까워질 때까지는 쉬어도 돼요.',l:[[2,'양쪽','밤이라 들판은 어두워요. 내리기 10분 전에 다시 보세요.'],[49,'앞쪽','요쓰기역을 지나 아라카와강을 건널 때, 불 켜진 스카이트리가 가는 쪽 앞에 보여요. 숙소가 바로 그 아래예요.'],[54,'양쪽','곧 땅속으로 들어가면 오시아게예요. 내릴 준비를 해요.']],u:'스카이트리가 보이는 쪽은 역의 위치로 계산했어요.'},
+'押上>空港第2ビル':{n:55,c:'뒤쪽',h:'처음 5분은 지나온 쪽을, 30분쯤 뒤에는 왼쪽 창을 보세요.',l:[[5,'뒤쪽','아라카와강을 건너며 뒤를 보면 스카이트리가 작아져요. 일주일 동안 지낸 동네와 인사해요.'],[39,'왼쪽','인바누마 호수의 물길을 건너요. 들판이 넓게 펼쳐져요.'],[50,'양쪽','공항이 가까워지면 땅속으로 들어가요. 두고 내리는 것이 없는지 봐요.']],u:'호수가 보이는 쪽은 노선과 호수의 위치로 계산했어요.',r:[['인바누마를 건너는 구간','https://tetsudo-ch.com/12881428.html']]},
+'東京>元町・中華街':{n:45,c:'양쪽',l:[[3,'양쪽','유라쿠초와 신바시의 높은 건물 사이를 달려요.'],[16,'양쪽','다마강을 건너요. 강을 건너면 도쿄가 끝나고 가나가와예요.'],[25,'양쪽','요코하마역이에요. 미나토미라이선은 땅속이라 창밖은 여기까지예요.']]},
+'비행기 도쿄행':{n:145,c:'오른쪽',h:'자리를 고를 수 있으면 오른쪽 창가(보통 F)예요.',l:[[20,'양쪽','구름 위로 올라왔어요. 입국 준비를 해 두면 편해요.'],[100,'오른쪽','내리기 30~40분 전부터 오른쪽을 보세요. 구름이 없으면 후지산이 보여요. 1월에는 해 질 무렵이라 붉게 물들 수도 있어요.'],[130,'양쪽','곧 내려요. 바다와 논밭이 보이면 나리타예요.']],u:'그날 비행 길과 구름에 따라 안 보일 수도 있어요.',r:[['비행기에서 후지산이 보이는 쪽','https://www.threads.com/@_tripgoing/post/DFkYWvcuNzp?hl=ko']]},
+'비행기 인천행':{n:185,c:'왼쪽',h:'자리를 고를 수 있으면 왼쪽 창가(보통 A)예요.',l:[[15,'양쪽','나리타의 논밭과 바다가 멀어져요.'],[40,'왼쪽','뜨고 30분쯤 뒤, 구름이 없으면 왼쪽에 눈 덮인 후지산이 보여요.'],[75,'양쪽','이제 동해 쪽으로 나가요. 여행 기록장에 한 줄 적기 좋은 때예요.'],[165,'양쪽','서해와 섬들이 보이면 인천이에요.']],u:'그날 비행 길과 구름에 따라 안 보일 수도 있어요.',r:[['비행기에서 후지산이 보이는 쪽','https://www.threads.com/@_tripgoing/post/DFkYWvcuNzp?hl=ko']]}};
+const ride=x=>{if(!x?.at)return null;const r=x.rt;if(r?.length)return RD[r[0][1]+'>'+r.at(-1)[2]]||null;return /^인천 출발/.test(x.t)?RD['비행기 도쿄행']:/^(나리타|하네다) 출발/.test(x.t)?RD['비행기 인천행']:null},
+rat=(v,e)=>{let i=-1;v.l.forEach((s,j)=>{if(s[0]<=e)i=j});return i},
+sid=s=>`<svg class="wsd" viewBox="0 0 40 52" aria-hidden="true"><rect x="10" y="4" width="20" height="44" rx="6" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15 17l5-6 5 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><g stroke="var(--tint)" stroke-width="5" stroke-linecap="round">${{왼쪽:'<path d="M4 14v24"/>',오른쪽:'<path d="M36 14v24"/>',양쪽:'<path d="M4 14v24M36 14v24"/>',앞쪽:'<path d="M13 3h14"/>',뒤쪽:'<path d="M13 49h14"/>'}[s]}</g></svg>`;
+/* 일정 탭 맨 위 카드에 붙는 칸: 타고 있으면 지금 보이는 것, 타기 한 시간 전부터는 볼 쪽 */
+function wvc(t,all,o,m,nx){
+  const c=o>=0?all.filter(x=>x.d===o&&ride(x)&&mins(x.at)<=m&&m<mins(x.at)+ride(x).n).at(-1):null;
+  if(c){const v=ride(c),e=m-mins(c.at),i=rat(v,e),s=v.l[i],z=v.l[i+1];return `<button class="wvb" data-o="win" data-a="${E(c.id)}" data-k="wvb">${sid(s?s[1]:v.c)}<span><small>지금 창밖에는${s?', '+s[1]:''}</small><b>${J(s?s[2]:'이제 출발해요. '+v.c+'을 보세요.')}</b>${z?`<small>${z[0]-e}분쯤 뒤 ${z[1]}에 다음 볼거리</small>`:''}</span></button>`}
+  const v=nx&&nx.d===o&&mins(nx.at)-m<=60&&ride(nx);return v&&v.h?`<button class="wvb" data-o="win" data-a="${E(nx.id)}" data-k="wvb">${sid(v.c)}<span><small>창밖은 ${v.c}이 좋아요</small><b>${J(v.h)}</b></span></button>`:''}
+O.win=a=>{const t=T(),x=t.plan.find(x=>x.id===a),v=ride(x);if(!v)return;const n=new Date(),e=off(t)===x.d?n.getHours()*60+n.getMinutes()-mins(x.at):-1,i=e>=0&&e<v.n?rat(v,e):-1;let pre=x.t;const j=s=>{const h=J(s,pre);pre+=' '+s;return h};
+  pan(`<form method="dialog" class="gd wv"><div class="row"><small>${x.d+1}일차 ${E(x.at)}</small><button type="button" class="lk" data-x>닫기</button></div><h2 id="dh">지금 창밖에는</h2><p class="gm">${J(x.t)}</p>
+  <div class="wsi">${sid(v.c)}<p><b>${v.c==='양쪽'?'어느 쪽이나 좋아요':v.c+'을 보세요'}</b>${v.h?`<small>${j(v.h)}</small>`:''}</p></div>
+  <ol class="wvl">${v.l.map((s,k)=>`<li${k===i?' class="on" aria-current="true"':''}><time>${hhmm(mins(x.at)+s[0])}</time><div><b>${k===i?'지금, ':''}${s[1]}</b><p>${j(s[2])}</p></div></li>`).join('')}</ol>
+  <p class="note">시각은 거리로 어림한 것이라 몇 분씩 다를 수 있어요. 흐린 날에는 후지산이 안 보일 수 있어요.${v.u?' '+v.u:''}</p>
+  ${v.r?`<details class="gr"><summary>확인한 곳</summary>${v.r.map(r=>`<a href="${r[1]}" target="_blank" rel="noopener">${r[0]}</a>`).join('')}</details>`:''}<button type="button" class="btn" data-x>닫기</button></form>`)};
+/* ---------- 면세 환급 순서 ---------- [때, [[제목, 설명, 표지나 보여 줄 일본어, 읽는 법]]] */
+const TX=[['떠나기 전에',[['여권을 카메라로 찍어 등록','Visit Japan Web에 계정을 만들고 각자 여권을 카메라로 찍어 등록해요. 손으로만 적으면 면세 QR을 만들 수 없어요. 공항 기계만 쓸 생각이면 꼭 하지 않아도 돼요.'],['환급받을 카드 정하기','여권의 영문 이름과 카드 이름이 같은 본인 카드로 정하고, 예비 카드도 한 장 챙겨요. 선불카드와 체크카드는 환급 회사마다 되는 곳과 안 되는 곳이 있어요. 본인 카드가 없으면 현금으로 돌려받을 수 있는지 가게에서 물어보세요.'],['한국 번호로 문자 받기','카드를 등록할 때 인증 문자가 올 수 있어요. eSIM을 쓰더라도 한국 번호를 꺼 두지 마세요.'],['메일 바로 열리게 하기','환급 회사에 가입할 때 인증 번호나 아이디가 메일로 와요. 시간 제한이 있으니 휴대폰에서 메일이 열리는지 확인해요.'],['지퍼백 챙기기','영수증마다 환급 회사가 다를 수 있어요. 가게별로 넣고 겉에 날짜와 가게 이름을 적어요.']]],
+['일본에 들어올 때',[['상륙허가 스티커 확인','입국 심사를 마치면 여권에 스티커가 있는지 봐요. 자동 게이트로 들어와 스티커가 없으면 세관으로 가기 전에 직원에게 여권을 보여 주고 부탁해요.','上陸許可の証印をお願いします','조리쿠 쿄카노 쇼인오 오네가이시마스'],['면세 QR 만들기','Visit Japan Web에서 스티커의 QR을 찍어 등록하면 면세 QR이 나와요. 입국 QR과 달리 면세 QR은 캡처한 화면을 쓸 수 없어요. 가게에서 바로 열어 보여 줘요.']]],
+['가게에서',[['각자 여권으로 각자 계산','면세는 한 사람씩 따져요. 가족 것을 합치거나 대신 내지 마세요. 한 가게에서 같은 날 세금 빼고 5,000엔 이상이어야 해요.'],['환급 방법까지 등록','세금을 포함한 값을 다 내고, 환급 회사와 수수료, 돌려받는 방법을 물어봐요. 받은 안내문과 영수증을 함께 챙겨요.','免税の手続きをお願いします','멘제이노 데쓰즈키오 오네가이시마스'],['먹거나 쓰지 않기','화장품, 약, 먹을거리는 일본에서 뜯거나 쓰면 환급을 못 받아요. 같은 영수증의 물건이 하나라도 없으면 그 영수증 전체가 안 돼요.']]],
+['나리타 3터미널에서 떠날 때',[['짐 맡기기 전에 2층 세관 기계로','보안 검색 앞에 있고 05:30~23:00에 열어요. 산 사람이 자기 여권을 대요. 초록이면 끝, 빨강이면 물건을 들고 옆 검사대로 가요. 짐을 먼저 맡기면 환급을 못 받아요.','税関 免税手続','제이칸 멘제이 데쓰즈키'],['줄이 길면 휴대폰으로','2층에서 세관 와이파이 Customs_WiFi_For_TaxRefund에 연결하고 Visit Japan Web에서 환급 확인을 눌러요. 비밀번호는 현장 안내에 있어요. 안 되면 기계로 가요.'],['현금으로 받는다면 3층','출국 심사를 지난 뒤 3층 기계에서 엔화로 받아요. 가게에서 현금을 고른 경우만 돼요. 카드로 고른 사람은 그냥 지나가면 돼요.','CASH JAPAN','캿슈 자판']]]];
+O.tax=()=>{let n=0,pre='';pan(`<form method="dialog" class="gd tx8"><div class="row"><small>일본 면세 환급</small><button type="button" class="lk" data-x>닫기</button></div><h2 id="dh">면세 환급, 이 순서대로</h2><p class="gm">세금까지 다 내고 산 뒤, 떠나는 날 공항에서 확인을 받으면 돌려받아요.</p>
+  ${TX.map(([h,l],i)=>`<h3>${h}</h3><ol style="counter-reset:g ${n}">${l.map(([a,b,q,r])=>{n++;return `<li><div><b>${a}</b><p>${E(b)}</p>${q?`<button type="button" class="sg2" data-sp="${q}" aria-label="${q} 소리로 듣기"><div><b lang="ja">${q}</b><span>${r}</span></div>${ic('spk')}</button>`:''}</div></li>`}).join('')}</ol>${i?'':'<button type="button" class="btn q full" data-z="txp">준비물에서 표시하기</button>'}`).join('')}
+  <details class="gr"><summary>확인한 곳</summary>${[['나리타공항, 면세 환급','https://www.narita-airport.jp/ja/service/exchange/taxrefund/'],['일본 세관','https://www.customs.go.jp/kaigairyoko/taxrefund/jpn.htm'],['일본 관광청','https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html'],['면세 QR과 스티커 안내','https://aizzie.ai/blog/visit-japan-web-k1yf'],['출발 전에 꼭 해 둘 8가지 (영상)','https://www.youtube.com/watch?v=ELnh1GdC1aE']].map(r=>`<a href="${r[1]}" target="_blank" rel="noopener">${r[0]}</a>`).join('')}<p class="note">2027년 1월 1일에 확인했어요. 카드 종류와 문자 인증은 영상과 여행 글의 안내라 환급 회사마다 다를 수 있어요.</p></details><button type="button" class="btn" data-x>닫기</button></form>`)};
+document.addEventListener('click',e=>{if(e.target.closest?.('[data-z=txp]')){shut();tab='pack';pk='pack';draw();scrollTo(0,0)}});
 /* ---------- 지도 탭 ----------
    실제 위도와 경도로 그린 약도. 어느 날 어디에 가는지는 일정의 역에서 찾으므로 일정을 고치면 지도도 따라 바뀐다.
    [한글, 일본어, 위도, 경도, 역들, 이름 놓는 쪽, 넓은 지도인지] */
