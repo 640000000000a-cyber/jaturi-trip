@@ -859,7 +859,7 @@ function wxc(t){
   if(!w)return `<p class="note">${!WX?wxb?'날씨 예보를 불러오고 있어요.':'날씨 예보를 불러오지 못했어요. 인터넷이 되면 다시 받아요.':'이날 날씨 예보는 아직 없어요.'}</p>`;
   const [k,n]=WXN(w[0]),h=new Date(WX.at),far=day-o>7;let fb='';
   if(F.includes(day)){const l=F.map(i=>[i,wxd(t,i)[1]]).filter(x=>x[1]&&x[1][4]!=null);if(l.length>1){const sc=f=>f[4]+(f[3]??0)*.5,m=l.reduce((p,q)=>sc(q[1])<sc(p[1])?q:p),now=l.find(x=>x[0]===F[0]),best=now&&sc(now[1])-sc(m[1])<=12?now:m,bad=seen(best[1])[0]==='c';
-    fb=`<div class="wf"><h3>후지산 보기 좋은 날</h3><div>${l.map(([i,f])=>`<button data-day="${i}" data-k="wf${i}" class="${i===best[0]&&!bad?'on':''}"><small>${md(dt(t,i))}</small>${wxi(WXN(f[0])[0])}<b>${seen(f)[1]}</b><small>구름 ${f[4]}%</small></button>`).join('')}</div><p>${bad?'세 날 모두 구름이 많아요. 전날 저녁에 다시 보세요.':best[0]===F[0]?`지금 일정대로 ${md(dt(t,F[0]))}요일에 가면 돼요.`:`지금 예보로는 ${md(dt(t,best[0]))}요일이 더 나아요. 전날 저녁에 한 번 더 보고 날을 바꾸세요.`}</p></div>`}}
+    fb=`<div class="wf"><h3>후지산 보기 좋은 날</h3><div>${l.map(([i,f])=>`<button data-day="${i}" data-k="wf${i}" class="${i===best[0]&&!bad?'on':''}"><small>${md(dt(t,i))}</small>${wxi({a:'sun',b:'part'}[seen(f)[0]]||((f[3]??0)<60?'cloud':WXN(f[0])[0]))}<b>${seen(f)[1]}</b><small>구름 ${f[4]}%</small></button>`).join('')}</div><p>${bad?'세 날 모두 구름이 많아요. 전날 저녁에 다시 보세요.':best[0]===F[0]?`지금 일정대로 ${md(dt(t,F[0]))}요일에 가면 돼요.`:`지금 예보로는 ${md(dt(t,best[0]))}요일이 더 나아요. 전날 저녁에 한 번 더 보고 날을 바꾸세요.`}</p></div>`}}
   return `<section class="wx"><div class="wn">${wxi(k)}<div><b>${n} <span>${w[1]}° / ${w[2]}°</span></b><small>${fu?'가와구치코':'도쿄'}${w[3]==null?'':`, 비나 눈 올 확률 ${w[3]}%`}</small></div></div>${fb}<p class="wa">${far?'일주일 넘게 남아 많이 바뀔 수 있어요. ':''}<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> 예보, ${h.getMonth()+1}.${h.getDate()} ${String(h.getHours()).padStart(2,'0')}:${String(h.getMinutes()).padStart(2,'0')}에 받음</p></section>`}
 
 /* ---------- 일본어 소리로 듣기 ---------- 휴대폰에 들어 있는 일본어 목소리를 쓴다 */
@@ -868,7 +868,7 @@ function speak(s,b){
   const y=window.speechSynthesis;if(!y||!window.SpeechSynthesisUtterance)return say('이 브라우저는 소리로 읽기를 지원하지 않아요.');
   const on=b.classList.contains('on');y.cancel();document.querySelectorAll('.on[data-sp]').forEach(e=>e.classList.remove('on'));if(on)return;
   const u=new SpeechSynthesisUtterance(s),v=y.getVoices(),j=v.filter(x=>/^ja/i.test(x.lang));if(v.length&&!j.length)return say('이 기기에 일본어 목소리가 없어요. 글자를 보여 주세요.');
-  u.lang='ja-JP';u.rate=.85;if(j.length)u.voice=j.find(x=>x.localService)||j[0];speak.u=u;const end=()=>b.classList.remove('on');u.onend=end;u.onerror=e=>{end();if(!/interrupted|canceled/.test(e.error))say('소리를 내지 못했어요. 음량과 무음 모드를 확인해 주세요.')};b.classList.add('on');y.speak(u)}
+  u.lang='ja-JP';u.rate=.85;const q=j.find(x=>/kyoko|o-ren|otoya|hattori|google/i.test(x.name));if(q)u.voice=q;speak.u=u;const end=()=>b.classList.remove('on');u.onend=end;u.onerror=e=>{end();if(!/interrupted|canceled/.test(e.error))say('소리를 내지 못했어요. 음량과 무음 모드를 확인해 주세요.')};b.classList.add('on');y.speak(u)}
 $('dlg').addEventListener('close',()=>window.speechSynthesis?.cancel());
 
 /* ---------- 지금 내 위치 알리기 ----------
