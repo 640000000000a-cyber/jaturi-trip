@@ -154,6 +154,14 @@ button.sg2{display:flex;width:100%;align-items:center;gap:12px;text-align:left}b
 .rf h3 small{font-weight:400;color:var(--mute)}.stg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px;justify-items:center}.stm{position:relative;width:104px;height:104px;border-radius:50%;border:2px dashed var(--line);display:grid;align-content:center;justify-items:center;gap:1px;padding:0 6px;text-align:center;color:var(--mute)}.stm b{font-size:14px;line-height:1.15;font-weight:600;overflow-wrap:anywhere}.stm span{font-size:12px;line-height:1.15}.stm small{font-size:12px}
 .stm.ok{border:3px solid var(--sc);box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4.5px var(--sc);background:var(--card);color:var(--ink);transform:rotate(var(--sr))}.stm.ok small{font-weight:700}.stm>i{position:absolute;right:0;top:0;min-width:24px;height:24px;border-radius:12px;background:var(--tint);color:#fff;font:600 13px/24px var(--f)}
 @media(prefers-reduced-motion:no-preference){.stm.nw{animation:stm .5s cubic-bezier(.2,1.4,.4,1) both}@keyframes stm{from{transform:rotate(var(--sr)) scale(2.2);opacity:0}}}
+.am{border-radius:24px;overflow:hidden;background:#f3f1ea}.am svg{display:block;width:100%;height:auto}.am [data-ar]{cursor:pointer;outline:0}.am [data-ar]:focus-visible rect{stroke:#1f7a4d;stroke-width:5}.ah{margin:18px 0 8px;font-size:17px}
+.mk{font:700 35px var(--f);fill:#1c1c1e;paint-order:stroke;stroke:#f3f1ea;stroke-width:8px;letter-spacing:-.02em}.mj{font:500 23px var(--f);fill:#4c4c52;paint-order:stroke;stroke:#f3f1ea;stroke-width:7px}.mn{font:700 29px var(--f);fill:#fff}.mw{font:700 34px var(--f);fill:#1f6b43}.mb{font:500 27px var(--f);fill:#40708c}.ml{font:500 25px var(--f);fill:#54774a}
+.al{background:var(--card);border-radius:24px;padding:0 16px;margin-top:6px}.al li+li{border-top:.5px solid var(--line)}.al button{display:flex;gap:12px;align-items:center;width:100%;padding:12px 0;min-height:60px;text-align:left}.al i,.ad h3 i{flex:none;width:30px;height:30px;border-radius:15px;color:#fff;font-style:normal;font-weight:700;font-size:16px;display:inline-grid;place-items:center}.al small{display:block;color:var(--mute);font-size:14px}.al b{display:block;font-weight:600}.al div{flex:1;min-width:0}
+.ad h3 i{width:26px;height:26px;font-size:14px;margin-right:8px;vertical-align:middle}.ai button{display:block;width:100%;text-align:left;padding:10px 0;min-height:48px}.ai small{display:block;color:var(--mute);font-variant-numeric:tabular-nums}.ai b{font-weight:600}
+.fd a{display:flex;gap:12px;align-items:center;padding:11px 0;color:inherit;text-decoration:none}.fd li+li{border-top:.5px solid var(--line)}.fd a>div{flex:1;min-width:0}.fd b{font-weight:600}.fd small{display:block;color:var(--mute);font-size:14px}.fd em{flex:none;font-style:normal;text-align:right}.fd em b{font-size:20px;color:var(--link);font-variant-numeric:tabular-nums}.ad .fd,.gd .fd{background:var(--card);border-radius:20px;padding:0 14px}
+.fdb{display:block;width:calc(100% - 24px);margin:0 12px 8px;min-height:44px;border-radius:16px;background:var(--warm);color:var(--gold);font-size:15px;font-weight:600;text-align:center}
+.wl{display:flex;align-items:center;gap:9px;padding-bottom:10px;margin-bottom:10px;border-bottom:.5px solid var(--line)}.wl svg.i{width:26px;height:26px}.wl p{margin:0}.wl b{font-size:19px;font-variant-numeric:tabular-nums}.wp{margin:10px 0 2px;font-size:15px;font-weight:500}.wh{display:flex;gap:2px;overflow-x:auto;margin:0 -16px;padding:4px 12px;scrollbar-width:none}.wh::-webkit-scrollbar{display:none}.wh div{flex:none;width:50px;text-align:center}.wh svg.i{width:24px;height:24px;margin:2px auto;display:block}.wh b,.wh small{display:block;font-size:14px;font-variant-numeric:tabular-nums}.wh small{color:var(--mute)}.wh .hi{color:#1f6fb0;font-weight:700}
+@media(max-width:380px){nav button{font-size:11.5px}}
 /* 움직임과 재질: 누르면 바로 눌리고, 막대 가장자리는 선 대신 흐려진다 */
 button,a{transition:transform .25s cubic-bezier(.2,.9,.3,1),opacity .2s}button:active,a:active{transform:scale(.97);opacity:.75;transition-duration:.08s}
 .it>button:first-child:active,.tx:active,.ex:active,.nt2:active,.tm:active,.pl button:active{transform:none;opacity:.5}
@@ -273,7 +281,7 @@ function pet(k){const mom=k==='m';if(mom)k='p';const [c,l]=PET[k],S=`stroke="${l
   return `${ear}<path d="M8 50C8 24 20 14 36 14S64 24 64 50Z" fill="${c}" ${S}/><path d="M17 27c4-6 9-8 14-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/>${k==='b'?'<path d="M14 49C13 30 20 24 27 24c5 0 7 3 9 5 2-2 4-5 9-5 7 0 14 6 13 25Z" fill="#fff"/>':k==='p'?'<ellipse cx="36" cy="40.500" rx="12" ry="8.500" fill="#f8dcb8"/>':''}<g fill="#3a2a30"><circle cx="26" cy="33" r="3"/><circle cx="46" cy="33" r="3"/></g><g fill="#fff"><circle cx="25" cy="32" r="1.100"/><circle cx="45" cy="32" r="1.100"/></g><g fill="#ff9dbb" opacity=".85"><ellipse cx="18.500" cy="40" rx="4.500" ry="3"/><ellipse cx="53.500" cy="40" rx="4.500" ry="3"/></g>${k==='p'?`<ellipse cx="36" cy="36.500" rx="3.600" ry="2.600" fill="#3a2a30"/><path d="M36 39v2M31.500 41q2.200 3 4.500 0 2.300 3 4.500 0" fill="none" ${D} style="stroke-width:1.800"/>${mom?'<g fill="#ff8fc0" stroke="#c2467e" stroke-width="2" stroke-linejoin="round"><path d="M54 13c-4-6-11-6-11 0s7 6 11 0c4-6 11-6 11 0s-7 6-11 0Z"/><circle cx="54" cy="13" r="3"/></g>':''}`:k==='c'?`<path d="M31.500 38q2.200 3 4.500 0 2.300 3 4.500 0" fill="none" ${D} style="stroke-width:1.800"/>`:'<path d="M31 37q5-4 10 0-5 6-10 0Z" fill="#ffa63f" stroke="#a8620f" stroke-width="1.800" stroke-linejoin="round"/>'}<g fill="${c}" ${S}><ellipse cx="19" cy="50" rx="7.500" ry="5"/><ellipse cx="53" cy="50" rx="7.500" ry="5"/></g>`}
 const P=[['p','아빠'],['m','엄마'],['b','아들'],['c','딸']],WHO=[['all','함께'],['each','각자'],...P],nm=k=>WHO.find(x=>x[0]===k)?.[1]||'';
 const face=k=>`<svg viewBox="2 -14 68 72" aria-hidden="true">${pet(k)}</svg>`;
-const I={rail:'<rect x="5.500" y="3" width="13" height="14" rx="3.500"/><path d="M5.500 10.500h13M8.500 14h.01M15.500 14h.01M8.500 17l-2 4M15.500 17l2 4"/>',cal:'<rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10h17M8 2.500v4M16 2.500v4"/>',bag:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M9 8V5.500a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2V8M4 13h16"/>',jp:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.500v.01"/>',won:'<circle cx="12" cy="12" r="9"/><path d="m7.500 8.500 2.200 7L12 9l2.300 6.500 2.200-7M6.500 12h11"/>',ok:'<path d="m5 12.500 4.500 4.500L19 7.500"/>',pin:'<path d="M12 21c-4.500-5-6.500-8-6.500-11a6.500 6.500 0 0 1 13 0c0 3-2 6-6.500 11Z"/><circle cx="12" cy="10" r="2.200"/>',spk:'<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>',chat:'<path d="M20 11.500a7.500 7.500 0 0 1-11 6.600L4 19.500l1.500-4.300A7.500 7.500 0 1 1 20 11.500Z"/>',swap:'<path d="M4 8h14l-3.500-3.500M20 16H6l3.500 3.500"/>',full:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',turn:'<path d="M19 12a7 7 0 1 1-2.500-5.400M17 3v4h-4"/>',plus:'<path d="M12 5v14M5 12h14"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'},ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+const I={rail:'<rect x="5.500" y="3" width="13" height="14" rx="3.500"/><path d="M5.500 10.500h13M8.500 14h.01M15.500 14h.01M8.500 17l-2 4M15.500 17l2 4"/>',cal:'<rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10h17M8 2.500v4M16 2.500v4"/>',bag:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M9 8V5.500a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2V8M4 13h16"/>',jp:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.500v.01"/>',won:'<circle cx="12" cy="12" r="9"/><path d="m7.500 8.500 2.200 7L12 9l2.300 6.500 2.200-7M6.500 12h11"/>',ok:'<path d="m5 12.500 4.500 4.500L19 7.500"/>',pin:'<path d="M12 21c-4.500-5-6.500-8-6.500-11a6.500 6.500 0 0 1 13 0c0 3-2 6-6.500 11Z"/><circle cx="12" cy="10" r="2.200"/>',spk:'<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>',chat:'<path d="M20 11.500a7.500 7.500 0 0 1-11 6.600L4 19.500l1.500-4.300A7.500 7.500 0 1 1 20 11.500Z"/>',map:'<path d="m3.500 6.500 5.500-2.500 6 2.500 5.500-2.500v13.500L15 20l-6-2.500L3.500 20ZM9 4v13.500M15 6.500V20"/>',swap:'<path d="M4 8h14l-3.500-3.500M20 16H6l3.500 3.500"/>',full:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',turn:'<path d="M19 12a7 7 0 1 1-2.500-5.400M17 3v4h-4"/>',plus:'<path d="M12 5v14M5 12h14"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'},ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
 const CUR={KRW:['원화만',1,'원'],JPY:['일본 엔',8.1636,'엔'],USD:['미국 달러',0,'달러'],EUR:['유로',0,'유로'],TWD:['대만 달러',0,'대만 달러'],THB:['태국 밧',0,'밧'],VND:['베트남 동',0,'동']};
 const CAT=['항공','숙소','교통','식비','입장료','쇼핑','기타'],GR=['예약','호텔에 확인할 것','출발 전','준비물','출발 전날 체크'];
 
@@ -374,7 +382,7 @@ function head(t){
   if(!t)return '<h1>가족 여행 준비</h1>';
   const o=off(t),n=t.days.length,e=t.start&&dt(t,n-1);
   const s=!t.start?'<u>출발 날짜 정하기</u>':`${md(dt(t,0))} ~ ${md(e)}, <u>${o<0?`${-o}일 남았어요`:o<n?`여행 ${o+1}일째`:'다녀왔어요'}</u>`;
-  return `<div class="hl"><div><h1>${tab==='plan'?E(t.name):{pack:'준비물',pay:'경비',rail:'노선도',info:t.cur==='JPY'?'일본 정보':'환율'}[tab]}</h1>${tab==='plan'?`<button id="dd" data-o="trip" data-k="dd">${s}</button>`:''}</div><button class="btn q s" data-o="trips" data-k="tr">여행 목록</button></div>`+stat()}
+  return `<div class="hl"><div><h1>${tab==='plan'?E(t.name):{pack:'준비물',pay:'경비',rail:'노선도',map:'지도',info:t.cur==='JPY'?'일본 정보':'환율'}[tab]}</h1>${tab==='plan'?`<button id="dd" data-o="trip" data-k="dd">${s}</button>`:''}</div><button class="btn q s" data-o="trips" data-k="tr">여행 목록</button></div>`+stat()}
 const map=x=>x.q?`<a href="https://www.google.com/maps/search/?api=1&query=${E(encodeURIComponent(x.q))}" target="_blank" rel="noopener" aria-label="${E(x.t)} 지도 열기">${ic('pin')}지도</a>`:'';
 const todo=t=>{const l=t.pack.filter(x=>x.g==='예약'&&!full(x));return l.length?`<button class="td" data-tab="pack" data-k="td"><b>먼저 확인할 예약 ${l.length}개</b><small>${E(l.map(x=>x.t).join(', '))}</small></button>`:''};
 const note=s=>{const [a,...b]=String(s||'').split('\n');return !a?'':b.length?`<details class="nt"><summary>${J(a)}</summary><p>${J(b.join('\n'),a)}</p></details>`:`<p class="note">${J(a)}</p>`};
@@ -395,7 +403,7 @@ function plan(t){
   const now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),nx=td===day?l.find(x=>x.at&&x.at>=hm)?.id:'';
   return `${nowc(t)}${locc(t)}<details class="bk" ${bk?"open":""}><summary>항공편과 숙소</summary>${(t.book||[]).map(x=>`<div class="it"><button data-o="book" data-a="${E(x.id)}" data-k="${E(x.id)}"><b>${J(x.t)}</b><small>${J(x.m,x.t)}</small></button>${map(x)}</div>`).join("")}<button class="lk" data-o="book" data-k="nb">${ic("plus")}예약 정보 추가</button><button class="lk" data-o="${t.home?'home':'homeed'}" data-k="hb" style="margin-left:18px">숙소 주소 ${t.home?'크게 보기':'넣기'}</button></details>${todo(t)}<div class="chips" id="dc">${t.days.map((x,i)=>`<button data-day="${i}" data-k="d${i}" aria-pressed="${i===day}">${i+1}일차${t.start?`<small>${md(dt(t,i))}</small>`:''}</button>`).join('')}</div>
   <div class="row"><h2>${J(D.t||`${day+1}일차`)}</h2><button class="lk" data-o="day" data-k="de">제목 고치기</button></div>${wxc(t)}${swb(t)}${note(D.n)}<div class="it mt"><button data-o="meet" data-k="mt"><small>흩어지면 만날 곳</small><b>${J(D.meet||'아직 정하지 않았어요. 눌러서 정하기')}</b></button>${map({q:D.mq,t:D.meet})}</div><button class="btn q lb" data-lc data-k="loc">${ic('pin')}지금 내 위치 알리기</button><p class="note">누를 때 한 번만 가족에게 보이고, 하루가 지나면 지워져요.</p>${t.cur==='JPY'?`<button class="btn q full rbt" data-o="rail" data-a="${dayway(t,day).length?day:-1}" data-k="rl">${(W=>W.length?`이날 타는 길, 교통비 ${fyen(daysum(W))}`:'한글·일본어 노선도')(dayway(t,day))}</button>${cardb(t,day)}`:''}
-  ${l.length?`<p class="note">일정을 누르면 길 안내가 나와요. 고치는 단추도 그 안에 있어요.</p><ul class="tl">${l.map(x=>`<li class="${x.id===nx?'nx':''}"><time>${E(x.at)}</time><i></i><div class="it"><button data-o="guide" data-a="${E(x.id)}" data-k="${E(x.id)}">${x.id===nx?'<em>다음 일정</em>':''}<b>${J(x.t)}</b>${a0(x)?`<span class="og">처음 시간 ${E(a0(x))}</span>`:''}${x.m?`<small>${J(x.m,x.t)}</small>`:''}</button>${(w=>{const f=cost(x,w.R);return f||w.R.length?`<p class="fr">${w.from?'앞 일정에서 오는 교통비':'교통비'} ${f?`한 사람 ${fyen(f)}`:fyen(f)}</p>`:''})(trip1(t,x))}<div class="lk2">${links(t,x)}<button ${links(t,x)?'class="cbt" ':''}data-o="cm" data-a="${E(x.id)}" data-k="c${E(x.id)}" aria-label="${E(x.t)}에 한마디 남기기">${ic('chat')}${links(t,x)?'':'한마디 남기기'}</button></div>${cml(t,x.id)}</div></li>`).join('')}</ul>`:'<p class="no">아직 일정이 없어요. 가고 싶은 곳부터 넣어 보세요.</p>'}
+  ${l.length?`<p class="note">일정을 누르면 길 안내가 나와요. 고치는 단추도 그 안에 있어요.</p><ul class="tl">${l.map(x=>`<li class="${x.id===nx?'nx':''}"><time>${E(x.at)}</time><i></i><div class="it"><button data-o="guide" data-a="${E(x.id)}" data-k="${E(x.id)}">${x.id===nx?'<em>다음 일정</em>':''}<b>${J(x.t)}</b>${a0(x)?`<span class="og">처음 시간 ${E(a0(x))}</span>`:''}${x.m?`<small>${J(x.m,x.t)}</small>`:''}</button>${x.fd?.length?`<button class="fdb" data-o="eat" data-a="${E(x.id)}" data-k="e${E(x.id)}">근처 추천 식당 ${x.fd.length}곳, 평점 ${Math.max(...x.fd.map(f=>f[2])).toFixed(1)}까지</button>`:''}${(w=>{const f=cost(x,w.R);return f||w.R.length?`<p class="fr">${w.from?'앞 일정에서 오는 교통비':'교통비'} ${f?f.ps?frt(f):`한 사람 ${fyen(f)}`:fyen(f)}</p>`:''})(trip1(t,x))}<div class="lk2">${links(t,x)}<button ${links(t,x)?'class="cbt" ':''}data-o="cm" data-a="${E(x.id)}" data-k="c${E(x.id)}" aria-label="${E(x.t)}에 한마디 남기기">${ic('chat')}${links(t,x)?'':'한마디 남기기'}</button></div>${cml(t,x.id)}</div></li>`).join('')}</ul>`:'<p class="no">아직 일정이 없어요. 가고 싶은 곳부터 넣어 보세요.</p>'}
   <button class="btn full" data-o="item" data-k="ni">일정 추가</button>${l.some(x=>x.at)&&!(off(t)>day)?`<button class="btn q full rbt" data-o="late" data-a="${day}" data-k="lt">늦었을 때 시간 미루기</button>`:''}<p style="text-align:center"><button class="lk" data-copy data-k="cp">${ic('copy')}이날 일정을 글로 복사</button></p>${lines(t)}`}
 /* 예약 표: 준비물의 예약 묶음 가운데 날짜(d)가 있는 것 */
 const tks=t=>t.pack.filter(x=>x.g==='예약'&&x.d!==undefined&&x.d!=='').sort((a,b)=>a.d-b.d||((a.at||'99')<(b.at||'99')?-1:1));
@@ -531,6 +539,25 @@ const ST={};`押上|오시아게|1500|300|r
 学芸大学|가쿠게이다이가쿠|140|1230|l
 都立大学|도리쓰다이가쿠|140|1300|l
 自由が丘|자유가오카|140|1380|r
+広尾|히로오|420|1120|b
+六本木|롯폰기|570|1060|b
+神谷町|가미야초|720|990|b
+虎ノ門ヒルズ|도라노몬힐즈|800|890|l
+日比谷|히비야|975|825|b
+築地|쓰키지|1260|910|r
+八丁堀|핫초보리|1330|860|r
+茅場町|가야바초|1330|770|r
+小伝馬町|고덴마초|1130|560|r
+仲御徒町|나카오카치마치|1060|350|r
+代々木上原|요요기우에하라|40|640|l
+下北沢|시모키타자와|-60|740|l
+町田|마치다|-60|920|l
+本厚木|혼아쓰기|-60|1100|l
+小田原|오다와라|-60|1290|l
+箱根湯本|하코네유모토|-60|1450|l
+強羅|고라|-60|1620|l
+早雲山|소운잔|-60|1780|l
+大涌谷|오와쿠다니|-60|1940|l
 田園調布|덴엔초후|140|1450|r
 多摩川|다마가와|140|1520|r
 新丸子|신마루코|140|1590|r
@@ -564,6 +591,12 @@ C:['지요다선','千代田線','#00a650','#fff','明治神宮前 表参道','�
 TY:['도큐 도요코선','東急東横線','#b5002d','#fff','渋谷 代官山 中目黒 祐天寺 学芸大学 都立大学 自由が丘 田園調布 多摩川 新丸子 武蔵小杉 元住吉 日吉 綱島 大倉山 菊名 妙蓮寺 白楽 東白楽 反町 横浜','요코하마 방면 横浜方面','시부야 방면 渋谷方面'],
 JT:['JR 도카이도선','東海道線','#f0861a','#1c1c1e','東京 新橋 品川 川崎 横浜','요코하마 방면 横浜・小田原方面','도쿄 방면 東京・上野方面',[11,0]],
 MM:['미나토미라이선','みなとみらい線','#1b6fb3','#fff','横浜 新高島 みなとみらい 馬車道 日本大通り 元町・中華街','모토마치·주카가이 방면 元町・中華街方面','시부야 방면 横浜・渋谷方面'],
+H:['히비야선','日比谷線','#8a8d91','#fff','中目黒 恵比寿 広尾 六本木 神谷町 虎ノ門ヒルズ 霞ケ関 日比谷 銀座 東銀座 築地 八丁堀 茅場町 人形町 小伝馬町 秋葉原 仲御徒町 上野','긴자·기타센주 방면 銀座・北千住方面','에비스·나카메구로 방면 恵比寿・中目黒方面',[0,9]],
+OH:['오다큐선','小田急線','#1f78c8','#fff','新宿 代々木上原 下北沢 町田 本厚木 小田原','오다와라 방면 小田原方面','신주쿠 방면 新宿方面'],
+OT:['하코네 등산선','箱根登山線','#c0392b','#fff','小田原 箱根湯本','하코네유모토 방면 箱根湯本方面','오다와라 방면 小田原方面'],
+HT:['하코네 등산전철','箱根登山電車','#d9622b','#fff','箱根湯本 強羅','고라 방면 強羅方面','하코네유모토 방면 箱根湯本方面'],
+HC:['하코네 케이블카','箱根ケーブルカー','#7a8f1e','#fff','強羅 早雲山','소운잔 방면 早雲山方面','고라 방면 強羅方面'],
+HR:['하코네 로프웨이','箱根ロープウェイ','#8e5bb0','#fff','早雲山 大涌谷','오와쿠다니 방면 大涌谷・桃源台方面','소운잔 방면 早雲山方面'],
 KS:['게이세이 액세스 특급','京成 アクセス特急','#1a3b8f','#fff','成田空港 空港第2ビル 押上','오시아게·하네다 방면 押上・羽田空港方面','나리타공항 방면 成田空港方面']};
 for(const k in LN)LN[k][4]=LN[k][4].split(' ');
 /* 역 이름이 노선마다 다른 곳 */
@@ -583,7 +616,7 @@ function tokyoSvg(legs,st,sp){
   const on=new Set(st?[st]:[]),seg=[],P=(l,s)=>{const o=LN[l][7]||[0,0];return [ST[s][1]+o[0],ST[s][2]+o[1]].join()};
   for(const g of legs){const S=g.L[4],q=g.ring?Array.from({length:g.ring[1]+1},(_,i)=>S[(g.ring[0]+i)%(S.length-1)]):S.slice(g.i,g.j+1);seg.push([g.l,q]);if(!sp)on.add(g.x[1]).add(g.x[2])}
   const dim=legs.length>0||!!sp,pl=(l,q,w)=>`<polyline points="${q.map(s=>P(l,s)).join(' ')}" stroke="${LN[l][2]}" stroke-width="${w}"/>`,use=new Set([...seg.flatMap(x=>x[1]),...sp||[]]),cnt={},own={};for(const k in LN)for(const s of new Set(LN[k][4])){cnt[s]=(cnt[s]||0)+1;own[s]=k}
-  return `<svg viewBox="-70 -20 1720 2060" role="img" aria-label="도쿄 노선 약도"><g fill="none" stroke-linejoin="round" stroke-linecap="round"><g ${dim?'opacity=".22"':''}>${Object.keys(LN).map(l=>pl(l,LN[l][4],l==='JY'?13:9)).join('')}</g>${seg.map(x=>pl(x[0],x[1],17)).join('')}</g>
+  return `<svg viewBox="-330 -20 1980 2060" role="img" aria-label="도쿄 노선 약도"><g fill="none" stroke-linejoin="round" stroke-linecap="round"><g ${dim?'opacity=".22"':''}>${Object.keys(LN).map(l=>pl(l,LN[l][4],l==='JY'?13:9)).join('')}</g>${seg.map(x=>pl(x[0],x[1],17)).join('')}</g>
   <g text-anchor="middle">${Object.entries(ST).map(([j,[k,x,y,a]])=>{if(cnt[j]<2){const o=LN[own[j]][7];if(o){x+=o[0];y+=o[1]}}const u=on.has(j),big=cnt[j]>1||u,g=a==='l'?'end':a==='r'?'start':'middle',X=a==='l'?x-20:a==='r'?x+20:x,Y=a==='t'?y-34:a==='b'?y+35:y-1;return `<g ${dim&&!use.has(j)?'opacity=".3"':''}><circle cx="${x}" cy="${y}" r="${u?15:big?11:7}" fill="#fff" stroke="${u?'#ff3b30':'#1c1c1e'}" stroke-width="${u?7:big?4:3}"/>${sp&&sp.has(j)?`<circle cx="${x}" cy="${y}" r="19" fill="#1f7a4d" stroke="#fff" stroke-width="3"/><path d="M${x-8} ${y}l6 6 10-12" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/>`:''}<text x="${X}" y="${Y}" text-anchor="${g}" class="rk ${u?'ru':''}">${k}</text><text x="${X}" y="${Y+17}" text-anchor="${g}" class="rj" lang="ja">${j}</text></g>`}).join('')}</g></svg>`}
 const FJ=[['新宿','신주쿠',120,3],['立川','다치카와',205,1],['八王子','하치오지',290,1],['高尾','다카오',375,2],['大月','오쓰키',490,3],['都留文科大学前','쓰루분카다이가쿠마에',580,1],['下吉田','시모요시다',670,3],['月江寺','겟코지',765,2],['富士山','후지산',850,3],['富士急ハイランド','후지큐하이랜드',935,3],['河口湖','가와구치코',1030,3]];
 function fujiSvg(on){
@@ -602,9 +635,9 @@ const gdir=(a,b)=>`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComp
 const FS=[['JC','#f15a22','新宿','高尾','주오선 쾌속 中央線 快速','약 1시간','다카오 방면 高尾方面','신주쿠·도쿄 방면 新宿・東京方面'],['JC','#1f5fb0','高尾','大月','주오본선 보통 中央本線 普通','약 40분','오쓰키·고후 방면 大月・甲府方面','다카오·도쿄 방면 高尾・東京方面'],['FJ','#1b8a97','大月','河口湖','후지큐행선 보통 富士急行線 普通','약 55분','가와구치코 방면 河口湖方面','오쓰키 방면 大月方面']];
 const fi=j=>FJ.findIndex(x=>x[0]===j),fk=j=>FJ[fi(j)]?.[1]||ST[j]?.[0]||j;
 const fleg=(a,b)=>{const i=fi(a),k=fi(b);if(i<0||k<0||i===k)return [];const up=k>i,lo=Math.min(i,k),hi=Math.max(i,k),l=FS.map(s=>{const p=Math.max(lo,fi(s[2])),q=Math.min(hi,fi(s[3]));return p<q&&{s,a:FJ[up?p:q][0],b:FJ[up?q:p][0],m:p===fi(s[2])&&q===fi(s[3])?', '+s[5]:'',d:s[up?6:7]}}).filter(Boolean);return up?l:l.reverse()};
-const trow=g=>{const a=stn(g.l,g.x[1]),b=stn(g.l,g.x[2]);return `<li>${bdg(g.l)}<div><b>${jn(a[0],a[1])}<br>→ ${jn(b[0],b[1])}</b><small>${J(g.L[0].replace('도큐 ',''))}, ${g.l==='KS'?'약 50~60분':`${g.n} 정거장`}<br>${g.d}</small></div><a class="lk" href="${E(gdir(a[1],b[1]))}" target="_blank" rel="noopener" aria-label="${a[0]}에서 ${b[0]}까지 지금 시각표 보기">시각</a></li>`};
+const trow=g=>{const a=stn(g.l,g.x[1]),b=stn(g.l,g.x[2]);return `<li>${bdg(g.l)}<div><b>${jn(a[0],a[1])}<br>→ ${jn(b[0],b[1])}</b><small>${J(g.L[0].replace('도큐 ',''))}, ${g.l==='KS'?'약 50~60분':TMN[g.l]?g.n===g.L[4].length-1?TMN[g.l]:'급행이나 각역정차':`${g.n} 정거장`}<br>${g.d}</small></div><a class="lk" href="${E(gdir(a[1],b[1]))}" target="_blank" rel="noopener" aria-label="${a[0]}에서 ${b[0]}까지 지금 시각표 보기">시각</a></li>`};
 const frow=x=>`<li><i class="rb" style="background:${x.s[1]};color:#fff">${x.s[0]}</i><div><b>${jn(fk(x.a),x.a)}<br>→ ${jn(fk(x.b),x.b)}</b><small>${J(x.s[4]+x.m)}<br>${x.d}</small></div><a class="lk" href="${E(gdir(x.a,x.b))}" target="_blank" rel="noopener" aria-label="${fk(x.a)}에서 ${fk(x.b)}까지 지금 시각표 보기">시각</a></li>`;
-const frt=f=>`${f?`한 사람 ${fyen(f)}, 네 사람 ${f.max?'최대 ':f.ap?'약 ':''}${num(f.y*4)}엔`:fyen(f)}`;
+const frt=f=>`${f?.ps?f.y?`한 사람 ${num(f.y)}엔, 네 사람 ${num(f.y*4)}엔 (${f.ps})`:`${f.ps}로 타요`:f?`한 사람 ${fyen(f)}, 네 사람 ${f.max?'최대 ':f.ap?'약 ':''}${num(f.y*4)}엔`:fyen(f)}`;
 const wl=w=>`${w.R.length?`<ul class="rl">${w.R.map(x=>x[0]==='F'?fleg(x[1],x[2]).map(frow).join(''):trow(leg(x))).join('')}</ul>`:''}<p class="fr">교통비 ${E(frt(w.f))}${w.f?.p?.length>1?`<small>${w.f.p.map(p=>`${p.o} ${num(p.y)}엔`).join(' + ')}</small>`:''}</p>`;
 function rail(el){
   const t=T(),it=ri&&t.plan.find(x=>x.id===ri),F=rm==='F',sv=rm==='S'&&!it,V=sv?visit(t):null,R=sv?[]:rts(t),legs=sv?V.legs:R.map(leg).filter(Boolean),fr=R.find(x=>x[0]==='F'),W=it?[{x:it,...trip1(t,it)}].map(w=>({...w,f:cost(it,w.R)})):!sv&&rd>=0?dayway(t,rd):[],fm=!!W[0]?.from&&!!it,st=it&&(!R.length||fm)?near(it):'',fl=it?(fr?fleg(fr[1],fr[2]):[]):fleg('新宿','河口湖'),fon=st&&!fm?[st]:it&&fr?[fr[1],fr[2],...fl.map(x=>x.a)]:['新宿','高尾','大月','下吉田','河口湖'],dl=el===$('dlg'),has=t.days.map((_,i)=>dayway(t,i).length?i:-1).filter(i=>i>=0),dsu=it?null:daysum(W);
@@ -616,10 +649,10 @@ function rail(el){
   :`<ul class="rl rg">${Object.keys(LN).map(l=>`<li>${bdg(l)}<div><b>${LN[l][0]}</b><small lang="ja">${LN[l][1]}</small></div></li>`).join('')}</ul>`}
   <p class="note">보기 쉽게 직접 그린 약도라 거리와 방향은 실제와 달라요. 주요 노선만 넣었고, 타기 전에 ‘시각’이나 역 안내에서 운행을 확인하세요. 교통비는 어른이 교통카드로 탈 때 값이고, 2026년 12월에 확인했어요.</p></${dl?'form':'div'}>`;
   const p=$('rp'),s=p.firstChild;if(dl&&!el.open)el.showModal();
-  const pts=st&&!fm&&ST[st]?[st]:legs.flatMap(g=>[g.x[1],g.x[2]]);if(F){rz=p.clientWidth}else if(pts.length){const q=pts.map(n=>ST[n]),xs=q.map(v=>v[1]),ys=q.map(v=>v[2]),w=Math.max(...xs)-Math.min(...xs)+330;rz=Math.max(1050,Math.min(1250,p.clientWidth*1720/w));s.style.width=rz+'px';const k=rz/1720;p.scrollLeft=((Math.max(...xs)+Math.min(...xs))/2+70)*k-p.clientWidth/2;p.scrollTop=((Math.max(...ys)+Math.min(...ys))/2+20)*k-p.clientHeight/2}
-  else rz=1150;
-  s.style.width=rz+'px';if(!F&&!pts.length){p.scrollLeft=rz*.5-p.clientWidth/2;p.scrollTop=rz*.3}
-  if(it&&!F&&legs.length){const v=pts.map(n=>ST[n]),k=rz/1720,g=i=>v.map(q=>q[i]),w=i=>(Math.max(...g(i))-Math.min(...g(i)))*k;if(w(1)>p.clientWidth-90)p.scrollLeft=(v[0][1]+70)*k-p.clientWidth/2;if(w(2)>p.clientHeight-90)p.scrollTop=(v[0][2]+20)*k-p.clientHeight/2}
+  const pts=st&&!fm&&ST[st]?[st]:legs.flatMap(g=>[g.x[1],g.x[2]]);if(F){rz=p.clientWidth}else if(pts.length){const q=pts.map(n=>ST[n]),xs=q.map(v=>v[1]),ys=q.map(v=>v[2]),w=Math.max(...xs)-Math.min(...xs)+330;rz=Math.max(1210,Math.min(1440,p.clientWidth*1980/w));s.style.width=rz+'px';const k=rz/1980;p.scrollLeft=((Math.max(...xs)+Math.min(...xs))/2+330)*k-p.clientWidth/2;p.scrollTop=((Math.max(...ys)+Math.min(...ys))/2+20)*k-p.clientHeight/2}
+  else rz=1324;
+  s.style.width=rz+'px';if(!F&&!pts.length){p.scrollLeft=rz*.6-p.clientWidth/2;p.scrollTop=rz*.3}
+  if(it&&!F&&legs.length){const v=pts.map(n=>ST[n]),k=rz/1980,g=i=>v.map(q=>q[i]),w=i=>(Math.max(...g(i))-Math.min(...g(i)))*k;if(w(1)>p.clientWidth-90)p.scrollLeft=(v[0][1]+330)*k-p.clientWidth/2;if(w(2)>p.clientHeight-90)p.scrollTop=(v[0][2]+20)*k-p.clientHeight/2}
   if(F&&it){const k=rz/600,y=FJ[fi(fon[0])][2];p.scrollTop=fr&&fi(fr[1])>fi(fr[2])?(y+130)*k-p.clientHeight:(y-130)*k}
   const c=$('rc')?.querySelector('[aria-pressed=true]');if(c)c.parentNode.scrollLeft=c.offsetLeft-c.parentNode.offsetLeft-90;
   let d0=0,z0=0;const ds=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
@@ -627,7 +660,7 @@ function rail(el){
 /* 노선도 탭: 다시 그려도 보던 자리를 지킨다 */
 function railTab(keep){if(!$('dlg').open)$('dlg').innerHTML='';[rm,rd]=rs;ri='';if(rd>=T().days.length)rd=-1;rail($('rt'));if(keep&&keep[0]===rs.join()){const p=$('rp');rz=keep[1];p.firstChild.style.width=rz+'px';p.scrollLeft=keep[2];p.scrollTop=keep[3]}}
 function rgo(){if($('dlg').open)rail($('dlg'));else{rs=[rm,rd];railTab()}}
-function zoom(f){const p=$('rp'),n=Math.max(p.clientWidth,Math.min(2400,rz*f)),k=n/rz,x=p.scrollLeft+p.clientWidth/2,y=p.scrollTop+p.clientHeight/2;rz=n;p.firstChild.style.width=n+'px';p.scrollLeft=x*k-p.clientWidth/2;p.scrollTop=y*k-p.clientHeight/2}
+function zoom(f){const p=$('rp'),n=Math.max(p.clientWidth,Math.min(2760,rz*f)),k=n/rz,x=p.scrollLeft+p.clientWidth/2,y=p.scrollTop+p.clientHeight/2;rz=n;p.firstChild.style.width=n+'px';p.scrollLeft=x*k-p.clientWidth/2;p.scrollTop=y*k-p.clientHeight/2}
 
 /* ---------- 지명, 역명, 기차 이름에 일본어와 읽는 법 붙이기 ----------
    저장된 글은 그대로 두고 보여 줄 때만 붙인다. 그래서 가족이 고치거나 새로 넣은 일정에도 저절로 붙고, 역 이름으로 길을 찾는 기능에 영향이 없다.
@@ -647,6 +680,47 @@ const GL=(()=>{
 야마노테선|山手線|야마노테센
 JR 야마노테선|JR 山手線|제이아루 야마노테센
 사이쿄선|埼京線|사이쿄센
+히비야선|日比谷線|히비야센
+오다큐선|小田急線|오다큐센
+오다큐선 급행|小田急線 急行|오다큐센 큐코
+쾌속급행|快速急行|카이소쿠 큐코
+하코네 등산선|箱根登山線|하코네 도잔센
+하코네 등산전철|箱根登山電車|하코네 도잔 덴샤
+등산전철|登山電車|도잔 덴샤
+하코네 케이블카|箱根ケーブルカー|하코네 케부루카
+케이블카|ケーブルカー|케부루카
+하코네 로프웨이|箱根ロープウェイ|하코네 로푸웨이
+로망스카|ロマンスカー|로만스카
+하코네|箱根|
+하코네 프리패스|箱根フリーパス|하코네 후리파스
+하코네 유료|箱根湯寮|
+하치리|八里|
+오와쿠다니 키친|OWAKUDANI KITCHEN|
+도겐다이|桃源台|
+하코네유모토역 앞 상점가|箱根湯本駅前商店街|하코네유모토 에키마에 쇼텐가이
+에비스 가든 플레이스|恵比寿ガーデンプレイス|에비스 가든 푸레이스
+에비스 스카이워크|恵比寿スカイウォーク|에비스 스카이워쿠
+아자부다이|麻布台|
+아자부다이 힐즈|麻布台ヒルズ|아자부다이 히루즈
+슈에이샤 만가 아트 헤리티지|集英社マンガアートヘリテージ|슈에이샤 만가 아토 헤리테지
+팀랩 보더리스|チームラボボーダレス|치무라보 보다레스
+신주쿠 서던테라스|新宿サザンテラス|신주쿠 사잔 테라스
+미야마스자카|宮益坂|
+요코하마 미라이토|ヨコハマミライト|
+쓰키지 장외시장|築地場外市場|쓰키지 조가이 시조
+도쿄 미즈마치|東京ミズマチ|
+무야|むうや|
+우시지마 신사|牛嶋神社|우시지마 진자
+스미다 공원|隅田公園|스미다 코엔
+스미다 리버워크|すみだリバーウォーク|스미다 리바워쿠
+스카이트리 타운|スカイツリータウン|스카이쓰리 타운
+기타줏켄강|北十間川|기타줏켄가와
+아즈마바시|吾妻橋|
+가노야|叶屋|
+덴사이|天彩|
+가카시야|KAKASHIYA|
+호토 후도|ほうとう不動|
+다이코쿠야|大黒家|
 도카이도선|東海道線|도카이도센
 미나토미라이선|みなとみらい線|미나토미라이센
 요코하마 차이나타운|横浜中華街|요코하마 주카가이
@@ -760,16 +834,18 @@ const jn=(k,j)=>`${k} <span class="ja" lang="ja">${j}${GL[k]?.[1]?`(${GL[k][1]})
 /* ---------- 타는 길과 교통비 ----------
    길: 적어 둔 rt가 먼저고, 없으면 제목의 역 이름과 앞 일정의 역으로 찾는다. 그래서 일정을 고치면 노선도와 요금도 따라간다.
    요금: 어른 한 사람, 교통카드 기준. 2026년 12월 요금표. 요금이 바뀌면 KM 아래 표만 고친다 */
-const KM={Z:[0,1.3,2.7,4.1,5.1,6.7,7.1,8.8,9.5,10.8,12.5,14.4,15.4,16.8],G:[0,1.3,2,2.7,4,4.9,5.5,6.3,7.2,7.9,8.6,9.2,9.9,11,11.6,12.1,12.8,13.5,14.3],M:[0,.3,1,1.9,2.9,4.2,5.1,5.8,6.8,7.9,8.5,9.4,10.2,11,11.8,13.6,14.8,16.6],C:[0,.9],S:[0,.8,2.3,3.7,5,5.6,6.5,7.3,8.1,8.7,9.5,10.3,11.2],A:[0,.8,1.5,2.4,3.1,3.8,4.5,5.3,6.1,6.9,7.8],TY:[0,1.5,2.2,3.2,4.2,5.6,7,8.2,9,10.3,10.8,12.1,13.6,15.8,17.5,18.8,20.2,21.4,22.1,23.2,24.2],JT:[0,1.9,6.8,18.2,28.8],MM:[0,.8,1.7,2.6,3.2,4.1],JY:[0,.8,1.9,3.1,4.6,5.9,6.8,8.8,9.7,10.9,12.4,14,15.2,16.7,17.4,18.7,20.1,21,22.2,24,25.1,25.8,27.4,28.2,28.7,29.8,30.9,31.5,32.5,33.2,34.5]};
-const OP={Z:'도쿄메트로',G:'도쿄메트로',M:'도쿄메트로',C:'도쿄메트로',S:'도영',A:'도영',TY:'도큐',JT:'JR',MM:'미나토미라이선',JY:'JR',KS:'게이세이',F:'JR·후지큐행선'};
+const KM={Z:[0,1.3,2.7,4.1,5.1,6.7,7.1,8.8,9.5,10.8,12.5,14.4,15.4,16.8],G:[0,1.3,2,2.7,4,4.9,5.5,6.3,7.2,7.9,8.6,9.2,9.9,11,11.6,12.1,12.8,13.5,14.3],M:[0,.3,1,1.9,2.9,4.2,5.1,5.8,6.8,7.9,8.5,9.4,10.2,11,11.8,13.6,14.8,16.6],C:[0,.9],S:[0,.8,2.3,3.7,5,5.6,6.5,7.3,8.1,8.7,9.5,10.3,11.2],A:[0,.8,1.5,2.4,3.1,3.8,4.5,5.3,6.1,6.9,7.8],TY:[0,1.5,2.2,3.2,4.2,5.6,7,8.2,9,10.3,10.8,12.1,13.6,15.8,17.5,18.8,20.2,21.4,22.1,23.2,24.2],JT:[0,1.9,6.8,18.2,28.8],MM:[0,.8,1.7,2.6,3.2,4.1],H:[0,1,2.5,4.2,5.7,6.2,7,8.2,8.6,9,9.6,10.6,11.1,12,12.6,13.5,14.5,15],JY:[0,.8,1.9,3.1,4.6,5.9,6.8,8.8,9.7,10.9,12.4,14,15.2,16.7,17.4,18.7,20.1,21,22.2,24,25.1,25.8,27.4,28.2,28.7,29.8,30.9,31.5,32.5,33.2,34.5]};
+const OP={Z:'도쿄메트로',G:'도쿄메트로',M:'도쿄메트로',C:'도쿄메트로',S:'도영',A:'도영',TY:'도큐',JT:'JR',MM:'미나토미라이선',JY:'JR',H:'도쿄메트로',OH:'오다큐',OT:'오다큐',HT:'하코네 등산전철',HC:'하코네 등산전철',HR:'하코네 로프웨이',KS:'게이세이',F:'JR·후지큐행선'};
 const BAND={도쿄메트로:[[6,178],[11,209],[19,252],[27,293]],도영:[[4,178],[9,220],[15,272],[21,325]],도큐:[[3,140],[7,180],[21,0],[25,309]],미나토미라이선:[[3,193],[4.2,224]],JR:[[3,155],[6,199],[10,209],[15,243],[20,336],[28,0],[30,528]]};
 const FF={'新宿下吉田':2390,'新宿河口湖':2569,'下吉田河口湖':310,'新宿大月':1410,'大月下吉田':980,'大月河口湖':1170};
 /* 표로 셈하면 맞지 않아 검색 값으로 둔 구간 */
+/* 오다큐와 하코네는 두 역 사이 값으로 둔다. 신주쿠~하코네유모토 1,270 = 910 + 360 */
+const HF={'新宿小田原':910,'小田原箱根湯本':360,'箱根湯本強羅':460,'強羅早雲山':430,'大涌谷早雲山':2000,'早雲山大涌谷':2000},TMN={OH:'급행 약 1시간 40분',OT:'약 15분',HT:'약 40분',HC:'약 10분',HR:'약 10분'},HOP={JT:8,OH:22,OT:15,HT:40,HC:10,HR:10};
 const FX={'押上新宿':328};
 const km=x=>{const a=LN[x[0]][4].indexOf(x[1]),b=LN[x[0]][4].indexOf(x[2]),d=Math.abs(KM[x[0]][a]-KM[x[0]][b]);return x[0]==='JY'?Math.min(d,34.5-d):d};
 function fare(R){
   const P=[];for(const x of R){const o=OP[x[0]],l=P.at(-1);l&&l.o===o&&o!=='JR·후지큐행선'?l.r.push(x):P.push({o,r:[x]})}
-  let sum=0,ap=false;for(const p of P){const x=p.r[0];if(x[0]==='F')p.y=FF[x[1]+x[2]]||FF[x[2]+x[1]],ap=ap||p.y!==2569;else if(x[0]==='KS')p.y=['押上空港第2ビル','空港第2ビル押上'].includes(x[1]+x[2])?1194:0;else{const d=p.r.reduce((s,x)=>s+km(x),0);p.y=BAND[p.o]?.find(b=>d<=b[0])?.[1];if(p.o==='JR'&&p.y!==199&&p.y!==528)ap=true}if(!p.y)return null;sum+=p.y}
+  let sum=0,ap=false;for(const p of P){const x=p.r[0];if(x[0]==='F')p.y=FF[x[1]+x[2]]||FF[x[2]+x[1]],ap=ap||p.y!==2569;else if(x[0]==='KS')p.y=['押上空港第2ビル','空港第2ビル押上'].includes(x[1]+x[2])?1194:0;else if(TMN[x[0]])p.y=p.r.reduce((s,x)=>s+(HF[x[1]+x[2]]||HF[x[2]+x[1]]||NaN),0);else{const d=p.r.reduce((s,x)=>s+km(x),0);p.y=BAND[p.o]?.find(b=>d<=b[0])?.[1];if(p.o==='JR'&&p.y!==199&&p.y!==528)ap=true}if(!p.y)return null;sum+=p.y}
   const i=P.findIndex((p,i)=>P[i+1]&&[p.o,P[i+1].o].sort().join()==='도영,도쿄메트로');if(i>=0){const a=P[i],b=P[i+1],u=a.r[0][1],v=b.r.at(-1)[2],f=FX[u+v]||FX[v+u];sum-=a.y+b.y;const y=f||a.y+b.y-70;sum+=y;P.splice(i,2,{o:'도쿄메트로와 도영',y});if(!f&&!(a.y===178&&b.y===178))ap=true}
   return {y:sum,ap,p:P}}
 /* 역 이름 찾기: 글에 마지막으로 나오는 역 */
@@ -781,7 +857,7 @@ function way(a,b){
   const k=a+b;if(k in wm)return wm[k];const fa=!ST[a]||a==='新宿'&&!ST[b],fb=!ST[b]||b==='新宿'&&!ST[a];
   if(a===b)return wm[k]=[];if(fa&&fb)return wm[k]=[['F',a,b]];if(fb)return wm[k]=[...way(a,'新宿'),['F','新宿',b]];if(fa)return wm[k]=[['F',a,'新宿'],...way('新宿',b)];
   const D={},Q=[[0,a,'',null]];let e;while(Q.length){Q.sort((x,y)=>x[0]-y[0]);e=Q.shift();const id=e[1]+e[2];if(D[id])continue;D[id]=1;if(e[1]===b)break;
-    for(const l in LN){const S=LN[l][4],n=S.length;S.forEach((s,i)=>{if(s===e[1])for(const j of [i-1,i+1])if(j>=0&&j<n)Q.push([e[0]+(l==='JT'?8:l==='KS'?S[i]==='押上'||S[j]==='押上'?48:2:2)+(e[2]&&e[2]!==l?7:0),S[j],l,e])})}e=null}
+    for(const l in LN){const S=LN[l][4],n=S.length;S.forEach((s,i)=>{if(s===e[1])for(const j of [i-1,i+1])if(j>=0&&j<n)Q.push([e[0]+(HOP[l]?HOP[l]:l==='KS'?S[i]==='押上'||S[j]==='押上'?48:2:2)+(e[2]&&e[2]!==l?7:0),S[j],l,e])})}e=null}
   const R=[];for(;e&&e[3];e=e[3]){const o=R[0];if(o&&o[0]===e[2])o[1]=e[3][1];else R.unshift([e[2],e[3][1],e[1]])}return wm[k]=R}
 const hops=R=>R.reduce((s,x)=>s+(leg(x)?.n||9),0);
 /* 일정 하나의 길. rt: 타는 길, from: 앞 일정에서 오는 길인지 */
@@ -791,10 +867,10 @@ function trip1(t,x){
   let a='';if(mv){const m=x.t.match(/^(.*?)에서(?! 갈아)/);a=m?named(m[1]):''}for(let i=l.length-1;!a&&i>=0;i--)a=l[i].rt?.at(-1)?.[2]||near(l[i]);
   if(!a||a===b||/^(原宿明治神宮前|明治神宮前原宿|成田空港空港第2ビル|空港第2ビル成田空港)$/.test(a+b))return {R:[]};const R=way(a,b);return mv?{R}:hops(R)>1?{R,from:1}:{R:[]}}
 /* 일정을 고칠 때: 다른 곳이 되면 적어 둔 길과 요금을 버려 새로 찾게 한다. 글자만 고치면 그대로 둔다 */
-function follow(x,y){const o=named(x.t),n=named(y.t),s=s=>named(s.match(/^(.*?)에서(?! 갈아)/)?.[1]);if(n&&n!==o||s(y.t)!==s(x.t)){for(const k of ['rt','st','gd','fa'])delete x[k];if(y.q===(x.q||''))y.q=''}else if(y.q&&y.q!==(x.q||'')){delete x.st;const j=named(y.q,1);if(j)x.st=j}}
+function follow(x,y){const o=named(x.t),n=named(y.t),s=s=>named(s.match(/^(.*?)에서(?! 갈아)/)?.[1]);if(n&&n!==o||s(y.t)!==s(x.t)){for(const k of ['rt','st','gd','fa','fd'])delete x[k];if(y.q===(x.q||''))y.q=''}else if(y.q&&y.q!==(x.q||'')){delete x.st;const j=named(y.q,1);if(j)x.st=j}}
 const dayway=(t,d)=>t.plan.filter(x=>x.d===d).sort((a,b)=>(a.at||'99')<(b.at||'99')?-1:1).map(x=>({x,...trip1(t,x)})).map(w=>({...w,f:cost(w.x,w.R)})).filter(w=>w.R.length||w.f);
-const cost=(x,R)=>x.fa?{y:x.fa[0],max:!!x.fa[1],p:[{o:'버스'}]}:R.length?fare(R):null;
-const fyen=f=>f?`${f.max?'최대 ':f.ap?'약 ':''}${num(f.y)}엔`:'요금 확인 필요';
+const cost=(x,R)=>x.fa?{y:x.fa[0],max:!!x.fa[1],ps:x.fa[2],p:[{o:x.fa[2]||'버스'}]}:R.length?fare(R):null;
+const fyen=f=>f?f.ps&&!f.y?'프리패스로 타요':`${f.max?'최대 ':f.ap?'약 ':''}${num(f.y)}엔`:'요금 확인 필요';
 const daysum=W=>{const l=W.filter(w=>w.f);return l.length?{y:l.reduce((s,w)=>s+w.f.y,0),ap:l.some(w=>w.f.ap||w.f.max)||l.length<W.length}:null};
 
 /* ---------- 일본 정보: 2026-12-31에 확인한 내용. 규정이 바뀌면 여기만 고친다 ---------- */
@@ -827,10 +903,10 @@ function draw(){
   if(shutout||W||!D.ok){$('top').innerHTML='<h1>가족 여행 준비</h1>'+(U?stat():'');if(shutout&&$('lf')&&$('lm').value)return;
     $('v').innerHTML=(er&&U?`<p class="no">${E(why())}</p>`:'')+(shutout?loginBox():W?`<div class="no"><h2>누구세요?</h2><p>한 번만 고르면 돼요.</p><div class="pp">${P.map(([k,s])=>`<button data-iam="${k}">${face(k)}${s}</button>`).join('')}</div></div>`:er?'':'<p class="no">여행을 불러오고 있어요.</p>');return}
   const k=document.activeElement?.dataset?.k,x=$('dc')?.scrollLeft,t=T();
-  if(tab==='info'&&(!t||t.cur==='KRW')||tab==='rail'&&t?.cur!=='JPY')tab='plan';$('top').innerHTML=head(t);const keep=tab==='rail'&&$('rt')&&$('rp')?[rs.join(),rz,$('rp').scrollLeft,$('rp').scrollTop]:null;
-  $('nav').innerHTML=[['plan','cal','일정'],['pack','bag','준비물'],['pay','won','경비'],...(t?.cur==='JPY'?[['rail','rail','노선도']]:[]),...(!t||t.cur==='KRW'?[]:[['info','jp',t.cur==='JPY'?'일본 정보':'환율']])].map(a=>`<button data-tab="${a[0]}" data-k="t${a[0]}" ${tab===a[0]?'aria-current="page"':''}>${ic(a[1])}${a[2]}</button>`).join('');
-  $('v').innerHTML=(t?{plan,pack,pay,info,rail:()=>'<div id="rt"></div>'}[tab](t):'<div class="no"><p>아직 여행이 없어요.</p><button class="btn" data-o="newtrip">새 여행 만들기</button></div>')+FOOT();
-  if(t&&tab==='rail')railTab(keep);$('fab').hidden=!t||tab==='rail';
+  if(tab==='info'&&(!t||t.cur==='KRW')||(tab==='rail'||tab==='map')&&t?.cur!=='JPY')tab='plan';$('top').innerHTML=head(t);const keep=tab==='rail'&&$('rt')&&$('rp')?[rs.join(),rz,$('rp').scrollLeft,$('rp').scrollTop]:null;
+  $('nav').innerHTML=[['plan','cal','일정'],...(t?.cur==='JPY'?[['map','map','지도']]:[]),['pack','bag','준비물'],['pay','won','경비'],...(t?.cur==='JPY'?[['rail','rail','노선도']]:[]),...(!t||t.cur==='KRW'?[]:[['info','jp',t.cur==='JPY'?'일본 정보':'환율']])].map(a=>`<button data-tab="${a[0]}" data-k="t${a[0]}" ${tab===a[0]?'aria-current="page"':''}>${ic(a[1])}${a[2]}</button>`).join('');
+  $('v').innerHTML=(t?{plan,pack,pay,info,map:amap,rail:()=>'<div id="rt"></div>'}[tab](t):'<div class="no"><p>아직 여행이 없어요.</p><button class="btn" data-o="newtrip">새 여행 만들기</button></div>')+FOOT();
+  if(t&&tab==='rail')railTab(keep);$('fab').hidden=!t||tab==='rail'||tab==='map';if($('mc')){const b=$('mc').children[md0+1];$('mc').scrollLeft=b.offsetLeft-$('mc').clientWidth/2+b.offsetWidth/2}
   if($('dc')){if(x!=null)$('dc').scrollLeft=x;const b=$('dc').children[day],c=$('dc');if(b&&(b.offsetLeft<c.scrollLeft||b.offsetLeft+b.offsetWidth>c.scrollLeft+c.clientWidth))c.scrollLeft=b.offsetLeft-c.clientWidth/2+b.offsetWidth/2}
   if(k)[...document.querySelectorAll('[data-k]')].find(e=>e.dataset.k===k)?.focus({preventScroll:true})}
 
@@ -887,22 +963,24 @@ O.guide=a=>{const t=T(),x=t.plan.find(x=>x.id===a);if(!x)return;const w=trip1(t,
   <div class="fa gb"><button type="button" class="btn q" data-o="item" data-a="${E(x.id)}">일정 고치기</button></div>${(s=>s&&`<div class="lk2">${s}</div>`)(links(t,x))}${f||w.R.length?`<p class="gf">${w.from?'앞 일정에서 오는 교통비':'교통비'} ${E(frt(f))}</p>`:''}
   ${g.s?.length?`<h3>${G?(moving(x)?'이렇게 가요':'이렇게 해요'):w.from?'앞 일정에서 이렇게 와요':'이렇게 가요'}</h3><ol>${g.s.map(([s,q,r,m])=>`<li><div>${j(s)}${q?`<button type="button" class="sg2" data-sp="${E(q)}" aria-label="${E(q)} 소리로 듣기"><div><b lang="ja">${E(q)}</b>${r||m?`<span>${E([r,m&&m!==r?m:''].filter(Boolean).join(' · '))}</span>`:''}</div>${ic('spk')}</button>`:''}</div></li>`).join('')}</ol>`:''}
   ${G?'':`<p class="note">${g.s?.length?'새로 넣거나 이름을 바꾼 일정이라 노선으로 자동으로 만든 안내예요. 출구는 지도에서 확인하세요.':'이 일정에는 아직 길 안내가 없어요. 아래 단추와 지도로 찾아가세요.'}</p>`}
-  ${sec('매표소와 입구',g.g)}${sec('알아 두기',g.h)}${sec('확인하지 못한 것',g.u,'gu')}
+  ${x.fd?.length?`<section class="gx"><h3>근처 추천 식당</h3>${fdl(x)}</section>`:''}${sec('매표소와 입구',g.g)}${sec('알아 두기',g.h)}${sec('확인하지 못한 것',g.u,'gu')}
   ${show||g.p?.length?`<section class="gx"><h3>직원에게 보여 주기</h3>${[...(show?[['여기에 가고 싶어요',show+'に行きたいです','(곳 이름)니 이키타이데스']]:[]),...(g.p||[])].map(p=>`<div class="gp"><small>${E(p[0])}</small><b lang="ja">${E(p[1])}</b><span>${E(p[2])}</span>${spk(p[1])}${bgb(p[1],p[0])}</div>`).join('')}</section>`:''}
   <section class="gx"><h3>우리 가족 한마디</h3>${cml(t,x.id,1)}<button type="button" class="btn q full" data-o="cm" data-a="${E(x.id)}">한마디 남기기</button></section>
   ${g.r?.length?`<details class="gr"><summary>확인한 곳</summary>${g.r.map(r=>r[1]?`<a href="${E(r[1])}" target="_blank" rel="noopener">${E(r[0])}</a>`:`<span>${E(r[0])}</span>`).join('')}<p class="note">2027년 1월 1일에 확인했어요. 공사로 출구나 승강장이 바뀔 수 있으니 현장 표지를 먼저 따르세요.</p></details>`:''}
   <button type="button" class="btn" data-x>닫기</button></form>`;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0};
 /* ---------- 날씨 ----------
-   Open-Meteo 예보를 휴대폰에서 바로 받는다(열쇠도 계정도 쓰지 않고, 보내는 것은 도쿄와 가와구치코 좌표뿐이다). 한 시간마다 새로 받고, 끊기면 마지막 것을 보여 준다.
+   Open-Meteo 예보를 휴대폰에서 바로 받는다(열쇠도 계정도 쓰지 않고, 보내는 것은 도쿄, 가와구치코, 하코네 좌표뿐이다). 15분마다 새로 받고, 끊기면 마지막 것을 보여 준다.
    후지산은 가와구치코의 오전 9시~오후 3시 낮은 구름과 중간 구름으로 어림한다 */
-const WXK='jaturi-trip-wx',WXU='https://api.open-meteo.com/v1/forecast?latitude=35.71,35.50&longitude=139.81,138.76&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&hourly=cloud_cover_low,cloud_cover_mid&timezone=Asia%2FTokyo&forecast_days=16';
+const WXK='jaturi-trip-wx2',WXU='https://api.open-meteo.com/v1/forecast?latitude=35.71,35.50,35.23&longitude=139.81,138.76,139.10&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&current=temperature_2m,weather_code,precipitation&hourly=cloud_cover_low,cloud_cover_mid,precipitation_probability,temperature_2m,weather_code&timezone=Asia%2FTokyo&forecast_days=16';
 let WX=null,wxb=false,wxe=0;try{WX=JSON.parse(localStorage.getItem(WXK))}catch(e){}
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+/* 시간별 예보는 오늘부터 사흘치만 남긴다 */
+function wxmore(l){const h={};l.forEach((p,i)=>{const H=p.hourly;if(H.weather_code)for(const k of p.daily.time.slice(0,3))H.time.forEach((s,j)=>{if(s.startsWith(k)&&H.weather_code[j]!=null)((h[k]||=[])[i]||=[]).push([+s.slice(11,13),H.precipitation_probability[j]??0,Math.round(H.temperature_2m[j]),H.weather_code[j]])})});return {h,c:l.map(p=>p.current?[Math.round(p.current.temperature_2m),p.current.weather_code,p.current.precipitation]:null)}}
 function wxread(l){const o={};l.forEach((p,i)=>p.daily.time.forEach((k,n)=>{const D=p.daily,c=p.hourly.time.flatMap((h,j)=>h.startsWith(k)&&+h.slice(11,13)>=9&&+h.slice(11,13)<=15&&p.hourly.cloud_cover_low[j]!=null?[Math.max(p.hourly.cloud_cover_low[j],p.hourly.cloud_cover_mid[j]??0)]:[]);
   if(D.weather_code[n]!=null)(o[k]||=[])[i]=[D.weather_code[n],Math.round(D.temperature_2m_max[n]),Math.round(D.temperature_2m_min[n]),D.precipitation_probability_max[n],c.length?Math.round(c.reduce((a,b)=>a+b)/c.length):null]}));return o}
 async function wx(t){
-  if(wxb||!t?.start||t.cur!=='JPY'||WX&&Date.now()-WX.at<36e5||Date.now()-wxe<3e5||off(t)>=t.days.length||off(t)<-16-t.days.length)return;wxb=true;
-  try{const r=await fetch(WXU,{signal:AbortSignal.timeout?.(12000)});if(!r.ok)throw 0;const d=wxread(await r.json());if(!Object.keys(d).length)throw 0;WX={at:Date.now(),d};try{localStorage.setItem(WXK,JSON.stringify(WX))}catch(e){}wxe=0}catch(e){wxe=Date.now()}
+  if(wxb||!t?.start||t.cur!=='JPY'||WX&&Date.now()-WX.at<9e5||Date.now()-wxe<3e5||off(t)>=t.days.length||off(t)<-16-t.days.length)return;wxb=true;
+  try{const r=await fetch(WXU,{signal:AbortSignal.timeout?.(12000)});if(!r.ok)throw 0;const j=await r.json(),d=wxread(j);if(!Object.keys(d).length)throw 0;WX={at:Date.now(),d,...wxmore(j)};try{localStorage.setItem(WXK,JSON.stringify(WX))}catch(e){}wxe=0}catch(e){wxe=Date.now()}
   wxb=false;if(tab==='plan'&&!$('dlg').open&&!document.activeElement?.matches('input,textarea,select'))draw()}
 const WXN=c=>c<2?['sun','맑음']:c===2?['part','구름 조금']:c===3?['cloud','흐림']:c<50?['cloud','안개']:c<60?['rain','이슬비']:c<70||c>=80&&c<83?['rain','비']:c<80||c===85||c===86?['snow','눈']:['rain','천둥과 비'];
 const WXI={sun:'<g stroke="#e39a2d"><circle cx="12" cy="12" r="4.500" fill="#f6c453"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></g>',part:'<g stroke="#e39a2d"><circle cx="9" cy="8.500" r="3.500" fill="#f6c453"/><path d="M9 2v1M2.500 8.500h1M4.400 3.900l.7.7M13.600 3.900l-.7.7"/></g><path d="M8 20a4 4 0 0 1 .3-8 5 5 0 0 1 9.500 1.500A3.300 3.300 0 0 1 17.500 20Z" stroke="#8b9a92" fill="#dfe6e2"/>',cloud:'<path d="M7 18.500a4.500 4.500 0 0 1 .3-9 5.800 5.800 0 0 1 11 1.800 3.700 3.700 0 0 1-.3 7.200Z" stroke="#8b9a92" fill="#dfe6e2"/>',rain:'<path d="M7 14.500a4 4 0 0 1 .3-8 5.500 5.500 0 0 1 10.500 1.700 3.200 3.200 0 0 1-.3 6.300Z" stroke="#8b9a92" fill="#dfe6e2"/><path d="m8.500 17.500-1 3M12.500 17.500l-1 3M16.500 17.500l-1 3" stroke="#2f7fb5"/>',snow:'<path d="M7 14.500a4 4 0 0 1 .3-8 5.500 5.500 0 0 1 10.500 1.700 3.200 3.200 0 0 1-.3 6.300Z" stroke="#8b9a92" fill="#dfe6e2"/><path d="M8 18.500v.01M12 20.500v.01M16 18.500v.01" stroke="#2f7fb5" stroke-width="3"/>'};
@@ -911,12 +989,12 @@ const wxi=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${WXI[k]}</s
 const fdays=t=>{const d=t.plan.find(x=>(x.rt||[]).some(r=>r[0]==='F'))?.d;const s=t.plan.map(x=>tk(x).sw).find(Boolean);return d==null?[]:s?.includes(d)?s:[d,d+1,d+2].filter(i=>i<t.days.length-1)};
 function wxc(t){
   if(t.cur!=='JPY'||!t.start)return '';const o=off(t);if(o>day)return '';wx(t);
-  const F=fdays(t),fd=fday(t),fu=fd===day,[a,b]=wxd(t,day),w=fu?b:a;
+  const F=fdays(t),fd=fday(t),fu=fd===day,pi=wpl(t,day),w=wxd(t,day)[pi];
   if(!w)return `<p class="note">${!WX?wxb?'날씨 예보를 불러오고 있어요.':'날씨 예보를 불러오지 못했어요. 인터넷이 되면 다시 받아요.':'이날 날씨 예보는 아직 없어요.'}</p>`;
   const [k,n]=WXN(w[0]),h=new Date(WX.at),far=day-o>7;let fb='';
   if(F.includes(day)){const l=F.map(i=>[i,wxd(t,i)[1]]).filter(x=>x[1]&&x[1][4]!=null);if(l.length>1){const sc=f=>f[4]+(f[3]??0)*.5,m=l.reduce((p,q)=>sc(q[1])<sc(p[1])?q:p),now=l.find(x=>x[0]===fd),best=now&&sc(now[1])-sc(m[1])<=12?now:m,bad=seen(best[1])[0]==='c';
     fb=`<div class="wf"><h3>후지산 보기 좋은 날</h3><div>${l.map(([i,f])=>`<button data-day="${i}" data-k="wf${i}" class="${i===best[0]&&!bad?'on':''}"><small>${md(dt(t,i))}</small>${wxi({a:'sun',b:'part'}[seen(f)[0]]||((f[3]??0)<60?'cloud':WXN(f[0])[0]))}<b>${seen(f)[1]}</b><small>구름 ${f[4]}%</small></button>`).join('')}</div><p>${bad?'세 날 모두 구름이 많아요. 전날 저녁에 다시 보세요.':best[0]===fd?`지금 일정대로 ${md(dt(t,fd))}요일에 가면 돼요.`:`지금 예보로는 ${md(dt(t,best[0]))}요일이 더 나아요. 전날 저녁에 한 번 더 보고 날을 바꾸세요.`}</p>${fu?'':`<button class="btn q full rbt" data-day="${fd}" data-k="wfd">후지산 날(${md(dt(t,fd))}) 보기</button>`}</div>`}}
-  return `<section class="wx"><div class="wn">${wxi(k)}<div><b>${n} <span>${w[1]}° / ${w[2]}°</span></b><small>${fu?'가와구치코':'도쿄'}${w[3]==null?'':`, 비나 눈 올 확률 ${w[3]}%`}</small></div></div>${fb}<p class="wa">${far?'일주일 넘게 남아 많이 바뀔 수 있어요. ':''}<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> 예보, ${h.getMonth()+1}.${h.getDate()} ${String(h.getHours()).padStart(2,'0')}:${String(h.getMinutes()).padStart(2,'0')}에 받음</p></section>`}
+  return `<section class="wx">${wxnow(t,o===day?pi:0)}<div class="wn">${wxi(k)}<div><b>${n} <span>${w[1]}° / ${w[2]}°</span></b><small>${WP[pi]}${w[3]==null?'':`, 비나 눈 올 확률 ${w[3]}%`}</small></div></div>${wxhr(t,pi)}${fb}<p class="wa">${far?'일주일 넘게 남아 많이 바뀔 수 있어요. ':''}<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> 예보, ${h.getMonth()+1}.${h.getDate()} ${String(h.getHours()).padStart(2,'0')}:${String(h.getMinutes()).padStart(2,'0')}에 받음</p></section>`}
 
 /* ---------- 일본어 소리로 듣기 ---------- 휴대폰에 들어 있는 일본어 목소리를 쓴다 */
 const spk=(s,l='소리로 듣기')=>`<button type="button" class="sp" data-sp="${E(s)}">${ic('spk')}${l}</button>`;
@@ -987,8 +1065,8 @@ O.swap=()=>{const t=T(),f=fday(t),o=off(t),l=fdays(t).filter(i=>i!==f&&i>=o),bk=
   ${l.map(i=>`<button type="button" data-z="sgo" data-n="${i}"><b>${md(dt(t,i))}요일로 바꾸기</b>${wl(i)}<small>${md(dt(t,f))}요일에는 ${J(t.days[i].t)}</small></button>`).join('')}
   ${bk.length?`<p class="note">예약한 것이 있어요: ${bk.map(x=>E(`${md(dt(t,x.d))} ${x.t}`)).join(', ')}. 예약 날짜는 바뀌지 않으니 먼저 확인하세요.</p>`:''}<button type="button" class="btn q full" data-x>그대로 두기</button></form>`)};
 /* 하루 교통비에 여유를 5% 더해 1,000엔 단위로 올린다 */
-const cup=y=>Math.ceil(y/1000)*1000,cardy=(t,d)=>t.cur==='JPY'?daysum(dayway(t,d)):null,cardb=(t,d,s)=>{const c=cardy(t,d);return c?`<button class="btn q full rbt" data-o="card" data-a="${d}" data-k="cd${s?1:0}">${s||'이날'} 교통카드에 한 사람 ${num(cup(c.y*1.05))}엔</button>`:''};
-O.card=a=>{const t=T(),d=+a,W=dayway(t,d),c=daysum(W);if(!c)return;const y=Math.ceil(c.y*1.05);
+const cup=y=>Math.ceil(y/1000)*1000,cardy=(t,d)=>t.cur==='JPY'?daysum(dayway(t,d).filter(w=>!w.f?.ps)):null,cardb=(t,d,s)=>{const c=cardy(t,d);return c?`<button class="btn q full rbt" data-o="card" data-a="${d}" data-k="cd${s?1:0}">${s||'이날'} 교통카드에 한 사람 ${num(cup(c.y*1.05))}엔</button>`:''};
+O.card=a=>{const t=T(),d=+a,W=dayway(t,d).filter(w=>!w.f?.ps),c=daysum(W);if(!c)return;const y=Math.ceil(c.y*1.05);
   pan(`<form method="dialog" class="cd" data-y="${y}"><div class="row"><small>${t.start?md(dt(t,d)):`${d+1}일차`}</small><button type="button" class="lk" data-x>닫기</button></div><h2 id="dh">교통카드에 있어야 할 돈</h2><p class="cb"><small>한 사람</small><b>${num(cup(y))}엔</b></p><p class="note">이날 교통비 ${fyen({...c,y:c.y})}에 여유를 조금 더했어요. 네 사람이면 ${num(cup(y)*4)}엔이에요.</p>
   <label>카드에 남은 돈 (엔)<input id="cn" inputmode="numeric" autocomplete="off" placeholder="역 개찰구에서 나올 때 보이는 숫자"></label><p class="cr" id="cr" aria-live="polite"></p>
   <h3>어디에 쓰나요</h3><ul class="sl">${W.map(w=>`<li><span>${J(w.x.t)}</span><b>${w.f?fyen(w.f):'확인 필요'}</b></li>`).join('')}</ul>
@@ -1073,6 +1151,46 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b
   if(z==='cma')cmadd();
   else if(z==='cmx'){const {i,p}=b.dataset;shut();cut(()=>t.line=t.line.filter(x=>x.id!==i),'한마디를 지웠어요.')}
   else if(z==='stt'){const s=b.dataset.s,on=b.dataset.n==='1';shut();setst(s,on?stday(t,s):-1,on?`${fk(s)}역에 도장을 찍었어요.`:`${fk(s)}역 도장을 지웠어요.`)}});
+/* ---------- 지도 탭 ----------
+   실제 위도와 경도로 그린 약도. 어느 날 어디에 가는지는 일정의 역에서 찾으므로 일정을 고치면 지도도 따라 바뀐다.
+   [한글, 일본어, 위도, 경도, 역들, 이름 놓는 쪽, 넓은 지도인지] */
+const AR={su:['스카이트리','スカイツリー',35.7098,139.8118,'押上','b'],as:['아사쿠사','浅草',35.7136,139.7960,'浅草 田原町 本所吾妻橋 蔵前','t'],ue:['우에노','上野',35.7110,139.7743,'上野 上野広小路 御徒町 仲御徒町 稲荷町','l'],ak:['아키하바라','秋葉原',35.6990,139.7725,'秋葉原 末広町 岩本町','r'],to:['도쿄역','東京駅',35.6812,139.7671,'東京 大手町 日本橋 三越前','l'],gi:['긴자','銀座',35.6717,139.7640,'銀座 有楽町 日比谷 京橋','l'],ts:['쓰키지','築地',35.6655,139.7705,'築地 東銀座','r'],az:['아자부다이','麻布台',35.6610,139.7402,'神谷町 虎ノ門ヒルズ 虎ノ門','b'],ro:['롯폰기','六本木',35.6628,139.7315,'六本木 広尾','t'],eb:['에비스','恵比寿',35.6425,139.7135,'恵比寿','r'],da:['다이칸야마','代官山',35.6489,139.7000,'代官山','l'],na:['나카메구로','中目黒',35.6440,139.6985,'中目黒 祐天寺','b'],ji:['자유가오카','自由が丘',35.6075,139.6690,'自由が丘 都立大学 学芸大学','r'],sh:['시부야','渋谷',35.6595,139.7005,'渋谷','l'],ha:['하라주쿠','原宿',35.6700,139.7050,'原宿 明治神宮前 表参道 外苑前','r'],si:['신주쿠','新宿',35.6896,139.7003,'新宿 新宿三丁目 代々木 新大久保','l'],ik:['이케부쿠로','池袋',35.7295,139.7109,'池袋','l'],
+yo:['요코하마','横浜',35.4530,139.6400,'横浜 新高島 みなとみらい 馬車道 日本大通り 元町・中華街','l',1],hk:['하코네','箱根',35.2380,139.0450,'箱根湯本 強羅 早雲山 大涌谷 小田原','b',1],fj:['후지산','富士山',35.4950,138.7800,'下吉田 月江寺 富士山 富士急ハイランド 河口湖 大月','b',1],nr:['나리타공항','成田空港',35.7680,140.3870,'空港第2ビル 成田空港','b',1]};
+for(const k in AR)AR[k][4]=AR[k][4].split(' ');
+const DC=['#d6402b','#c76a00','#8a7a00','#2e8b3d','#008a8f','#2b6fd6','#7d4fd0','#c23a8c'],dcol=i=>DC[i%8];
+let md0=-1;
+/* 그날 들르는 곳: 타고 가는 일정은 빼고, 잇달아 같은 곳이면 한 번만 */
+function spots(t,i){const o=[];for(const x of dayl(t,i)){if(moving(x))continue;const s=near(x);if(!s)continue;const k=Object.keys(AR).find(k=>AR[k][4].includes(s))||'';if(o.at(-1)?.k!==(k||s))o.push({k:k||s,n:k?AR[k][0]:fk(s),x:[x]});else o.at(-1).x.push(x)}return o}
+const PL=(l,f)=>l.trim().split(' ').map(p=>{const [a,b]=p.split(',');return f(+b,+a).map(v=>v.toFixed(0)).join()}).join(' ');
+function amapSvg(t,w){
+  const B=w?[138.62,35.06,140.56,35.84,1000,496]:[139.648,35.594,139.832,35.742,1000,990],X=(la,lo)=>[(lo-B[0])/(B[2]-B[0])*B[4],(B[3]-la)/(B[3]-B[1])*B[5]],D=t.days.map((_,i)=>spots(t,i)),on={};
+  D.forEach((l,i)=>l.forEach(s=>{if(AR[s.k])(on[s.k]||=new Set()).add(i)}));const T0=[35.667,139.740],fs=w?34:35;
+  const pos=k=>!w||AR[k][6]?X(AR[k][2],AR[k][3]):X(...T0);
+  const poly=(s,c)=>`<polygon points="${PL(s,X)}" fill="${c}"/>`,line=(s,c,n,d='')=>`<polyline points="${PL(s,X)}" fill="none" stroke="${c}" stroke-width="${n}" stroke-linejoin="round" stroke-linecap="round"${d}/>`;
+  const base=w?`${poly('140.11,35.60 140.03,35.66 139.93,35.68 139.88,35.64 139.80,35.64 139.76,35.65 139.75,35.61 139.79,35.56 139.77,35.52 139.69,35.48 139.655,35.445 139.655,35.40 139.63,35.35 139.665,35.30 139.745,35.25 139.67,35.14 139.61,35.20 139.575,35.295 139.52,35.305 139.35,35.313 139.25,35.29 139.165,35.245 139.14,35.16 139.09,35.09 139.11,34.9 139.82,34.9 139.83,35.22 139.80,35.31 139.88,35.38 139.93,35.43 140.05,35.50',"#cfe3ee")}${(([a,b],[c,d])=>`<rect x="${a}" y="${b}" width="${c-a}" height="${d-b}" rx="10" fill="#1f7a4d22" stroke="#1f7a4d" stroke-width="3" stroke-dasharray="8 7"/>`)(X(35.742,139.648),X(35.594,139.832))}`
+   :`${poly('139.84,35.644 139.806,35.644 139.792,35.650 139.775,35.651 139.767,35.655 139.760,35.648 139.755,35.640 139.751,35.626 139.752,35.610 139.757,35.58 139.84,35.58',"#cfe3ee")}${line('139.818,35.75 139.809,35.727 139.803,35.718 139.7985,35.7105 139.7945,35.7035 139.792,35.695 139.790,35.686 139.788,35.676 139.776,35.661 139.767,35.653','#cfe3ee',17)}${poly('139.746,35.690 139.753,35.692 139.760,35.688 139.761,35.679 139.754,35.676 139.746,35.680','#d8e8d2')}${poly('139.693,35.676 139.699,35.680 139.702,35.672 139.697,35.667','#d8e8d2')}${poly('139.706,35.688 139.715,35.687 139.713,35.682 139.707,35.683','#d8e8d2')}${line('139.7671,35.6812 139.763,35.675 139.7585,35.666 139.757,35.6553 139.7476,35.6457 139.7387,35.6285 139.7285,35.6197 139.7236,35.6262 139.7158,35.6339 139.7101,35.6467 139.7016,35.658 139.7027,35.6702 139.702,35.683 139.7005,35.6896 139.7038,35.7126 139.7066,35.7212 139.7109,35.7295 139.7286,35.7314 139.7393,35.7335 139.747,35.7365 139.761,35.7381 139.7669,35.732 139.7707,35.7279 139.778,35.7214 139.7771,35.7138 139.7731,35.6984 139.7709,35.6917 139.7671,35.6812','#a9c79a',9)}`;
+  const tx=(x,y,s,c,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}"${c==='mj'?' lang="ja"':''}>${s}</text>`,at=(la,lo,s,c)=>tx(...X(la,lo).map(v=>v.toFixed(0)),s,c);
+  const way=D.map((l,i)=>{if(md0>=0&&md0!==i)return '';const p=[];for(const s of l){if(!AR[s.k]||!w&&AR[s.k][6])continue;const q=pos(s.k).map(v=>v.toFixed(0)).join();if(p.at(-1)!==q)p.push(q)}return p.length>1?`<polyline points="${p.join(' ')}" fill="none" stroke="${dcol(i)}" stroke-width="${md0===i?9:5}" stroke-linejoin="round" stroke-linecap="round" opacity="${md0===i?.85:.5}"${md0===i?'':' stroke-dasharray="2 11"'}/>`:''}).join('');
+  const mark=Object.keys(on).filter(k=>!!AR[k][6]===!!w).map(k=>{const a=AR[k],[x,y]=pos(k),d=[...on[k]].filter(i=>md0<0||i===md0),r=22,n=d.length,off=!n,W=Math.max(1,n)*r*1.75,s=a[5],lx=s==='l'?x-W/2-10:s==='r'?x+W/2+10:x,ly=s==='t'?y-r-34:s==='b'?y+r+fs:y+2,an=s==='l'?'end':s==='r'?'start':'middle';
+    return `<g data-ar="${k}" role="button" tabindex="0" aria-label="${a[0]}에서 하는 일정 보기" ${off?'opacity=".35"':''}><rect x="${x-W/2-14}" y="${y-38}" width="${W+28}" height="76" fill="transparent"/>${off?`<circle cx="${x}" cy="${y}" r="11" fill="#fff" stroke="#5b5b60" stroke-width="5"/>`:d.map((i,j)=>{const cx=x+(j-(n-1)/2)*r*1.75;return `<circle cx="${cx}" cy="${y}" r="${r}" fill="${dcol(i)}" stroke="#fff" stroke-width="4"/>${tx(cx,y+10,i+1,'mn')}`}).join('')}${tx(lx,ly,k==='su'&&/押上/.test(t.home?.a||'')?'숙소·'+a[0]:a[0],'mk',an)}${tx(lx,ly+27,a[1],'mj',an)}</g>`}).join('');
+  return `<svg viewBox="0 0 ${B[4]} ${B[5]}" role="group" aria-label="${w?'도쿄 바깥 지도':'도쿄 지도'}"><rect width="100%" height="100%" fill="#f3f1ea"/>${base}${w?at(35.66,139.44,'도쿄','mw')+at(35.21,139.40,'사가미만','mb')+at(35.56,139.93,'도쿄만','mb'):at(35.608,139.795,'도쿄만','mb')+at(35.7265,139.7385,'JR 야마노테선','ml')}${way}${mark}</svg>`}
+function amap(t){
+  if(md0>=t.days.length)md0=-1;const D=t.days.map((_,i)=>spots(t,i)),L=md0<0?t.days.map((_,i)=>i):[md0],out=D.some(l=>l.some(s=>AR[s.k]?.[6]));
+  return `<div class="chips" id="mc"><button data-md="-1" data-k="m-1" aria-pressed="${md0<0}">전체</button>${t.days.map((_,i)=>`<button data-md="${i}" data-k="m${i}" aria-pressed="${md0===i}">${i+1}일차${t.start?`<small>${md(dt(t,i))}</small>`:''}</button>`).join('')}</div>
+  <div class="am">${amapSvg(t)}</div>${out?`<h3 class="ah">도쿄 바깥으로 가는 곳</h3><div class="am">${amapSvg(t,1)}</div>`:''}<p class="note">숫자는 며칠째 가는지예요. 지도에서 곳을 누르면 그곳에서 하는 일정이 나와요.</p>
+  <ul class="al">${L.map(i=>`<li><button data-aday="${i}" data-k="a${i}"><i style="background:${dcol(i)}">${i+1}</i><div><small>${t.start?md(dt(t,i)):`${i+1}일차`}</small><b>${J(D[i].map(s=>s.n).filter((n,j,l)=>l.indexOf(n)===j).join(', ')||t.days[i].t||'')}</b></div></button></li>`).join('')}</ul><p class="note">위치는 실제 좌표로 맞췄고, 선은 들르는 차례예요. 타는 길은 노선도에서 보세요.</p>`}
+O.area=k=>{const t=T(),a=AR[k];if(!a)return;const l=t.days.map((_,i)=>[i,spots(t,i).filter(s=>s.k===k).flatMap(s=>s.x)]).filter(v=>v[1].length);
+  pan(`<form method="dialog" class="ad"><div class="row"><h2 id="dh">${J(a[0])}</h2><button type="button" class="lk" data-x>닫기</button></div>${l.map(([i,v])=>`<section class="gx"><h3><i style="background:${dcol(i)}">${i+1}</i>${t.start?md(dt(t,i)):`${i+1}일차`}</h3><ul class="ai">${v.map(x=>`<li><button type="button" data-o="guide" data-a="${E(x.id)}"><small>${E(x.at)}</small><b>${J(x.t)}</b></button></li>`).join('')}</ul></section>`).join('')}<a class="btn q full" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a[1])}" target="_blank" rel="noopener">구글 지도에서 보기</a></form>`)};
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-ar],[data-md],[data-aday]');if(!b)return;const d=b.dataset;if(d.ar)open('area',d.ar);else if(d.md){md0=+d.md;draw()}else{day=+d.aday;tab='plan';draw();const c=$('dc');scrollTo(0,c?c.getBoundingClientRect().top+scrollY-70:0)}});
+document.addEventListener('keydown',e=>{const k=e.target.dataset?.ar;if(k&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open('area',k)}});
+/* ---------- 근처 추천 식당 ---------- 일정 줄의 fd = [[일본어, 읽는 법, 평점, 리뷰 수, 가격, 음식, 시간]] */
+const fdl=x=>`<ul class="fd">${x.fd.map(f=>`<li><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f[0])}" target="_blank" rel="noopener"><div><b>${E(f[1])} <span class="ja" lang="ja">${E(f[0])}</span></b><small>${E([f[5],f[4],f[6]].filter(Boolean).join(', '))}</small></div><em><b>${f[2].toFixed(1)}</b><small>리뷰 ${num(f[3])}</small></em></a></li>`).join('')}</ul><p class="note">2027년 1월 1일에 본 구글 지도 평점이에요. 누르면 지금 평점과 여는 시간이 나와요.${x.fd.some(f=>!f[6])?' 시간이 안 적힌 곳은 확인하지 못한 곳이에요.':''}</p>`;
+O.eat=a=>{const x=T().plan.find(x=>x.id===a);if(x?.fd?.length)pan(`<form method="dialog" class="ad"><div class="row"><h2 id="dh">근처 추천 식당</h2><button type="button" class="lk" data-x>닫기</button></div><p class="gm">${J(x.t)}</p>${fdl(x)}</form>`)};
+/* ---------- 지금 날씨와 시간별 비 ---------- */
+const WP=['도쿄','가와구치코','하코네'],wpl=(t,d)=>{const r=t.plan.filter(x=>x.d===d).flatMap(x=>x.rt||[]);return r.some(x=>x[0]==='F')?1:r.some(x=>x[0]==='HT')?2:0};
+function wxnow(t,i){const c=WX?.c?.[i];if(!c||Date.now()-WX.at>72e5)return '';const [k,n]=WXN(c[1]);return `<div class="wl">${wxi(k)}<p>지금 ${WP[i]} <b>${c[0]}°</b> ${n}${c[2]>0?`, 강수량 ${c[2]}mm`:''}</p></div>`}
+function wxhr(t,i){const k=ymd(dt(t,day)),n=new Date(),h0=k===ymd(n)?n.getHours():7,l=(WX?.h?.[k]?.[i]||[]).filter(h=>h[0]>=h0);if(l.length<2)return '';const w=l.filter(h=>h[1]>=50);return `<p class="wp">${w.length?`${w[0][0]}시${w.length>1?`~${w.at(-1)[0]}시`:''} 사이에 비나 눈이 올 수 있어요`:'비나 눈 걱정은 적어요'}</p><div class="wh" tabindex="0" aria-label="시간별 예보">${l.map(h=>`<div><small>${h[0]}시</small>${wxi(WXN(h[3])[0])}<b>${h[2]}°</b><small class="${h[1]>=50?'hi':''}">${h[1]}%</small></div>`).join('')}</div>`}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tab==='plan'&&T())wx(T())});
 function open(n,a,g){O[n](a,g);form=[n,a,g]}
 
 document.addEventListener('toggle',e=>{if(e.target.matches('.bk'))bk=e.target.open},true);
