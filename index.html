@@ -680,7 +680,7 @@ async function go(){
     if($('dlg').open){late=true;return}
     let ch=!D.ok,nx2='',nw=null,nl=null,na=null,nc=null;for(const x of got){D.rev=Math.max(D.rev,+x.rev);const o=D.M[x.id],at=+x.updated_at||0;if(o?.b&&!o.x&&!x.deleted&&at!==o.at&&(o.y||Date.now()-o.u<(RT.on?4000:20000))){const sj=canon(x.data);if(sj!==o.b&&sj!==o.j){const cl=[],j=canon(mrg(JSON.parse(o.b),JSON.parse(o.j),x.data,!!o.y&&o.at>=at,cl));if(cl.some(k=>k!=='stp'&&k!=='al')&&o.y)nx2=JSON.parse(j).t||JSON.parse(j).name||'여행 정보';
       D.M[x.id]=j===sj?{p:x.trip,k:x.kind,j,at}:{p:x.trip,k:x.kind,j,at:Math.max(Date.now(),at+1,o.at+1),y:1,b:sj};ch=true;continue}}if(o&&o.at>at)continue;const n={p:x.trip,k:x.kind,j:canon(x.data),at,...(x.deleted?{x:1}:{})};if(!o||o.j!==n.j||!o.x!==!n.x)ch=true;if(!o&&D.ok&&!x.deleted&&x.kind==='pay'&&x.trip===S.on&&x.data.e&&x.data.e!==S.who[u]&&Date.now()-at<12e4)nw=x.data;if(D.ok&&!x.deleted&&x.kind==='line'&&x.data.loc&&x.data.u!==u&&(!o||o.at<at)&&Date.now()-at<12e4)nl=x.data;if(D.ok&&!o&&!x.deleted&&x.kind==='line'&&x.trip===S.on&&x.data.p&&x.data.u!==u&&Date.now()-at<12e4)nc=x.data;if(D.ok&&!x.deleted&&x.kind==='trip'&&x.trip===S.on&&x.data.al&&x.data.al.u!==u&&Date.now()-x.data.al.at<12e4&&(!o||JSON.parse(o.j).al?.at!==x.data.al.at))na=x.data.al;D.M[x.id]=n}
-    D.ok=1;if(ch)S=load();if(S.who[u]&&ci37())ch=true;if(S.who[u]&&day38())ch=true;if(S.who[u]&&add1())ch=true;if(S.who[u]&&fix40())ch=true;if(S.who[u]&&all41())ch=true;if(S.who[u]&&day44())ch=true;if(S.who[u]&&day45())ch=true;if(S.who[u]&&day46())ch=true;if(S.who[u]&&day47())ch=true;if(S.who[u]&&day48())ch=true;if(S.who[u]&&day49())ch=true;if(S.who[u]&&day50())ch=true;if(S.who[u]&&day51())ch=true;if(S.who[u]&&day52())ch=true;if(S.who[u]&&day53())ch=true;if(S.who[u]&&day54())ch=true;if(S.who[u]&&day55())ch=true;if(S.who[u]&&day56())ch=true;if(S.who[u]&&day57())ch=true;
+    D.ok=1;if(ch)S=load();if(S.who[u]&&ci37())ch=true;if(S.who[u]&&day38())ch=true;if(S.who[u]&&add1())ch=true;if(S.who[u]&&fix40())ch=true;if(S.who[u]&&all41())ch=true;if(S.who[u]&&day44())ch=true;if(S.who[u]&&day45())ch=true;if(S.who[u]&&day46())ch=true;if(S.who[u]&&day47())ch=true;if(S.who[u]&&day48())ch=true;if(S.who[u]&&day49())ch=true;if(S.who[u]&&day50())ch=true;if(S.who[u]&&day51())ch=true;if(S.who[u]&&day52())ch=true;if(S.who[u]&&day53())ch=true;if(S.who[u]&&day54())ch=true;if(S.who[u]&&day55())ch=true;if(S.who[u]&&day56())ch=true;if(S.who[u]&&day57())ch=true;if(S.who[u]&&day58())ch=true;
     if(!S.who[u]){const w=P.find(p=>(D.me.name||'').includes(p[1]));if(w){S.who[u]=w[0];save();ch=true}}
     keep();
     if(ch)dty=true;
@@ -720,7 +720,7 @@ const RT=(()=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(Date.now()-at>30000)shutW();beat()}});
   return {open,on:false}})();
 const why=()=>er==='none'?'이 계정은 가족 명단에 없어요. 다른 계정으로 로그인해 주세요.':er==='table'?'Supabase에 여행 표가 아직 없어요. 설정 글을 실행한 뒤 다시 열어 주세요.':er==='lost'?'로그인이 풀렸어요. 다시 로그인하면 이 기기에 적어 둔 것까지 올라가요.':er;
-const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-53</footer>';
+const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-54</footer>';
 const loginBox=()=>{const o=TODO.accts().filter(u=>!TODO.st(u).lost);return `<div class="no lg"><h2>가족 계정으로 로그인</h2><p>아빠, 엄마, 아들, 딸 누구나 자기 계정으로 로그인하면 쓴 돈을 적을 수 있어요. 다른 가족 앱에서 쓰던 이메일과 비밀번호예요.</p>${o.map(u=>`<button class="btn full" data-acc="${E(u)}">${E(TODO.name(u)||TODO.st(u).email)} 계정으로 열기</button>`).join('')}<form id="lf"><label>이메일<input id="lm" type="email" autocomplete="username" autocapitalize="none"></label><label>비밀번호<input id="lp" type="password" autocomplete="current-password"></label><p class="er" id="le" role="alert"></p><button class="btn full" id="lb">로그인</button></form></div>`};
 let S=load(),tab='plan',day=null,flt='',bk=false,pk='pack',tt=0,form=null;
 const T=()=>S.trips.find(t=>t.id===S.on)||S.trips[0],num=n=>Math.round(n).toLocaleString('ko-KR'),won=n=>num(n)+'원',inW=(x,t=T())=>x.c==='KRW'?x.a:x.a*(x.r||t.rate),unit=c=>CUR[c]?.[2]||'원';
@@ -2325,7 +2325,7 @@ function day46(){
   t.plan=t.plan.filter(x=>x.d!==d5);
   const K5=[
     {id:'k5-0',at:'09:00',t:'가마쿠라로 이동',m:'아사쿠사선 신바시 환승 → JR 요코스카선 가마쿠라역 (약 1시간 15분)\n편도 한 사람 약 1,150엔. 도착 후 에노덴 1일권 ‘노리오리쿤(800엔)’ 구입',q:'鎌倉駅',o:500,st:'鎌倉',rt:[['A','押上','新橋']],wk:{k:'가마쿠라로 이동',m:450},
-      gu:{k:'가마쿠라로 이동',s:[['오시아게역에서 도영 아사쿠사선(니시마고메·하네다 방면)을 타고 신바시역에서 내려요. 약 18분이에요.','新橋','신바시','신바시역'],['JR 신바시역으로 갈아타 JR 요코스카선(구리하마·즈시 방면)을 타고 가마쿠라역까지 가요. 약 55분이에요.','横須賀線 鎌倉方面','요코스카센 카마쿠라 호멘','요코스카선 가마쿠라 방면'],['가마쿠라역에서 에노덴을 여러 번 탈 거라면 에노덴 매표기에서 1일권 노리오리쿤(어른 800엔)을 사 두면 편해요.','のりおりくん','노리오리쿤','에노덴 1일권']],h:['평일 아침 출근 시간대라 9시쯤 출발하면 덜 붐벼요.','에노덴을 4번 이상 탈 예정이라 1일권(800엔)이 낱장보다 유리해요.'],p:[['에노덴 1일권 네 장 주세요','のりおりくんを4枚ください','노리오리쿤오 욘마이 구다사이']],r:[['에노덴 1일권 노리오리쿤 공식','https://www.enoden.co.jp/en/tourism/ticket/noriorikun/']]}},
+      gu:{k:'가마쿠라로 이동',s:[['오시아게역에서 도영 아사쿠사선(니시마고메·하네다 방면)을 타고 신바시역에서 내려요. 약 18분이에요.','新橋','신바시','신바시역'],['JR 신바시역으로 갈아타 JR 요코스카선(구리하마·즈시 방면)을 타고 가마쿠라역까지 가요. 약 55분이에요.','横須賀線 鎌倉方面','요코스카센 카마쿠라 호멘','요코스카선 가마쿠라 방면'],['가마쿠라역에서 에노덴을 여러 번 탈 거라면 에노덴 매표기에서 1일권 노리오리쿤(어른 800엔)을 사 두면 편해요.','のりおりくん','노리오리쿤','에노덴 1일권']],h:['이른 아침에 나서면 출근 시간 전이라 덜 붐벼요.','에노덴을 4번 이상 탈 예정이라 1일권(800엔)이 낱장보다 유리해요.'],p:[['에노덴 1일권 네 장 주세요','のりおりくんを4枚ください','노리오리쿤오 욘마이 구다사이']],r:[['에노덴 1일권 노리오리쿤 공식','https://www.enoden.co.jp/en/tourism/ticket/noriorikun/']]}},
     {id:'k5-1',at:'10:25',t:'고마치도리 산책',m:'대부분 10:00~18:00. 가마쿠라역 동쪽 출구 바로 앞 360m 상점가\n간식·기념품 구경하며 쓰루가오카 하치만구까지 걸어서 약 10분',q:'小町通り 鎌倉',o:501,st:'鎌倉',wk:{k:'고마치도리 산책',m:700},
       gu:{k:'고마치도리 산책',s:[['가마쿠라역 동쪽 출구로 나와 왼쪽의 빨간 도리이(아치)가 고마치도리 입구예요.','小町通り','코마치도리','고마치도리'],['상점가를 따라 끝까지 걸어가면 쓰루가오카 하치만구로 이어져요.','鶴岡八幡宮','쓰루가오카 하치만구','쓰루가오카 하치만구']],h:['가마쿠라는 길에서 걸으며 음식을 먹지 않는 것이 예절이에요. 산 가게 옆에서 다 먹고 이동하세요.','카레빵, 말차 아이스크림, 어묵 꼬치 등 간식이 많아요.'],p:[['여기 서서 먹어도 되나요?','ここで食べてもいいですか','코코데 타베테모 이이데스카']]}},
     {id:'k5-2',at:'11:05',t:'쓰루가오카 하치만구',m:'매일 06:00~20:00, 무료\n가마쿠라를 대표하는 800년 역사의 신사. 본전 계단에서 시내 조망',q:'鶴岡八幡宮',o:502,st:'鎌倉',wk:{k:'쓰루가오카 하치만구',m:600},
@@ -2341,7 +2341,7 @@ function day46(){
     {id:'k5-7',at:'16:35',t:'에노시마 씨캔들 (일몰 & 일루미네이션)',m:'매일 09:00~20:00 (입장 19:30까지)\n맑으면 바다 너머 후지산 일몰, 17:00부터 겨울 일루미네이션 ‘쇼난의 보석’ 점등',q:'江の島シーキャンドル',o:507,st:'江ノ島',tt:{k:'에노시마 씨캔들 (일몰 & 일루미네이션)',by:['19:30','입장 마감 시각']},wk:{k:'에노시마 씨캔들 (일몰 & 일루미네이션)',m:500,r:'전망대와 정원에서 일몰과 불빛을 봐요.'},
       gu:{k:'에노시마 씨캔들 (일몰 & 일루미네이션)',s:[['에스카를 타고 꼭대기 사무엘 코킹 정원으로 들어가면 등대 전망대 씨캔들이에요.','江の島シーキャンドル','에노시마 시캰도루','에노시마 씨캔들']],h:['1월 중순 해 지는 시각은 16:45~16:50 무렵이에요. 16:35쯤 올라가면 일몰과 17:00 일루미네이션 점등을 한 번에 볼 수 있어요.','2026년 12월 1일~2027년 2월 28일 ‘쇼난의 보석’ 겨울 일루미네이션 기간이에요.'],r:[['에노시마 씨캔들 공식','https://enoshima-seacandle.com/']]}},
     {id:'k5-8',at:'18:10',t:'숙소로 돌아오기 (에노시마 → 오시아게)',m:'에노덴 후지사와역(10분) → JR 도카이도선 신바시역(46분) → 아사쿠사선 오시아게(18분)\n총 약 1시간 20분. 저녁은 후지사와역 또는 소라마치에서',q:'',o:508,st:'押上',rt:[['A','新橋','押上']],wk:{k:'숙소로 돌아오기 (에노시마 → 오시아게)',m:900},
-      gu:{k:'숙소로 돌아오기 (에노시마 → 오시아게)',s:[['섬에서 내려와 에노덴 에노시마역에서 후지사와행 열차를 타요. 약 10분이에요.','藤沢行','후지사와 유키','후지사와행'],['후지사와역에서 JR 도카이도선(도쿄·우에노 방면)을 타고 신바시역까지 가요. 약 46분이에요.','東海道線 東京方面','토카이도센 토쿄 호멘','도카이도선 도쿄 방면'],['신바시역에서 도영 아사쿠사선(오시아게 방면)으로 갈아타 숙소로 돌아와요. 약 18분이에요.','浅草線 押上方面','아사쿠사센 오시아게 호멘','아사쿠사선 오시아게 방면']],h:['배가 고프면 에노시마 섬 상점가나 후지사와역 주변에서 저녁을 먹고 출발해도 좋아요.','내일(6일차)은 하코네 날이니 일찍 쉬어 두세요.']}}
+      gu:{k:'숙소로 돌아오기 (에노시마 → 오시아게)',s:[['섬에서 내려와 에노덴 에노시마역에서 후지사와행 열차를 타요. 약 10분이에요.','藤沢行','후지사와 유키','후지사와행'],['후지사와역에서 JR 도카이도선(도쿄·우에노 방면)을 타고 신바시역까지 가요. 약 46분이에요.','東海道線 東京方面','토카이도센 토쿄 호멘','도카이도선 도쿄 방면'],['신바시역에서 도영 아사쿠사선(오시아게 방면)으로 갈아타 숙소로 돌아와요. 약 18분이에요.','浅草線 押上方面','아사쿠사센 오시아게 호멘','아사쿠사선 오시아게 방면']],h:['배가 고프면 에노시마 섬 상점가나 후지사와역 주변에서 저녁을 먹고 출발해도 좋아요.','많이 걸은 날이니 돌아오면 일찍 쉬어 두세요.']}}
   ];
   for(const x of K5)t.plan.push({...x,d:d5});
   t.days[d5].t='가마쿠라, 에노시마';
@@ -2504,7 +2504,7 @@ function day56(){
   const go=last?BUS56.filter(x=>mins(x)<=last).at(-1):'';
   const prev=go?BUS56[BUS56.indexOf(go)-1]:'';
   const at=go||'';
-  const when=go?`${go} 버스를 타면 길이 막혀도 ${hhmm(mins(go)+ride)} 무렵 1터미널에 닿아요.${prev?` 놓치면 앞 버스 ${prev}을 타세요.`:''}`:'비행기 출발 3시간 전에 1터미널에 닿도록, 아래 시간표에서 70분 앞선 버스를 고르세요.';
+  const when=go?`${go} 버스를 타면 길이 막혀도 ${hhmm(mins(go)+ride)} 무렵 1터미널에 닿아요.${prev?` 자리가 없을 때를 생각해 앞 버스 ${prev}에 맞춰 나가면 더 안심돼요.`:''}`:'비행기 출발 3시간 전에 1터미널에 닿도록, 아래 시간표에서 70분 앞선 버스를 고르세요.';
   const k='영등포역에서 6007번 리무진 타고 인천공항 1터미널 가기';
   t.plan.push({id:'s56-1',d:0,at,t:k,o:(air?.o||1)-0.5,q:'영등포역 공항버스 19113',
     m:`6007번, 영등포역·페어필드호텔 건너편 정류소 19113\n${when}\n성인 17,000원, 초등학생 12,000원. 교통카드나 현금\n1터미널까지 보통 55분, 막히면 70분으로 잡았어요.\n\n영등포역 출발 시간표\n${TT56}\n막차 20:18. 도로 사정에 따라 늦을 수 있어요.`,
@@ -2542,6 +2542,17 @@ function day57(){
   if(!ON)localStorage['jaturi-trip-s57']=1;
   tell(t,'돌아오는 날에 인천공항 6007번 리무진 타는 법과 시간표를 넣었어요.');save();return true}
 if(!ON)setTimeout(()=>day57()&&draw(),17);
+/* 이미 저장된 안내 글 가운데 틀린 문장만 바꾼다. 가족이 고쳐 쓴 문장과 시각은 건드리지 않는다 */
+function day58(){
+  const t=(S.trips||[]).find(t=>t.start==='2027-01-09');if(!t||!t.days[0]||t.days.some(d=>d.m58))return false;
+  let c=false;const fix=(id,a,b)=>{const x=t.plan.find(x=>x.id===id);if(!x)return;
+    if(typeof x.m==='string'){const m=x.m.replace(a,b);if(m!==x.m){x.m=m;c=true}}
+    if(Array.isArray(x.gu?.h)){const h=x.gu.h.map(s=>typeof s==='string'?s.replace(a,b):s);if(h.some((s,i)=>s!==x.gu.h[i])){x.gu={...x.gu,h};c=true}}};
+  fix('s56-1',/놓치면 앞 버스 (\d\d:\d\d)을 타세요\./,'자리가 없을 때를 생각해 앞 버스 $1에 맞춰 나가면 더 안심돼요.');
+  fix('k5-0','평일 아침 출근 시간대라 9시쯤 출발하면 덜 붐벼요.','이른 아침에 나서면 출근 시간 전이라 덜 붐벼요.');
+  if(!t.days.some(d=>/하코네/.test(d.t||'')))fix('k5-8','내일(6일차)은 하코네 날이니 일찍 쉬어 두세요.','많이 걸은 날이니 돌아오면 일찍 쉬어 두세요.');
+  t.days[0].m58=1;if(c)tell(t,'버스와 가마쿠라 날 안내 글을 바로잡았어요.');save();return c}
+if(!ON)setTimeout(()=>day58()&&draw(),18);
 
 /* ---------- 면세 QR ----------
    국세청 안내: 면세 QR은 만든 뒤 24시간만 쓰고 캡처한 것은 쓸 수 없다. 그래서 사진을 담지 않고 진짜 QR을 여는 단추만 둔다 */
