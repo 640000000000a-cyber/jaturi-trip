@@ -394,6 +394,61 @@ nav button{letter-spacing:-.05em;min-width:0}
 .coing{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.coing button{display:grid;gap:2px;padding:12px 6px;border-radius:16px;background:var(--fill);text-align:center}.coing button.bill{background:var(--soft)}.coing b{font-size:16px}.coing small{font-size:12px;color:var(--mute)}
 .sosb{padding:16px;border-radius:18px;background:var(--warm);display:grid;gap:6px;text-align:center}.sosb b{font-size:22px;line-height:1.3}.sosb span{font-size:13px;color:var(--mute)}
 .rpls{width:100%;height:auto;border-radius:18px;margin:8px 0}
+/* 디자인 시안 10가지: 메뉴 > 디자인에서 하나씩 켠다. 기본은 꺼짐. 잡지와 포스터, 겨울 색과 밤 화면은 서로 하나만 켠다 */
+[data-e1] .ban{height:auto;min-height:0;background:transparent;color:var(--ink);border-radius:0;box-shadow:none;overflow:visible}
+[data-e1] .ban .scn,[data-e1] .ban .amb,[data-e1] .ban::after,[data-e1] .ban .sunorb,[data-e1] .ban .stb,[data-e1] .ban .gld{display:none}
+[data-e1] .ban>div{position:static;padding:4px 2px 8px;border-bottom:2px solid var(--ink)}
+[data-e1] .ban p{color:var(--link);letter-spacing:.12em;font-size:12px}
+[data-e1] .ban h2{font-size:32px;font-family:Georgia,"Times New Roman",serif}
+[data-e1] .ban .jl{color:var(--mute)}
+[data-e1] .ban .lk{background:var(--fill);color:var(--ink)}
+[data-e1] .day .tl{background:transparent;border-radius:0;box-shadow:none}
+[data-e1] .day .tl li{border-top:1px solid var(--ink)}
+[data-e1] .day .tl li+li::before{content:none}
+[data-e1] .day .tl time{color:var(--ink);font-weight:800}
+[data-e2] .ban{background:#f3ead7;color:#1a120c;border-radius:10px;box-shadow:0 0 0 2px #1a120c}
+[data-e2] .ban .scn,[data-e2] .ban .amb,[data-e2] .ban::after,[data-e2] .ban .sunorb{display:none}
+[data-e2] .ban::before{content:"";position:absolute;right:16px;top:16px;width:52px;height:52px;border-radius:50%;background:#d23b2f;z-index:0}
+[data-e2] .ban>div{color:#1a120c}
+[data-e2] .ban .jl{color:#1a120c;opacity:1;font-weight:800}
+[data-e2] .ban .lk{background:#1a120c22;color:#1a120c}
+[data-e2] .ban .gld{display:none}
+[data-e2][data-dk] .ban{background:#2a241c;color:#f6ecd6;box-shadow:0 0 0 2px #f6ecd6}
+[data-e2][data-dk] .ban>div,[data-e2][data-dk] .ban .jl,[data-e2][data-dk] .ban .lk{color:#f6ecd6}
+[data-e3] .day .tl{background:transparent;box-shadow:none;overflow:visible}
+[data-e3] .day .tl li.band{display:block;padding:12px 4px 4px;border:0;background:transparent;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--link)}
+[data-e3] .day .tl li.band::before{content:none}
+[data-e3] .day .tl li.move{opacity:.92}
+[data-e4] .day .tl .it>button:first-child{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px}
+[data-e4] .day .tl .it>button:first-child>b{flex:1 1 auto}
+[data-e4] .day .tl .jl{display:inline;margin-left:auto;font-family:"Hiragino Sans","Noto Sans JP","Noto Sans KR",sans-serif}
+[data-e4] .day .tl time{color:var(--ink);font-weight:700}
+[data-e4] .day .tl .it small,[data-e4] .day .tl .og,[data-e4] .day .tl em{flex-basis:100%}
+[data-e5]:not([data-e8]){--bg:#e7eef3;--card:#f7fbfe;--tint:#c45c26;--link:#9a4318;--soft:#c45c2624;--sign:#345066}
+[data-e5][data-dk]:not([data-e8]){--bg:#121820;--card:#1c2833;--ink:#f4f7fa;--mute:#b7c4ce;--tint:#e08a4a;--link:#f0b27a}
+[data-e6] .sg6{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex-basis:100%;margin-top:6px}
+[data-e6] .sg6 b{display:inline-flex;align-items:center;align-self:center;width:auto;height:auto;min-height:0;padding:3px 8px;border-radius:6px;background:#f15a22;color:#fff;font-size:12px;font-weight:700;line-height:1.3}
+[data-e6] .sg6 b.ln{background:#1f7a4d}
+[data-e6] .sg6 em{display:inline-flex;align-items:center;align-self:center;font-style:normal;padding:2px 6px;border-radius:4px;background:#ffd400;color:#142018;font-size:12px;font-weight:800;line-height:1.3}
+.kid7{margin:12px 0;padding:14px;border-radius:22px;background:var(--card);display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center}
+.kid7 .faces{display:flex;gap:6px;margin-top:8px}
+.kid7 .faces svg,.kid7>svg{width:44px;height:44px}
+.kid7 h3{margin:0;font-size:22px}
+.kid7 small{color:var(--mute)}
+[data-e8]{color-scheme:dark;--bg:#0c1424;--card:#162033;--ink:#f4f1e6;--mute:#c9d4e6;--line:#ffffff24;--fill:#ffffff14;--tint:#ffd56a;--link:#ffd56a;--soft:#ffd56a33;--on:#0c1424;--glass:#162033e6;--red:#ffb4a8}
+[data-e8] .day .tl time{color:#ffd56a;font-weight:700;font-size:16px}
+[data-e8] .now .nl b{color:#ffd56a}
+#thumbd{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:12px 44px 8px 0}
+#thumbd button{min-height:48px;border-radius:16px;background:var(--tint);color:var(--on,#fff);font-weight:700;font-size:15px;padding:0 4px}
+#thumbd button.q{background:var(--card);color:var(--link)}
+[data-e9] #thumbd{position:sticky;bottom:calc(78px + env(safe-area-inset-bottom));z-index:2;padding:6px;border-radius:18px;background:var(--glass)}
+[data-e9] #topb{bottom:calc(148px + env(safe-area-inset-bottom))}
+[data-e10] .lnb{background:#f6efe2;border-radius:10px;padding:12px;box-shadow:0 0 0 1px #d9cbb3}
+[data-e10] .lnb h3{font-family:Georgia,"Times New Roman",serif}
+[data-e10] .lnb .tx{background:#fff;border-radius:4px 14px 14px 14px;padding:8px 10px}
+[data-e10][data-dk] .lnb{background:#2a241c;box-shadow:0 0 0 1px #6a5a40}
+[data-e10][data-dk] .lnb .tx{background:#1c1814}
+@media(prefers-reduced-motion:reduce){[data-e1] .day .tl,[data-e7] .kid7{transition:none}}
 /* 새 애니메이션 기믹 10종: 메뉴 > 디자인에서 하나씩 끄고 켠다. 기본은 켜짐 */
 @keyframes sunIn{from{transform:translateY(18px) scale(.7);opacity:0}to{transform:none;opacity:1}}
 @keyframes sunGlow{0%,100%{opacity:.25}50%{opacity:.7}}
@@ -457,7 +512,7 @@ const LOOK={k:'jaturi-trip-look',d:document.documentElement,m:matchMedia('(prefe
   set(o){const v={...this.get(),...o};try{localStorage.setItem(this.k,JSON.stringify(v))}catch(e){}this.on(v)},
   on(v=this.get()){const d=this.d,s=d.dataset,l=/^(board|mag|sky|soft|post)$/.test(v.l)?v.l:'',h=new Date().getHours();if(v.m)s.theme=v.m;else if(this.t0)s.theme=this.t0;else if(this.v?.m)delete s.theme;this.v=v;
     const dk=s.theme?s.theme==='dark':this.m.matches;d.toggleAttribute('data-dk',dk);if(l)s.look=l;else delete s.look;s.sky=h<5||h>18?'nt':h<9?'am':h<16?'day':'pm';
-    for(const x of ['da','db','dc','dd','r1','r2','r3','r4','r5','noanim','snd'])d.toggleAttribute('data-'+x,!!v[x]);
+    for(const x of ['da','db','dc','dd','r1','r2','r3','r4','r5','noanim','snd','e1','e2','e3','e4','e5','e6','e7','e8','e9','e10'])d.toggleAttribute('data-'+x,!!v[x]);
     for(const x of ['g1','g2','g3','g4','g5','g6','g7','g8','g9','g10'])d.toggleAttribute('data-'+x,v[x]!==false);
     for(const [e,c] of this.tc)e.content=l==='board'?(dk?'#000000':'#14171c'):l==='sky'?getComputedStyle(d).getPropertyValue('--k1').trim():l||v.m?getComputedStyle(d).getPropertyValue('--bg').trim():c}};
 LOOK.on();if(document.documentElement.dataset.look==='post'){document.documentElement.dataset.prise='1';setTimeout(()=>delete document.documentElement.dataset.prise,1300)}LOOK.m.addEventListener('change',()=>LOOK.on());document.addEventListener('visibilitychange',()=>document.hidden||LOOK.on());
@@ -667,7 +722,7 @@ const RT=(()=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(Date.now()-at>30000)shutW();beat()}});
   return {open,on:false}})();
 const why=()=>er==='none'?'이 계정은 가족 명단에 없어요. 다른 계정으로 로그인해 주세요.':er==='table'?'Supabase에 여행 표가 아직 없어요. 설정 글을 실행한 뒤 다시 열어 주세요.':er==='lost'?'로그인이 풀렸어요. 다시 로그인하면 이 기기에 적어 둔 것까지 올라가요.':er;
-const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-50</footer>';
+const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-51</footer>';
 const loginBox=()=>{const o=TODO.accts().filter(u=>!TODO.st(u).lost);return `<div class="no lg"><h2>가족 계정으로 로그인</h2><p>아빠, 엄마, 아들, 딸 누구나 자기 계정으로 로그인하면 쓴 돈을 적을 수 있어요. 다른 가족 앱에서 쓰던 이메일과 비밀번호예요.</p>${o.map(u=>`<button class="btn full" data-acc="${E(u)}">${E(TODO.name(u)||TODO.st(u).email)} 계정으로 열기</button>`).join('')}<form id="lf"><label>이메일<input id="lm" type="email" autocomplete="username" autocapitalize="none"></label><label>비밀번호<input id="lp" type="password" autocomplete="current-password"></label><p class="er" id="le" role="alert"></p><button class="btn full" id="lb">로그인</button></form></div>`};
 let S=load(),tab='plan',day=null,flt='',bk=false,pk='pack',tt=0,form=null;
 const T=()=>S.trips.find(t=>t.id===S.on)||S.trips[0],num=n=>Math.round(n).toLocaleString('ko-KR'),won=n=>num(n)+'원',inW=(x,t=T())=>x.c==='KRW'?x.a:x.a*(x.r||t.rate),unit=c=>CUR[c]?.[2]||'원';
@@ -1372,7 +1427,16 @@ function draw(){
   if(t&&tab==='rail')railTab(keep);$('fab').hidden=!t||!['plan','pack','pay'].includes(tab);if($('mc')){const b=$('mc').children[md0+1];$('mc').scrollLeft=b.offsetLeft-$('mc').clientWidth/2+b.offsetWidth/2}
   if(t&&tab==='pay'&&!document.documentElement.hasAttribute('data-noanim')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const el=$('v').querySelector('.ph strong[data-amt]');if(el){const to=+el.dataset.amt,fr=draw.pa??Math.round(to*.75);draw.pa=to;if(to>0&&fr!==to){const t0=performance.now();const st=n=>{const p=Math.min(1,(n-t0)/420),e=1-Math.pow(1-p,3);el.textContent=won(fr+(to-fr)*e);if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)}}}
   if($('dc')){if(x!=null)$('dc').scrollLeft=x;const b=$('dc').children[day],c=$('dc');if(b&&(b.offsetLeft<c.scrollLeft||b.offsetLeft+b.offsetWidth>c.scrollLeft+c.clientWidth))c.scrollLeft=b.offsetLeft-c.clientWidth/2+b.offsetWidth/2}
-  if(k)[...document.querySelectorAll('[data-k]')].find(e=>e.dataset.k===k)?.focus({preventScroll:true});gimmickDraw()}
+  if(k)[...document.querySelectorAll('[data-k]')].find(e=>e.dataset.k===k)?.focus({preventScroll:true});dress();gimmickDraw()}
+/* 디자인 시안이 켜져 있을 때만 일정 화면을 덧그린다. 꺼져 있으면 지금 화면 그대로다 */
+function dress(){
+  $('thumbd')?.remove();
+  if(tab!=='plan'||!T())return;
+  const dayEl=$('v')?.querySelector('.day');if(!dayEl)return;
+  if(LOOK.has('e3'))for(const ul of dayEl.querySelectorAll('ul.tl')){let prev='';for(const li of [...ul.children]){const at=li.querySelector('time')?.textContent||'',h=!at?'':+at.slice(0,2)<12?'오전':+at.slice(0,2)<17?'오후':'저녁';if(h&&h!==prev){const b=document.createElement('li');b.className='band';b.textContent=h;ul.insertBefore(b,li);prev=h}}}
+  if(LOOK.has('e6'))for(const li of dayEl.querySelectorAll('.tl li.move')){if(li.querySelector('.sg6'))continue;const t=li.querySelector('b')?.textContent||'',m=li.querySelector('small')?.textContent||'',box=document.createElement('div');box.className='sg6';const line=(m.match(/(긴자선|히비야선|아사쿠사선|야마노테선|주오선|게이세이|도부[^\s,]*)/)||[])[1],exit=(t+' '+m).match(/(\d+)번 출구/);if(line)box.insertAdjacentHTML('beforeend',`<b class="ln">${E(line)}</b>`);if(exit)box.insertAdjacentHTML('beforeend',`<em>${E(exit[1])}번 출구</em>`);if(!line&&!exit)box.insertAdjacentHTML('beforeend','<b>이동</b>');li.querySelector('.it')?.append(box)}
+  if(LOOK.has('e7')&&!dayEl.querySelector('.kid7')){const nx=dayEl.querySelector('.tl li.nx button[data-o=guide],.tl li button[data-o=guide]'),card=document.createElement('section');card.className='kid7';card.innerHTML=`${face('b')}<div><small>다음은 ${E(nx?.closest('li')?.querySelector('time')?.textContent?.slice(0,5)||'')}</small><h3>${E(nx?.querySelector('b')?.textContent||'오늘 일정')}</h3><div class="faces">${P.map(([k])=>face(k)).join('')}</div></div>`;dayEl.querySelector('.ban')?.after(card)}
+  if(LOOK.has('e9')){const nx=dayEl.querySelector('.tl li.nx')||dayEl.querySelector('.tl li:not(.band)'),id=nx?.querySelector('[data-o=guide]')?.dataset.a;if(id){const bar=document.createElement('div');bar.id='thumbd';bar.innerHTML=`<button type="button" data-o="guide" data-a="${E(id)}">길 안내</button><button type="button" class="q" data-thumb="map">지도</button><button type="button" class="q" data-pdn="${E(id)}">다녀옴</button>`;dayEl.append(bar)}}}
 
 /* ---------- 적는 창. 항목: [이름, 라벨, 종류, 값, 선택지 또는 안내] ---------- */
 function sheet(h,fs,ok,del){
@@ -1841,11 +1905,12 @@ O.look=()=>{const v=LOOK.get(),L=[['base','초록','지금 쓰던 디자인'],['
   R5=[['r1','Flighty 이동 보드','항공권·지금 할 일 카드의 고정폭 시각과 상태 배지 강조'],['r2','60fps 마이크로 모션','체크박스·탭 전환 스프링 탄성, 차오르는 경비 막대'],['r3','Airbnb/Tripsy 타임라인','이동 구간을 점선 위 컴팩트 알약으로 가볍게 연결'],['r4','Copilot 경비 위젯','하루 평균·1인당 요약 칩과 항목 비율 스파크바'],['r5','Polarsteps 여권 기록','도트 패턴 역 도장 여권 속지와 스토리북 여행 기록장']],
   G10=[['g1','골든아워 해 궤도','날짜 배너 위로 해가 움직이고 해 질 녘에 금빛이 번져요'],['g2','일정 카드 차례 등장','날짜를 바꾸면 일정 카드가 한 장씩 올라와요'],['g3','다녀왔어요 카드 접힘','체크하면 카드가 살짝 눌렸다가 흐려져요'],['g4','체크 획 그리기','체크 표시가 한 획으로 그려져요'],['g5','스카이트리 창문 불빛','히어로 스카이트리 창문이 천천히 깜빡여요'],['g6','막차 모래시계 칩','막차 칩 안 모래가 줄어들어요'],['g7','포스터 붉은 해 떠오름','포스터 테마의 붉은 해가 떠올라요'],['g8','네 식구 얼굴 인사','준비물 얼굴이 차례로 까딱해요'],['g9','쓴 돈 동전 떨어지기','쓴 돈을 저장하면 동전이 단추로 떨어져요'],['g10','리플레이 경로 그리기','여행 리플레이에서 지나온 길이 선으로 그려져요']],
   all=OP.every(([k])=>v[k]),allr=R5.every(([k])=>v[k]),allg=G10.every(([k])=>v[k]!==false);
-  pan(`<form method="dialog" class="gd"><div class="row"><h2 id="dh">디자인</h2><button type="button" class="lk" data-x>닫기</button></div><p class="note" style="margin:0">누르면 바로 바뀌어요. 이 휴대폰에만 적용돼요.</p><div class="lkg" role="radiogroup" aria-label="디자인">${L.map(([k,n,s])=>`<button type="button" role="radio" aria-checked="${k===(v.l||'base')}" data-lk="${k}"><span class="lkp" data-look="${k}" aria-hidden="true"><b>도쿄</b><i></i><i></i><u></u></span>${n}<small>${s}</small></button>`).join('')}</div><h3>화면 밝기</h3><div class="sg" style="margin:0">${[['','휴대폰 설정대로'],['light','밝게'],['dark','어둡게']].map(([k,n])=>`<button type="button" data-lb="${k}" aria-pressed="${k===(v.m||'')}">${n}</button>`).join('')}</div><div class="lkh"><h3>애니메이션 기믹 & 효과음</h3></div><div class="lko"><button type="button" role="switch" aria-checked="${!v.noanim}" data-lo="noanim"><span><b>미적 애니메이션 켜기</b><small>라이브 배너, 잉크 도장, 플랩 전광판·에노덴, 3D 항공권·롤링 경비, 펄스·3D 회화</small></span><i aria-hidden="true"></i></button><button type="button" role="switch" aria-checked="${!!v.snd}" data-lo="snd"><span><b>체크·도장 미세 효과음</b><small>체크·투표·도장 찍기 시 짧은 소리 재생 (기본 꺼짐)</small></span><i aria-hidden="true"></i></button></div><div class="lkh"><h3>새 디자인 옵션</h3><button type="button" class="lk" data-la="${all?0:1}">${all?'모두 끄기':'모두 켜기'}</button></div><div class="lko">${OP.map(([k,n,s])=>`<button type="button" role="switch" aria-checked="${!!v[k]}" data-lo="${k}"><span><b>${n}</b><small>${s}</small></span><i aria-hidden="true"></i></button>`).join('')}</div><div class="lkh"><h3>레퍼런스 스타일 5종</h3><button type="button" class="lk" data-lr="${allr?0:1}">${allr?'모두 끄기':'모두 켜기'}</button></div><div class="lko">${R5.map(([k,n,s])=>`<button type="button" role="switch" aria-checked="${!!v[k]}" data-lo="${k}"><span><b>${n}</b><small>${s}</small></span><i aria-hidden="true"></i></button>`).join('')}</div><div class="lkh"><h3>새 애니메이션 기믹 10종</h3><button type="button" class="lk" data-lg="${allg?0:1}">${allg?'모두 끄기':'모두 켜기'}</button></div><div class="lko">${G10.map(([k,n,s])=>`<button type="button" role="switch" aria-checked="${v[k]!==false}" data-lo="${k}"><span><b>${n}</b><small>${s}</small></span><i aria-hidden="true"></i></button>`).join('')}</div></form>`)};
-document.addEventListener('click',e=>{const b=e.target.closest?.('[data-lk],[data-lb],[data-lo],[data-la],[data-lr],[data-lg]');if(!b)return;const {lk,lb,lo,la,lr,lg}=b.dataset;
+  pan(`<form method="dialog" class="gd"><div class="row"><h2 id="dh">디자인</h2><button type="button" class="lk" data-x>닫기</button></div><p class="note" style="margin:0">누르면 바로 바뀌어요. 이 휴대폰에만 적용돼요.</p><div class="lkg" role="radiogroup" aria-label="디자인">${L.map(([k,n,s])=>`<button type="button" role="radio" aria-checked="${k===(v.l||'base')}" data-lk="${k}"><span class="lkp" data-look="${k}" aria-hidden="true"><b>도쿄</b><i></i><i></i><u></u></span>${n}<small>${s}</small></button>`).join('')}</div><h3>화면 밝기</h3><div class="sg" style="margin:0">${[['','휴대폰 설정대로'],['light','밝게'],['dark','어둡게']].map(([k,n])=>`<button type="button" data-lb="${k}" aria-pressed="${k===(v.m||'')}">${n}</button>`).join('')}</div><div class="lkh"><h3>애니메이션 기믹 & 효과음</h3></div><div class="lko"><button type="button" role="switch" aria-checked="${!v.noanim}" data-lo="noanim"><span><b>미적 애니메이션 켜기</b><small>라이브 배너, 잉크 도장, 플랩 전광판·에노덴, 3D 항공권·롤링 경비, 펄스·3D 회화</small></span><i aria-hidden="true"></i></button><button type="button" role="switch" aria-checked="${!!v.snd}" data-lo="snd"><span><b>체크·도장 미세 효과음</b><small>체크·투표·도장 찍기 시 짧은 소리 재생 (기본 꺼짐)</small></span><i aria-hidden="true"></i></button></div><div class="lkh"><h3>새 디자인 옵션</h3><button type="button" class="lk" data-la="${all?0:1}">${all?'모두 끄기':'모두 켜기'}</button></div><div class="lko">${OP.map(([k,n,s])=>`<button type="button" role="switch" aria-checked="${!!v[k]}" data-lo="${k}"><span><b>${n}</b><small>${s}</small></span><i aria-hidden="true"></i></button>`).join('')}</div><div class="lkh"><h3>레퍼런스 스타일 5종</h3><button type="button" class="lk" data-lr="${allr?0:1}">${allr?'모두 끄기':'모두 켜기'}</button></div><div class="lko">${R5.map(([k,n,s])=>`<button type="button" role="switch" aria-checked="${!!v[k]}" data-lo="${k}"><span><b>${n}</b><small>${s}</small></span><i aria-hidden="true"></i></button>`).join('')}</div><div class="lkh"><h3>디자인 시안 10가지</h3><button type="button" class="lk" data-le="${['e1','e2','e3','e4','e5','e6','e7','e8','e9','e10'].every(k=>v[k])||v.e1&&v.e3&&v.e4&&v.e5&&v.e6&&v.e7&&v.e9&&v.e10?0:1}">${v.e1&&v.e3&&v.e4&&v.e5&&v.e6&&v.e7&&v.e9&&v.e10?'모두 끄기':'모두 켜기'}</button></div><p class="note" style="margin:0">기본은 꺼져 있어요. 잡지와 포스터, 겨울 색과 밤 화면은 하나씩만 켜져요.</p><div class="lko">${[['e1','잡지 펼침면','날짜를 크게 두고 일정을 기사처럼 나눠요'],['e2','포스터 배너','동네 이름과 붉은 해로 그날 배너를 바꿔요'],['e3','오전·오후·저녁','하루 일정을 시간대로 나눠요'],['e4','한글과 일본어 한 줄','한국어 이름 옆에 일본어를 붙여요'],['e5','1월 겨울 색','차가운 하늘색과 귤빛으로 바꿔요'],['e6','역 안내 표지','이동 일정에 노선과 출구를 붙여요'],['e7','아이들 다음 할 일','다음 일정 하나를 크게 보여 줘요'],['e8','밤 화면','남색 바탕과 노란 시각으로 밤에 보기 쉽게 해요'],['e9','엄지 단추','길 안내와 다녀왔어요를 아래에 둬요'],['e10','여행 수첩','하루 한 줄을 수첩 페이지처럼 보여 줘요']].map(([k,n,s])=>`<button type="button" role="switch" aria-checked="${!!v[k]}" data-lo="${k}"><span><b>${n}</b><small>${s}</small></span><i aria-hidden="true"></i></button>`).join('')}</div><div class="lkh"><h3>새 애니메이션 기믹 10종</h3><button type="button" class="lk" data-lg="${allg?0:1}">${allg?'모두 끄기':'모두 켜기'}</button></div><div class="lko">${G10.map(([k,n,s])=>`<button type="button" role="switch" aria-checked="${v[k]!==false}" data-lo="${k}"><span><b>${n}</b><small>${s}</small></span><i aria-hidden="true"></i></button>`).join('')}</div></form>`)};
+document.addEventListener('click',e=>{const th=e.target.closest?.('[data-thumb]');if(th){const a=document.querySelector('.day .tl li.nx a, .day .tl li a');if(a)a.click();else say('이 일정에는 지도가 없어요.');return}const b=e.target.closest?.('[data-lk],[data-lb],[data-lo],[data-la],[data-lr],[data-lg],[data-le]');if(!b)return;const {lk,lb,lo,la,lr,lg,le}=b.dataset;
   if(lk!=null){LOOK.set({l:lk});if(lk==='post'){document.documentElement.dataset.prise='1';clearTimeout(LOOK.pt);LOOK.pt=setTimeout(()=>delete document.documentElement.dataset.prise,1300)}draw();for(const x of b.parentNode.children)x.setAttribute('aria-checked',x===b)}
   else if(lb!=null){LOOK.set({m:lb});for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b)}
-  else if(lo!=null){const gk=/^g\d+$/.test(lo),on=gk?LOOK.get()[lo]===false:!LOOK.has(lo);LOOK.set({[lo]:on});draw();b.setAttribute('aria-checked',lo==='noanim'?!on:gk?LOOK.get()[lo]!==false:on);
+  else if(le!=null){const on=le==='1';LOOK.set(on?{e1:1,e2:0,e3:1,e4:1,e5:1,e6:1,e7:1,e8:0,e9:1,e10:1}:{e1:0,e2:0,e3:0,e4:0,e5:0,e6:0,e7:0,e8:0,e9:0,e10:0});draw();O.look()}
+  else if(lo!=null){const gk=/^g\d+$/.test(lo),on=gk?LOOK.get()[lo]===false:!LOOK.has(lo);LOOK.set({[lo]:on,...(on&&lo==='e1'?{e2:0}:on&&lo==='e2'?{e1:0}:on&&lo==='e5'?{e8:0}:on&&lo==='e8'?{e5:0}:{})});draw();b.setAttribute('aria-checked',lo==='noanim'?!on:gk?LOOK.get()[lo]!==false:on);if(/^e\d+$/.test(lo))O.look();
     for(const [sel,ks] of [['[data-la]',['da','db','dc','dd']],['[data-lr]',['r1','r2','r3','r4','r5']]]){const a=$('dlg')?.querySelector(sel);if(a){const f=ks.every(k=>LOOK.has(k));a.dataset[sel.slice(6,8)]=f?'0':'1';a.textContent=f?'모두 끄기':'모두 켜기'}}
     const ga=$('dlg')?.querySelector('[data-lg]');if(ga){const f=['g1','g2','g3','g4','g5','g6','g7','g8','g9','g10'].every(k=>LOOK.get()[k]!==false);ga.dataset.lg=f?'0':'1';ga.textContent=f?'모두 끄기':'모두 켜기'}}
   else if(la!=null){const on=la==='1';LOOK.set({da:on,db:on,dc:on,dd:on});draw();O.look()}
