@@ -1,9 +1,9 @@
 # HANDOFF.md — 최신 작업 상태 & AI 인수인계 보드
 
-> **마지막 작업 AI:** Claude — AI 역할 분담 변경  
+> **마지막 작업 AI:** Claude(적용) · Gemini(디자인·검수) — 움직이는 장면 추가  
 > **갱신 시각:** 2027-01-03  
-> **현재 화면 버전:** `2027.1.2-50`  
-> **현재 SW 캐시:** `jaturi-trip-51`  
+> **현재 화면 버전:** `2027.1.2-51`  
+> **현재 SW 캐시:** `jaturi-trip-52`  
 > **최신 마이그레이션:** `day57()` (`m57`) → 다음 마이그레이션은 **`day58()` (`m58`)** 부터 사용  
 > **라이브 URL:** https://640000000000a-cyber.github.io/jaturi-trip/
 
@@ -27,6 +27,7 @@
 ---
 
 ## 3. 최근 작업 로그 (최신순)
+- `2027-01-03` **[Claude+Gemini]** 날짜 배너 그림 8장에 움직이는 장면 추가 (`MV`, 메뉴 > 디자인 `g11`, `v-51`) — 디자인·검수 Gemini, 적용 Claude
 - `2027-01-03` **[Claude]** AI 역할 분담 변경: 디자인 제미나이 · 내용 클로드 · 검수 제미나이 (`AGENTS.md`, `AI-PROMPTS.md`)
 - `2027-01-03` **[Claude]** `scripts/review-ai.sh agy`가 diff를 전달하지 못하던 문제 수정 (앱 버전 변경 없음)
 - `2027-01-02` **[Gemini]** 3-AI 협업 체계 문서 적용 (`AGENTS.md`, `CLAUDE.md`, `HANDOFF.md`, `AI-PROMPTS.md`)
