@@ -287,6 +287,8 @@ body:has(.hero) header{color:#fff;--mute:#fff;--link:#fff;min-height:calc(262px 
 #fc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;overflow:visible;margin-inline:0;padding:4px 0 12px}#fc button{min-width:0;min-height:44px;padding:3px 2px;font-size:14px;line-height:1.2;border-radius:16px}#fc small{font-size:12px;letter-spacing:-.02em}#fc button:first-child{grid-row:span 2}
 .fpw{margin-bottom:12px}.fpl h3{display:flex;align-items:center;gap:8px}.fpl h3 i,.fpn{flex:none;width:28px;height:28px;border-radius:50%;color:#fff;font-style:normal;font-weight:700;font-size:15px;display:inline-grid;place-items:center}.fpl h3 small{margin-left:auto;color:var(--mute);font-size:14px;font-weight:400}.fpl .lr{align-items:center}.fpl .tx{min-width:0;flex:1}.fpa{display:grid;justify-items:end;flex:none}.fpa .lk{min-height:36px;display:flex;align-items:center;white-space:nowrap}.fpx{display:block;margin:8px auto 0}
 nav button{letter-spacing:-.05em;min-width:0}
+/* 역 도장: 폭에 맞춰 줄이고, 찍히는 움직임이 화면 폭을 넓히지 않게 한다 */
+.stg{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:10px 6px}.stg .stm{width:100%;max-width:92px;height:auto;aspect-ratio:1;container-type:inline-size;padding:0 8px;min-width:0}.stg .stm b{font-size:min(12px,13cqi);letter-spacing:-.04em;word-break:keep-all;line-height:1.12}.stg .stm span,.stg .stm small{font-size:min(11px,13cqi);letter-spacing:-.03em}.stg .stm>i{min-width:20px;height:20px;font-size:12px;line-height:20px}.stm.ok{border-width:2.5px}#rt .rf{overflow-x:clip}
 </style>
 <script>
 /* 디자인: 이 휴대폰에만 적어 두고, 첫 화면이 그려지기 전에 입힌다 */
@@ -496,7 +498,7 @@ const RT=(()=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(Date.now()-at>30000)shutW();beat()}});
   return {open,on:false}})();
 const why=()=>er==='none'?'이 계정은 가족 명단에 없어요. 다른 계정으로 로그인해 주세요.':er==='table'?'Supabase에 여행 표가 아직 없어요. 설정 글을 실행한 뒤 다시 열어 주세요.':er==='lost'?'로그인이 풀렸어요. 다시 로그인하면 이 기기에 적어 둔 것까지 올라가요.':er;
-const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-6</footer>';
+const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-7</footer>';
 const loginBox=()=>{const o=TODO.accts().filter(u=>!TODO.st(u).lost);return `<div class="no lg"><h2>가족 계정으로 로그인</h2><p>아빠, 엄마, 아들, 딸 누구나 자기 계정으로 로그인하면 쓴 돈을 적을 수 있어요. 다른 가족 앱에서 쓰던 이메일과 비밀번호예요.</p>${o.map(u=>`<button class="btn full" data-acc="${E(u)}">${E(TODO.name(u)||TODO.st(u).email)} 계정으로 열기</button>`).join('')}<form id="lf"><label>이메일<input id="lm" type="email" autocomplete="username" autocapitalize="none"></label><label>비밀번호<input id="lp" type="password" autocomplete="current-password"></label><p class="er" id="le" role="alert"></p><button class="btn full" id="lb">로그인</button></form></div>`};
 let S=load(),tab='plan',day=null,flt='',bk=false,pk='pack',tt=0,form=null;
 const T=()=>S.trips.find(t=>t.id===S.on)||S.trips[0],num=n=>Math.round(n).toLocaleString('ko-KR'),won=n=>num(n)+'원',inW=(x,t=T())=>x.c==='KRW'?x.a:x.a*(x.r||t.rate),unit=c=>CUR[c]?.[2]||'원';
