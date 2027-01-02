@@ -298,8 +298,8 @@ nav button{letter-spacing:-.05em;min-width:0}
 .dfl{display:block;width:100%;margin:14px 0 4px;padding:12px 0 0;border-top:.5px solid var(--line);color:var(--ink)}.dfl small{font-size:12px;color:var(--mute);line-height:1.3}.dfh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.dfh b{font-size:15px;font-weight:600}.dfg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}.dfg>span{display:block;min-width:0;text-align:center}.dfg b{display:block;font-size:16px;line-height:1.3;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.dfg>span>small{display:block;white-space:nowrap;letter-spacing:-.04em}.dff{display:flex;align-items:center;justify-content:center;gap:3px}.dff svg{width:24px;height:24px;flex:none}.dfg i{display:block;height:5px;border-radius:3px;background:var(--fill);overflow:hidden;margin-top:5px}.dfg i i{margin:0;background:var(--tint)}.dfg .ov b,.dfg .ov>small{color:var(--red)}.dfn{display:block;margin-top:8px}.dft li{display:block}.qrc>summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin:-8px 0;font-size:18px;font-weight:600;cursor:pointer;list-style:none}.qrc>summary::-webkit-details-marker{display:none}.qrc>summary::after{content:"펼치기";width:auto;height:auto;margin:0;border:0;transform:none!important;opacity:1;font-size:14px;font-weight:500;color:var(--link)}.qrc[open]>summary::after{content:"접기"}.qrc[open]>summary{margin-bottom:4px}
 .whf .op{gap:0}.whf .op span{width:40px;padding-inline:0}.cwf .op:not(.whf .op) span{padding-inline:12px}@media(max-width:375px){.cwf{gap:4px}.whf .op span{width:36px}.whf svg{width:26px;height:26px}.cwf .op:not(.whf .op) span{padding-inline:9px}}
 .gbs{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:13px}.gbs li{display:block;min-height:0;margin:0;padding:0;border:0;background:none}.gbs li>span{display:flex;align-items:baseline;gap:10px}.gbs b{font-size:15px;font-weight:600}.gbs small{margin-left:auto;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}.gbs strong{min-width:40px;text-align:right;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
-.gb,.dfg>span>i{--k:var(--c,var(--tint));display:block;height:14px;margin-top:6px;padding:1px;border-radius:7px;background:var(--fill);background:color-mix(in srgb,var(--k) 20%,transparent);box-shadow:inset 0 1px 2.5px rgba(0,0,0,.2);overflow:hidden;box-sizing:border-box}
-.gb>i,.dfg>span>i>i{display:block;height:100%;margin:0;min-width:12px;border-radius:6px;background:linear-gradient(rgba(255,255,255,.42),rgba(255,255,255,.08) 50%,rgba(0,0,0,.1)),var(--k);background:linear-gradient(rgba(255,255,255,.42),rgba(255,255,255,.08) 50%,rgba(0,0,0,.1)),color-mix(in srgb,var(--k) 74%,#fff);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.14),0 1px 1.5px rgba(0,0,0,.2)}
+.gbs .gb,.dfg>span>i{--k:var(--c,var(--tint));display:block;height:14px;margin-top:6px;padding:1px;border-radius:7px;background:var(--fill);background:color-mix(in srgb,var(--k) 20%,transparent);box-shadow:inset 0 1px 2.5px rgba(0,0,0,.2);overflow:hidden;box-sizing:border-box}
+.gbs .gb>i,.dfg>span>i>i{display:block;height:100%;margin:0;min-width:12px;border-radius:6px;background:linear-gradient(rgba(255,255,255,.42),rgba(255,255,255,.08) 50%,rgba(0,0,0,.1)),var(--k);background:linear-gradient(rgba(255,255,255,.42),rgba(255,255,255,.08) 50%,rgba(0,0,0,.1)),color-mix(in srgb,var(--k) 74%,#fff);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.14),0 1px 1.5px rgba(0,0,0,.2)}
 .dfg>span>i{height:11px}.dfg>span>i>i[style="width:0%"]{display:none}.dfg .lo>i{--k:#e39a2d}.dfg .ov>i{--k:var(--red)}
 /* 새 디자인 옵션 (메뉴 > 디자인에서 끄고 켠다) */
 .lkh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}.lkh h3{margin:0}.lkh .lk{min-height:36px;font-size:14px;font-weight:600}
@@ -312,14 +312,14 @@ nav button{letter-spacing:-.05em;min-width:0}
 @media(prefers-reduced-motion:no-preference){@keyframes dapl{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--dc,var(--tint)) 45%,transparent)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}[data-da] .day .tl .nx i{animation:dapl 2.2s infinite}}
 .msg{margin-bottom:14px}
 /* 시안 B: 6개 테마별 그래프 & 표면 계층 통일 */
-[data-db][data-look=mag] .gb,[data-db][data-look=mag] .dfg>span>i{height:8px;border-radius:0;padding:0;box-shadow:none;background:var(--fill)}
-[data-db][data-look=mag] .gb>i,[data-db][data-look=mag] .dfg>span>i>i{border-radius:0;background:var(--ink);box-shadow:none}
+[data-db][data-look=mag] .gbs .gb,[data-db][data-look=mag] .dfg>span>i{height:8px;border-radius:0;padding:0;box-shadow:none;background:var(--fill)}
+[data-db][data-look=mag] .gbs .gb>i,[data-db][data-look=mag] .dfg>span>i>i{border-radius:0;background:var(--ink);box-shadow:none}
 [data-db][data-look=mag] :is(.sum strong,.ph strong,.cnt,.sth b,.cb b){font-family:Georgia,"Times New Roman",serif}
-[data-db][data-look=post] .gb,[data-db][data-look=post] .dfg>span>i{border-radius:3px;padding:0;box-shadow:0 0 0 1.5px var(--ink);background:var(--bg)}
-[data-db][data-look=post] .gb>i,[data-db][data-look=post] .dfg>span>i>i{border-radius:0;background:var(--k);box-shadow:inset -1.5px 0 0 var(--ink)}
+[data-db][data-look=post] .gbs .gb,[data-db][data-look=post] .dfg>span>i{border-radius:3px;padding:0;box-shadow:0 0 0 1.5px var(--ink);background:var(--bg)}
+[data-db][data-look=post] .gbs .gb>i,[data-db][data-look=post] .dfg>span>i>i{border-radius:0;background:var(--k);box-shadow:inset -1.5px 0 0 var(--ink)}
 [data-db][data-look=post][data-dk]{--cs:0 0 0 1.5px #f6ecd688,3px 4px 0 1px #c93a2780}
-[data-db][data-look=board] .gb,[data-db][data-look=board] .dfg>span>i{height:12px;border-radius:3px;box-shadow:none}
-[data-db][data-look=board] .gb>i,[data-db][data-look=board] .dfg>span>i>i{border-radius:2px;box-shadow:none;background:repeating-linear-gradient(90deg,var(--k) 0 7px,transparent 7px 9px)}
+[data-db][data-look=board] .gbs .gb,[data-db][data-look=board] .dfg>span>i{height:12px;border-radius:3px;box-shadow:none}
+[data-db][data-look=board] .gbs .gb>i,[data-db][data-look=board] .dfg>span>i>i{border-radius:2px;box-shadow:none;background:repeating-linear-gradient(90deg,var(--k) 0 7px,transparent 7px 9px)}
 [data-db][data-look=sky]{--cs:0 4px 18px #0b223816,inset 0 1px 0 #ffffffd9}[data-db][data-look=sky][data-dk]{--cs:inset 0 1px 0 #ffffff42,0 8px 24px #00000040}[data-db][data-look=sky] :is(.now,.pc,.sum,.wx,.fpc,.qrc,.pkh,.sth,.sti,.bd){-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 /* 시안 C: 2x2 면세 한도 & 지갑 QR 프레임 */
 [data-dc] .dfg{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}[data-dc] .dfg>span{background:var(--bg);border-radius:min(var(--rc,14px),14px);padding:10px 10px 9px;text-align:left}[data-dc] .dff{justify-content:flex-start;gap:6px;margin-bottom:3px}[data-dc] .dff svg{width:28px;height:28px}[data-dc] .dfg b{font-size:18px}[data-dc] .qim{padding:10px;box-shadow:0 2px 12px #0000001c,0 0 0 1px #00000012}[data-dc] .qbg .qim{padding:14px}[data-dc] .ph strong,[data-dc] .sum strong{font-weight:800}
@@ -343,7 +343,7 @@ nav button{letter-spacing:-.05em;min-width:0}
   @keyframes spop{0%{transform:scale(.72)}55%{transform:scale(1.16)}100%{transform:scale(1)}}
   @keyframes sgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
   [data-r2] .ck[aria-checked=true] span,[data-r2] .ea [aria-checked=true] svg{animation:spop .34s cubic-bezier(.22,1.5,.36,1)}
-  [data-r2] .gb>i,[data-r2] .dfg>span>i>i,[data-r2] .sth i,[data-r2] .bar i{transform-origin:left;animation:sgrow .5s cubic-bezier(.2,.9,.3,1)}
+  [data-r2] .gbs .gb>i,[data-r2] .dfg>span>i>i,[data-r2] .sth i,[data-r2] .bar i{transform-origin:left;animation:sgrow .5s cubic-bezier(.2,.9,.3,1)}
   [data-r2] nav [aria-current],[data-r2] .sg [aria-pressed=true]{animation:spop .26s cubic-bezier(.22,1.35,.36,1)}
 }
 /* R3: Airbnb/Tripsy 장소-이동 리듬 타임라인 */
@@ -569,7 +569,7 @@ const RT=(()=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(Date.now()-at>30000)shutW();beat()}});
   return {open,on:false}})();
 const why=()=>er==='none'?'이 계정은 가족 명단에 없어요. 다른 계정으로 로그인해 주세요.':er==='table'?'Supabase에 여행 표가 아직 없어요. 설정 글을 실행한 뒤 다시 열어 주세요.':er==='lost'?'로그인이 풀렸어요. 다시 로그인하면 이 기기에 적어 둔 것까지 올라가요.':er;
-const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-33</footer>';
+const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-34</footer>';
 const loginBox=()=>{const o=TODO.accts().filter(u=>!TODO.st(u).lost);return `<div class="no lg"><h2>가족 계정으로 로그인</h2><p>아빠, 엄마, 아들, 딸 누구나 자기 계정으로 로그인하면 쓴 돈을 적을 수 있어요. 다른 가족 앱에서 쓰던 이메일과 비밀번호예요.</p>${o.map(u=>`<button class="btn full" data-acc="${E(u)}">${E(TODO.name(u)||TODO.st(u).email)} 계정으로 열기</button>`).join('')}<form id="lf"><label>이메일<input id="lm" type="email" autocomplete="username" autocapitalize="none"></label><label>비밀번호<input id="lp" type="password" autocomplete="current-password"></label><p class="er" id="le" role="alert"></p><button class="btn full" id="lb">로그인</button></form></div>`};
 let S=load(),tab='plan',day=null,flt='',bk=false,pk='pack',tt=0,form=null;
 const T=()=>S.trips.find(t=>t.id===S.on)||S.trips[0],num=n=>Math.round(n).toLocaleString('ko-KR'),won=n=>num(n)+'원',inW=(x,t=T())=>x.c==='KRW'?x.a:x.a*(x.r||t.rate),unit=c=>CUR[c]?.[2]||'원';
