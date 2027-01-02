@@ -4,19 +4,19 @@
 
 ---
 
-## 1. 클로드 (Claude / Claude Code / Cursor)로 넘길 때
+## 1. 클로드 (Claude / Claude Code / Cursor)에게 내용 작업을 넘길 때
 ```text
 https://github.com/640000000000a-cyber/jaturi-trip 저장소의 AGENTS.md와 HANDOFF.md를 먼저 읽고 규칙과 최신 버전을 파악해줘.
-그다음 아래 작업을 진행하고, 끝나면 구문 검증 후 index.html 화면 버전과 sw.js 캐시 버전, HANDOFF.md를 함께 업데이트해줘.
+그다음 아래 내용 작업을 진행하고, 끝나면 ./scripts/review-ai.sh agy 로 제미나이 검수를 받아 반영하고 구문 검증 후 index.html 화면 버전과 sw.js 캐시 버전, HANDOFF.md를 함께 업데이트해줘.
 
 [작업 내용]
 - (여기에 원하는 수정/기능 작성)
 ```
 
-## 2. 제미나이 (Gemini / Antigravity)로 넘길 때
+## 2. 제미나이 (Gemini / Antigravity)에게 디자인·검수를 넘길 때
 ```text
 jaturi-trip 저장소 최신 main 브랜치의 AGENTS.md와 HANDOFF.md를 확인하고 이어서 작업하자.
-구글 지도 링크 확인, 코드 수정, 구문 검증, 버전 증가, HANDOFF.md 갱신 후 GitHub main까지 푸시해줘.
+디자인 작업 또는 변경 내용 검수, 구글 지도 링크 확인, 구문 검증, 버전 증가, HANDOFF.md 갱신 후 GitHub main까지 푸시해줘.
 
 [작업 내용]
 - (여기에 원하는 수정/기능 작성)
@@ -34,7 +34,8 @@ jaturi-trip 저장소 최신 main 브랜치의 AGENTS.md와 HANDOFF.md를 확인
 
 ---
 
-## 4. 3개 AI 협업 황금 루틴 (3단계)
+## 4. 3개 AI 협업 황금 루틴 (4단계)
 1. **그록**으로 최신 현지 정보·맛집·아이디어 조사 → 표로 정리
-2. **클로드**로 복잡한 기능 설계·코드 리팩터링·버그 수정
-3. **제미나이**로 구글 지도 링크 검증·전체 통합·구문 체크·GitHub Pages 배포 + `HANDOFF.md` 갱신
+2. **제미나이**로 화면 디자인
+3. **클로드**로 일정·문구·기능 등 내용 작업
+4. **제미나이**로 검수 → 지적 사항 반영 → 구문 체크·`HANDOFF.md` 갱신·푸시
