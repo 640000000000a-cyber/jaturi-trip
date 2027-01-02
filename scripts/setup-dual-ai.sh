@@ -9,8 +9,9 @@ fi
 echo "Node $(node -v) 확인됨"
 
 echo ""
-echo "=== 2. Claude Code CLI & Gemini CLI 설치 (정액제 0원) ==="
-npm install -g @anthropic-ai/claude-code @google/gemini-cli
+echo "=== 2. Claude Code CLI & Antigravity CLI(agy) 설치 (정액제 0원) ==="
+sudo npm install -g @anthropic-ai/claude-code
+curl -fsSL https://antigravity.google/cli/install.sh | bash
 
 echo ""
 echo "=== 3. 클로드 정액제 로그인 창 열기 ==="
@@ -18,9 +19,9 @@ echo "브라우저가 열리면 Claude Pro/Max 정액제 계정으로 로그인�
 claude login || true
 
 echo ""
-echo "=== 4. 제미나이 정액제 로그인 안내 ==="
-echo "이제 터미널에 'gemini' 를 한 번 실행하면 Google 계정 로그인 창이 열립니다."
-echo "로그인 후 Ctrl+C로 나오면 세팅 완료입니다!"
+echo "=== 4. Antigravity CLI(제미나이) 로그인 안내 ==="
+echo "새 터미널을 열고 'agy' 를 실행한 뒤 'Continue with Google' 로 로그인해 주세요."
+echo "로그인 후 Ctrl+D 두 번으로 나오면 세팅 완료입니다!"
 echo ""
 echo "사용 예시 (저장소 폴더에서):"
 echo "  claude"

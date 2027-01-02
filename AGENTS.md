@@ -53,14 +53,14 @@
 
 ---
 
-## 5. 정액제 0원 자동 교차 리뷰 규칙 (`claude -p` ↔ `gemini -p`)
-로컬 환경에 `claude` CLI와 `gemini` CLI가 정액제 계정으로 로그인되어 있다면, 큰 기능 수정이나 리팩터링 후 커밋 전에 아래처럼 **상대 AI에게 자동 교차 리뷰**를 요청합니다.
+## 5. 정액제 0원 자동 교차 리뷰 규칙 (`claude -p` ↔ `agy -p`)
+로컬 환경에 `claude` CLI와 `agy`(Google Antigravity CLI)가 정액제 계정으로 로그인되어 있다면, 큰 기능 수정이나 리팩터링 후 커밋 전에 아래처럼 **상대 AI에게 자동 교차 리뷰**를 요청합니다.
 
 - **클로드(Claude Code)가 작업했을 때:**
   ```bash
-  ./scripts/review-ai.sh gemini
+  ./scripts/review-ai.sh agy
   ```
-- **제미나이(Gemini CLI)가 작업했을 때:**
+- **제미나이(Antigravity CLI `agy`)가 작업했을 때:**
   ```bash
   ./scripts/review-ai.sh claude
   ```
