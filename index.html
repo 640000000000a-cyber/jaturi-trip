@@ -533,7 +533,7 @@ async function go(){
     if($('dlg').open){late=true;return}
     let ch=!D.ok,nx2='',nw=null,nl=null,na=null,nc=null;for(const x of got){D.rev=Math.max(D.rev,+x.rev);const o=D.M[x.id],at=+x.updated_at||0;if(o?.b&&!o.x&&!x.deleted&&at!==o.at&&(o.y||Date.now()-o.u<4000)){const sj=canon(x.data);if(sj!==o.b&&sj!==o.j){const cl=[],j=canon(mrg(JSON.parse(o.b),JSON.parse(o.j),x.data,!!o.y&&o.at>=at,cl));if(cl.some(k=>k!=='stp'&&k!=='al')&&o.y)nx2=JSON.parse(j).t||JSON.parse(j).name||'여행 정보';
       D.M[x.id]=j===sj?{p:x.trip,k:x.kind,j,at}:{p:x.trip,k:x.kind,j,at:Math.max(Date.now(),at+1,o.at+1),y:1,b:sj};ch=true;continue}}if(o&&o.at>at)continue;const n={p:x.trip,k:x.kind,j:canon(x.data),at,...(x.deleted?{x:1}:{})};if(!o||o.j!==n.j||!o.x!==!n.x)ch=true;if(!o&&D.ok&&!x.deleted&&x.kind==='pay'&&x.trip===S.on&&x.data.e&&x.data.e!==S.who[u]&&Date.now()-at<12e4)nw=x.data;if(D.ok&&!x.deleted&&x.kind==='line'&&x.data.loc&&x.data.u!==u&&(!o||o.at<at)&&Date.now()-at<12e4)nl=x.data;if(D.ok&&!o&&!x.deleted&&x.kind==='line'&&x.trip===S.on&&x.data.p&&x.data.u!==u&&Date.now()-at<12e4)nc=x.data;if(D.ok&&!x.deleted&&x.kind==='trip'&&x.trip===S.on&&x.data.al&&x.data.al.u!==u&&Date.now()-x.data.al.at<12e4&&(!o||JSON.parse(o.j).al?.at!==x.data.al.at))na=x.data.al;D.M[x.id]=n}
-    D.ok=1;if(ch)S=load();if(S.who[u]&&ci37())ch=true;if(S.who[u]&&day38())ch=true;if(S.who[u]&&add1())ch=true;if(S.who[u]&&fix40())ch=true;if(S.who[u]&&all41())ch=true;if(S.who[u]&&day44())ch=true;if(S.who[u]&&day45())ch=true;if(S.who[u]&&day46())ch=true;if(S.who[u]&&day47())ch=true;if(S.who[u]&&day48())ch=true;
+    D.ok=1;if(ch)S=load();if(S.who[u]&&ci37())ch=true;if(S.who[u]&&day38())ch=true;if(S.who[u]&&add1())ch=true;if(S.who[u]&&fix40())ch=true;if(S.who[u]&&all41())ch=true;if(S.who[u]&&day44())ch=true;if(S.who[u]&&day45())ch=true;if(S.who[u]&&day46())ch=true;if(S.who[u]&&day47())ch=true;if(S.who[u]&&day48())ch=true;if(S.who[u]&&day49())ch=true;
     if(!S.who[u]){const w=P.find(p=>(D.me.name||'').includes(p[1]));if(w){S.who[u]=w[0];save();ch=true}}
     keep();
     const up=Object.entries(D.M).filter(x=>x[1].y);
@@ -569,7 +569,7 @@ const RT=(()=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(Date.now()-at>30000)shutW();beat()}});
   return {open,on:false}})();
 const why=()=>er==='none'?'이 계정은 가족 명단에 없어요. 다른 계정으로 로그인해 주세요.':er==='table'?'Supabase에 여행 표가 아직 없어요. 설정 글을 실행한 뒤 다시 열어 주세요.':er==='lost'?'로그인이 풀렸어요. 다시 로그인하면 이 기기에 적어 둔 것까지 올라가요.':er;
-const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-35</footer>';
+const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-36</footer>';
 const loginBox=()=>{const o=TODO.accts().filter(u=>!TODO.st(u).lost);return `<div class="no lg"><h2>가족 계정으로 로그인</h2><p>아빠, 엄마, 아들, 딸 누구나 자기 계정으로 로그인하면 쓴 돈을 적을 수 있어요. 다른 가족 앱에서 쓰던 이메일과 비밀번호예요.</p>${o.map(u=>`<button class="btn full" data-acc="${E(u)}">${E(TODO.name(u)||TODO.st(u).email)} 계정으로 열기</button>`).join('')}<form id="lf"><label>이메일<input id="lm" type="email" autocomplete="username" autocapitalize="none"></label><label>비밀번호<input id="lp" type="password" autocomplete="current-password"></label><p class="er" id="le" role="alert"></p><button class="btn full" id="lb">로그인</button></form></div>`};
 let S=load(),tab='plan',day=null,flt='',bk=false,pk='pack',tt=0,form=null;
 const T=()=>S.trips.find(t=>t.id===S.on)||S.trips[0],num=n=>Math.round(n).toLocaleString('ko-KR'),won=n=>num(n)+'원',inW=(x,t=T())=>x.c==='KRW'?x.a:x.a*(x.r||t.rate),unit=c=>CUR[c]?.[2]||'원';
@@ -1088,6 +1088,7 @@ KITTE 마루노우치|KITTE丸の内|킷테 마루노우치
 후지사와|藤沢|후지사와
 시라스동|しらす丼|시라스돈
 더 하베스트 스토어 & 카페|The HARVEST Store & Cafe|더 하베스토 스토아
+더 하베스트 키친 제너럴 스토어|The Harvest Kitchen General Store|더 하베스토 킷친 제네라루 스토아
 미피 오야츠도 가마쿠라점|みっふぃーおやつ堂 鎌倉店|밋휘 오야쓰도 카마쿠라텐
 긴자 이토야|銀座 伊東屋|
 긴자 식스|GINZA SIX|긴자 싯쿠스
@@ -1374,7 +1375,7 @@ setInterval(()=>{if(!document.hidden){sweep();if(tab==='plan'&&T())wx(T())}},600
 const tk=x=>x.tt?.k===x.t?x.tt:{},a0=x=>x.a0&&x.a0[1]===x.at?x.a0[0]:'',pan=h=>{$('dlg').innerHTML=h;if(!$('dlg').open)$('dlg').showModal()},dayl=(t,d)=>t.plan.filter(x=>x.d===d&&x.at).sort((a,b)=>a.at<b.at?-1:a.at>b.at?1:(a.o||0)-(b.o||0)),nowm=()=>{const c=new Date();return c.getHours()*60+c.getMinutes()};
 const tell=(t,s)=>{if(ON)t.al={u:UID(),s,at:Date.now()}};
 /* 늦은 만큼 뒤 일정을 민다. 열차 시각을 아는 이동은 그 뒤 첫 열차에 맞추고, 비행기는 밀지 않는다 */
-const CLOS=[[/로스트\s*앤\s*파운드|LOST\s*AND\s*FOUND/i,[2],'19:00'],[/마루미츠|MARUMITSU/i,[3],'18:00'],[/후글렌|FUGLEN/i,[],'22:00'],[/덜튼|DULTON/i,[],'20:00'],[/갓파바시/i,[],'17:00'],[/아카렌가/i,[],'20:00'],[/쓰리\s*리틀\s*송|Three\s*little/i,[],'18:00'],[/하베스트|HARVEST/i,[1,2],'18:00'],[/미피\s*오야츠도|みっふぃー/i,[],'18:00']],clof=s=>CLOS.find(c=>c[0].test(s||''));
+const CLOS=[[/로스트\s*앤\s*파운드|LOST\s*AND\s*FOUND/i,[2],'19:00'],[/마루미츠|MARUMITSU/i,[3],'18:00'],[/후글렌|FUGLEN/i,[],'22:00'],[/덜튼|DULTON/i,[],'20:00'],[/갓파바시/i,[],'17:00'],[/아카렌가/i,[],'20:00'],[/쓰리\s*리틀\s*송|Three\s*little/i,[],'18:00'],[/하베스트\s*키친|HARVEST\s*KITCHEN/i,[6],'19:00'],[/하베스트\s*스토어|HARVEST\s*Store/i,[1,2],'18:00'],[/미피\s*오야츠도|みっふぃー/i,[],'18:00']],clof=s=>CLOS.find(c=>c[0].test(s||''));
 function late1(l,i,D){
   const o=[];let d=D,pf=false,pv=-1;
   for(let j=i;j<l.length;j++){const x=l[j],a=mins(x.at),k=tk(x),w=[];let n=a+d,tr='',nd=d,ok='';
@@ -2170,6 +2171,25 @@ function day48(){
       gu:{k:'미피 오야츠도 가마쿠라점',s:[['더 하베스트에서 고마치도리 쪽으로 1분만 걸으면 같은 블록(코마치 1-6-11)에 있어요.','みっふぃーおやつ堂 鎌倉店','밋휘 오야쓰도 카마쿠라텐','미피 오야츠도 가마쿠라점']],h:['1층은 미피 모양 비스킷·화과자 등 간식, 2층은 잡화와 가마쿠라 한정 굿즈 매장이에요.','구경 후 고마치도리를 따라 그대로 올라가면 쓰루가오카 하치만구로 이어져요.'],p:[['가마쿠라 한정 상품은 어디 있나요?','鎌倉限定の商品はどこですか','카마쿠라 겐테이노 쇼힌와 도코데스카']],u:[['전화 0467-23-7731','tel:0467-23-7731']],r:[['미피 오야츠도 공식','https://miffykitchenbakery.jp/oyatsudo/'],['구글 지도 바로가기','https://maps.app.goo.gl/nFuvcTruFG2frfCg6']]}})}
   tell(t,'5일차 고마치도리에 더 하베스트와 미피 오야츠도를 추가했어요.');save();return true}
 if(!ON)setTimeout(()=>day48()&&draw(),8);
+function day49(){
+  const t=(S.trips||[]).find(t=>t.start==='2027-01-09');if(!t||Date.now()>=Date.parse('2027-01-10T00:00:00+09:00'))return false;
+  const d2=t.days.findIndex(d=>/시부야/.test(d.t||''));
+  if(d2<0||!t.days[d2]||t.days[d2].m49)return false;
+  t.days[d2].m49=1;
+  if(!t.plan.some(x=>x.d===d2&&(x.id==='s49-1'||/하베스트\s*키친|Harvest\s*Kitchen/i.test(x.t||'')))){
+    t.plan.push({id:'s49-1',d:d2,at:'17:20',t:'더 하베스트 키친 제너럴 스토어',m:'일~금 11:00~19:00 (토요일 쉼)\n아메리칸·비스트로 감성의 일본·수입 식기 및 주방용품 셀렉트숍(에비스 본점). 시부야역에서 JR 야마노테선 1정거장 에비스역 서쪽 출구 도보 약 5분',q:'The Harvest Kitchen General Store 恵比寿',o:209.5,st:'恵比寿',rt:[['JY','渋谷','恵比寿']],tt:{k:'더 하베스트 키친 제너럴 스토어',by:['19:00','문 닫는 시각']},wk:{k:'더 하베스트 키친 제너럴 스토어',m:400},
+      gu:{k:'더 하베스트 키친 제너럴 스토어',s:[['시부야역에서 JR 야마노테선(에비스·시나가와 방면)으로 한 정거장(약 2분) 가 에비스역에서 내려요.','恵比寿駅 西口','에비스에키 니시구치','에비스역 서쪽 출구'],['서쪽 출구로 나와 에비스미나미 언덕 쪽으로 약 5분 걸어가면 타임존 힐톱 빌딩 1층이에요.','The Harvest Kitchen General Store','더 하베스토 킷친 제네라루 스토아','더 하베스트 키친 제너럴 스토어']],h:['일요일은 11:00~19:00 정상 영업이에요(토요일 정기휴무).','5일차 가마쿠라에서 들르는 더 하베스트의 에비스 본점이에요.','후기상 면세가 안 된다는 이야기가 있으니 참고하세요.','구경 뒤 에비스역에서 히비야선을 타면 아자부다이 힐즈(가미야초역)로 한 번에 가요.'],p:[['선물용으로 깨지지 않게 포장해 주실 수 있나요?','持ち帰り用に割れないよう包んでいただけますか','모치카에리요니 와레나이요 쓰쓴데 이타다케마스카']],u:[['전화 03-6826-6086','tel:03-6826-6086']],r:[['더 하베스트 공식','https://www.theharvest.jp/'],['구글 지도 바로가기','https://maps.app.goo.gl/Kp7Mudc9jEhQofsVA']]}})}
+  const aza=t.plan.filter(x=>x.d===d2&&(/아자부다이|麻布台|가미야초|神谷町|도라노몬/.test(x.t)||/아자부다이|麻布台/.test(x.q||''))).sort((a,b)=>(a.at||'99').localeCompare(b.at||'99'));
+  const ret2=t.plan.find(x=>x.d===d2&&/숙소|돌아오기/.test(x.t)&&moving(x));
+  let cur=1085;
+  for(let i=0;i<aza.length;i++){const x=aza[i];let m=x.at?mins(x.at):cur;if(m<cur)m=cur;
+    while(t.plan.some(y=>y!==x&&y!==ret2&&y.d===d2&&y.at===hhmm(m)))m+=15;
+    x.at=hhmm(m);cur=m+(moving(x)?20:45);
+    if(i===0){x.rt=[['H','恵比寿','神谷町']];
+      if(x.gu?.s)x.gu.s=[['더 하베스트에서 에비스역으로 내려와 도쿄메트로 히비야선(기타센주 방면)을 타고 가미야초역에서 내려요. 약 7분이에요.','日比谷線 神谷町','히비야선 가미야초','히비야선 가미야초역'],...x.gu.s.filter(s=>!/에비스역에서 히비야선/.test(s[0]))]}}
+  if(ret2&&aza.length){const last=aza.at(-1)?.at?mins(aza.at(-1).at)+75:1230;if(!ret2.at||mins(ret2.at)<last)ret2.at=hhmm(Math.min(last,1320))}
+  tell(t,'2일차 시부야 일정에 더 하베스트 키친 제너럴 스토어(에비스)를 추가했어요.');save();return true}
+if(!ON)setTimeout(()=>day49()&&draw(),9);
 
 /* ---------- 면세 QR ----------
    국세청 안내: 면세 QR은 만든 뒤 24시간만 쓰고 캡처한 것은 쓸 수 없다. 그래서 사진을 담지 않고 진짜 QR을 여는 단추만 둔다 */
