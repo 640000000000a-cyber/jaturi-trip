@@ -15,7 +15,8 @@ PROMPT="AGENTS.md 규칙(버전 동시 증가, 휴무일, 프라이버시, JS �
 
 if [ "$TARGET" = "gemini" ] || [ "$TARGET" = "agy" ]; then
   if command -v agy >/dev/null 2>&1; then
-    printf "%s\n\n%s\n" "$PROMPT" "$DIFF" | agy -p "위 diff를 AGENTS.md 기준으로 리뷰해줘."
+    # agy -p는 표준입력을 읽지 않으므로 diff를 프롬프트 인자에 직접 넣는다
+    agy -p "$PROMPT"$'\n\n'"$DIFF" </dev/null
   elif command -v gemini >/dev/null 2>&1; then
     printf "%s\n\n%s\n" "$PROMPT" "$DIFF" | gemini -p "위 diff를 AGENTS.md 기준으로 리뷰해줘."
   else
