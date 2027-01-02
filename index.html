@@ -289,6 +289,7 @@ body:has(.hero) header{color:#fff;--mute:#fff;--link:#fff;min-height:calc(262px 
 nav button{letter-spacing:-.05em;min-width:0}
 /* 역 도장: 폭에 맞춰 줄이고, 찍히는 움직임이 화면 폭을 넓히지 않게 한다 */
 .stg{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:10px 6px}.stg .stm{width:100%;max-width:92px;height:auto;aspect-ratio:1;container-type:inline-size;padding:0 8px;min-width:0}.stg .stm b{font-size:min(12px,13cqi);letter-spacing:-.04em;word-break:keep-all;line-height:1.12}.stg .stm span,.stg .stm small{font-size:min(11px,13cqi);letter-spacing:-.03em}.stg .stm>i{min-width:20px;height:20px;font-size:12px;line-height:20px}.stm.ok{border-width:2.5px}#rt .rf{overflow-x:clip}
+.vjw{text-decoration:none;display:flex;align-items:center;justify-content:center}.vjs{flex:none;align-self:center;padding:10px 4px;white-space:nowrap}
 </style>
 <script>
 /* 디자인: 이 휴대폰에만 적어 두고, 첫 화면이 그려지기 전에 입힌다 */
@@ -462,7 +463,7 @@ async function go(){
     if($('dlg').open){late=true;return}
     let ch=!D.ok,nx2='',nw=null,nl=null,na=null,nc=null;for(const x of got){D.rev=Math.max(D.rev,+x.rev);const o=D.M[x.id],at=+x.updated_at||0;if(o?.b&&!o.x&&!x.deleted&&at!==o.at&&(o.y||Date.now()-o.u<4000)){const sj=canon(x.data);if(sj!==o.b&&sj!==o.j){const cl=[],j=canon(mrg(JSON.parse(o.b),JSON.parse(o.j),x.data,!!o.y&&o.at>=at,cl));if(cl.some(k=>k!=='stp'&&k!=='al')&&o.y)nx2=JSON.parse(j).t||JSON.parse(j).name||'여행 정보';
       D.M[x.id]=j===sj?{p:x.trip,k:x.kind,j,at}:{p:x.trip,k:x.kind,j,at:Math.max(Date.now(),at+1,o.at+1),y:1,b:sj};ch=true;continue}}if(o&&o.at>at)continue;const n={p:x.trip,k:x.kind,j:canon(x.data),at,...(x.deleted?{x:1}:{})};if(!o||o.j!==n.j||!o.x!==!n.x)ch=true;if(!o&&D.ok&&!x.deleted&&x.kind==='pay'&&x.trip===S.on&&x.data.e&&x.data.e!==S.who[u]&&Date.now()-at<12e4)nw=x.data;if(D.ok&&!x.deleted&&x.kind==='line'&&x.data.loc&&x.data.u!==u&&(!o||o.at<at)&&Date.now()-at<12e4)nl=x.data;if(D.ok&&!o&&!x.deleted&&x.kind==='line'&&x.trip===S.on&&x.data.p&&x.data.u!==u&&Date.now()-at<12e4)nc=x.data;if(D.ok&&!x.deleted&&x.kind==='trip'&&x.trip===S.on&&x.data.al&&x.data.al.u!==u&&Date.now()-x.data.al.at<12e4&&(!o||JSON.parse(o.j).al?.at!==x.data.al.at))na=x.data.al;D.M[x.id]=n}
-    D.ok=1;if(ch)S=load();
+    D.ok=1;if(ch)S=load();if(S.who[u]&&ci37())ch=true;
     if(!S.who[u]){const w=P.find(p=>(D.me.name||'').includes(p[1]));if(w){S.who[u]=w[0];save();ch=true}}
     keep();
     const up=Object.entries(D.M).filter(x=>x[1].y);
@@ -498,7 +499,7 @@ const RT=(()=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(Date.now()-at>30000)shutW();beat()}});
   return {open,on:false}})();
 const why=()=>er==='none'?'이 계정은 가족 명단에 없어요. 다른 계정으로 로그인해 주세요.':er==='table'?'Supabase에 여행 표가 아직 없어요. 설정 글을 실행한 뒤 다시 열어 주세요.':er==='lost'?'로그인이 풀렸어요. 다시 로그인하면 이 기기에 적어 둔 것까지 올라가요.':er;
-const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-7</footer>';
+const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-8</footer>';
 const loginBox=()=>{const o=TODO.accts().filter(u=>!TODO.st(u).lost);return `<div class="no lg"><h2>가족 계정으로 로그인</h2><p>아빠, 엄마, 아들, 딸 누구나 자기 계정으로 로그인하면 쓴 돈을 적을 수 있어요. 다른 가족 앱에서 쓰던 이메일과 비밀번호예요.</p>${o.map(u=>`<button class="btn full" data-acc="${E(u)}">${E(TODO.name(u)||TODO.st(u).email)} 계정으로 열기</button>`).join('')}<form id="lf"><label>이메일<input id="lm" type="email" autocomplete="username" autocapitalize="none"></label><label>비밀번호<input id="lp" type="password" autocomplete="current-password"></label><p class="er" id="le" role="alert"></p><button class="btn full" id="lb">로그인</button></form></div>`};
 let S=load(),tab='plan',day=null,flt='',bk=false,pk='pack',tt=0,form=null;
 const T=()=>S.trips.find(t=>t.id===S.on)||S.trips[0],num=n=>Math.round(n).toLocaleString('ko-KR'),won=n=>num(n)+'원',inW=(x,t=T())=>x.c==='KRW'?x.a:x.a*(x.r||t.rate),unit=c=>CUR[c]?.[2]||'원';
@@ -598,7 +599,7 @@ function gift(t){
 function pack(t){
   if(pk==='gift')return gift(t);if(pk==='tick')return tick(t);
   const n=t.pack.length,d=t.pack.filter(full).length,cnt=k=>{const l=t.pack.filter(x=>mine(x,k));return [l.filter(x=>x.ok[k]).length,l.length]};
-  const row=x=>`<li class="${full(x)?'dn':''}">${x.w==='each'?'':`<button class="ck" role="checkbox" aria-checked="${!!x.ok[x.w]}" aria-label="${E(x.t)}" data-ok="${E(x.id)}|${x.w}" data-k="c${E(x.id)}"><span>${ic('ok')}</span></button>`}<button class="tx" data-o="thing" data-a="${E(x.id)}" data-k="${E(x.id)}"><span>${E(x.t)}</span>${x.m?`<small>${E(x.m)}</small>`:''}</button>${x.w==='each'?`<div class="ea">${P.map(([k,s])=>`<button role="checkbox" aria-checked="${!!x.ok[k]}" aria-label="${s}, ${E(x.t)}" data-ok="${E(x.id)}|${k}" data-k="c${E(x.id)}${k}">${face(k)}</button>`).join('')}</div>`:x.w==='all'?'':`<span class="who">${nm(x.w)}</span>`}</li>`;
+  const row=x=>`<li class="${full(x)?'dn':''}">${x.w==='each'?'':`<button class="ck" role="checkbox" aria-checked="${!!x.ok[x.w]}" aria-label="${E(x.t)}" data-ok="${E(x.id)}|${x.w}" data-k="c${E(x.id)}"><span>${ic('ok')}</span></button>`}<button class="tx" data-o="thing" data-a="${E(x.id)}" data-k="${E(x.id)}"><span>${E(x.t)}</span>${x.m?`<small>${E(x.m)}</small>`:''}</button>${isvj(x)?'<a class="lk vjs" href="https://www.vjw.digital.go.jp/main/#/vjwplo001" target="_blank" rel="noopener" aria-label="Visit Japan Web 열기">열기</a>':''}${x.w==='each'?`<div class="ea">${P.map(([k,s])=>`<button role="checkbox" aria-checked="${!!x.ok[k]}" aria-label="${s}, ${E(x.t)}" data-ok="${E(x.id)}|${k}" data-k="c${E(x.id)}${k}">${face(k)}</button>`).join('')}</div>`:x.w==='all'?'':`<span class="who">${nm(x.w)}</span>`}</li>`;
   return seg(t)+`<div class="pkh"><div class="rng" style="--p:${n?d/n*100:0}%"><b>${d}<small>/${n}</small></b></div><div><h2>${n&&d===n?'모두 챙겼어요':`${n-d}개 남았어요`}</h2><p>${off(t)<0?`떠나기까지 ${-off(t)}일`:'여행 중에도 확인해요'}</p></div></div>
   <div class="pp">${P.map(([k,s])=>{const [a,b]=cnt(k);return `<button data-f="${k}" data-k="f${k}" aria-pressed="${flt===k}">${face(k)}${s}<small>${b?`${a}/${b}`:'맡은 것 없음'}</small></button>`}).join('')}</div>
   <p class="note">${flt?`${nm(flt)}의 것만 보고 있어요. 다시 누르면 모두 보여요.`:'‘각자’ 챙길 것은 동물을 눌러 한 사람씩 표시해요.'}</p>
@@ -1111,7 +1112,7 @@ let ti=0,yen='1000';
 function info(t){
   const TIP=t.info||S.trips.find(x=>x.info)?.info||[];if(!TIP[ti])ti=0;const SRC=t.src||S.trips.find(x=>x.src)?.src||[];const u=unit(t.cur),j=t.cur==='JPY',g=n=>n>=10000&&n%10000===0?n/10000+'만':num(n);
   return `<div class="sum cv"><div class="two"><label>${u}<input id="cy" inputmode="decimal" autocomplete="off" value="${E(yen)}"></label><b>=</b><label>원<input id="cw" inputmode="numeric" autocomplete="off" value="${N(yen)===null?'':num(N(yen)*t.rate)}"></label></div>${j?`<div class="qy">${[500,1000,3000,5000,10000].map(n=>`<button data-y="${n}" data-k="y${n}">${g(n)}엔</button>`).join('')}</div>`:''}<p>${j?`100엔에 ${(t.rate*100).toFixed(2)}원`:`1${u}에 ${t.rate}원`}${t.rd?`, ${+t.rd.slice(5,7)}월 ${+t.rd.slice(8)}일 기준`:''} <button class="lk" data-o="trip" data-k="rr">환율 고치기</button></p></div><p class="note">은행에서 바꾸거나 카드로 낼 때는 수수료가 붙어 이보다 2~3% 더 들 수 있어요.</p>
-  ${j?`<button class="btn full sbt" data-o="sick" data-k="sick">아플 때 보여 주는 카드</button><button class="btn q full" data-o="tax" data-k="tax">면세 환급, 이 순서대로</button><button class="btn q full" data-o="entry" data-k="entry">입국신고서 쓰는 법</button><section class="g"><h3>급할 때 전화</h3><ul>${TEL.map(([n,a,m])=>`<li><span class="tx"><b>${a}</b>${m?`<small>${m}</small>`:''}</span><a class="lk" href="tel:${n.replace(/-/g,'')}">${n}</a></li>`).join('')}</ul></section>
+  ${j?`<button class="btn full sbt" data-o="sick" data-k="sick">아플 때 보여 주는 카드</button>${VJ()}<button class="btn q full" data-o="tax" data-k="tax">면세 환급, 이 순서대로</button><button class="btn q full" data-o="entry" data-k="entry">입국신고서 쓰는 법</button><section class="g"><h3>급할 때 전화</h3><ul>${TEL.map(([n,a,m])=>`<li><span class="tx"><b>${a}</b>${m?`<small>${m}</small>`:''}</span><a class="lk" href="tel:${n.replace(/-/g,'')}">${n}</a></li>`).join('')}</ul></section>
   ${TIP.length?`<section class="g"><h3>알아 둘 것</h3><div class="chips tc">${TIP.map((x,i)=>`<button data-ti="${i}" data-k="ti${i}" aria-pressed="${i===ti}">${E(x[0])}</button>`).join('')}</div><ul class="tp">${TIP[ti][1].map(x=>`<li>${E(x)}</li>`).join('')}</ul></section>`:''}
   <section class="g"><h3>보여 주며 말하기</h3><p class="note">누르면 직원에게 보여 줄 수 있게 크게 나와요.</p><ul>${SAY.map((x,i)=>`<li><button class="ex" data-o="say" data-a="${i}" data-k="sy${i}"><span>${x[0]}<small>${x[2]}</small></span><span lang="ja">${x[1]}</span></button></li>`).join('')}</ul></section>
   ${SRC.length?`<details class="bk src"><summary>확인한 곳</summary><p class="note">2026년 12월 31일에 확인했어요. 떠나기 전에 한 번 더 보세요.</p>${SRC.filter(x=>/^https:/.test(x[1])).map(x=>`<p><a class="lk" href="${E(x[1])}" target="_blank" rel="noopener">${E(x[0])}</a></p>`).join('')}</details>`:''}`:''}`}
@@ -1177,7 +1178,7 @@ function autog(R){const o=[];let end='';
 O.guide=a=>{const t=T(),x=t.plan.find(x=>x.id===a);if(!x)return;const w=trip1(t,x),f=cost(x,w.R),G=x.gu?.k===x.t?x.gu:null,g=G||{s:t.cur==='JPY'?autog(w.R):[]},R=w.from?[]:w.R,z=R.at(-1)?.[2],show=t.cur!=='JPY'||/空港|航/.test(x.q||'')?'':z?R.at(-1)[3]==='B'?BSN[z][1]:z+'駅':/[぀-ヿ㐀-鿿]/.test(x.q||'')?x.q:'';let pre=x.t;
   const j=s=>{const h=J(s,pre);pre+=' '+s;return h},sec=(h,l,c='')=>l?.length?`<section class="gx ${c}"><h3>${h}</h3><ul>${l.map(s=>`<li>${j(s)}</li>`).join('')}</ul></section>`:'';
   $('dlg').innerHTML=`<form method="dialog" class="gd"><div class="row"><small>${x.d+1}일차 ${E(x.at)}</small><button type="button" class="lk" data-x>닫기</button></div><h2 id="dh">${J(x.t)}</h2>${a0(x)?`<p class="gm">처음 시간은 ${E(a0(x))}이에요. 아래에 적힌 열차 시각도 처음 계획 기준이에요.</p>`:''}${x.m?`<p class="gm">${j(x.m)}</p>`:''}
-  <div class="fa gb"><button type="button" class="btn q" data-o="item" data-a="${E(x.id)}">일정 고치기</button></div>${(s=>s&&`<div class="lk2">${s}</div>`)(links(t,x))}${f||w.R.length?`<p class="gf">${w.from?'앞 일정에서 오는 교통비':'교통비'} ${E(frt(f))}</p>`:''}
+  <div class="fa gb"><button type="button" class="btn q" data-o="item" data-a="${E(x.id)}">일정 고치기</button></div>${(s=>s&&`<div class="lk2">${s}</div>`)(links(t,x))}${isvj(x)?VJ():''}${f||w.R.length?`<p class="gf">${w.from?'앞 일정에서 오는 교통비':'교통비'} ${E(frt(f))}</p>`:''}
   ${g.s?.length?`<h3>${G?(moving(x)?'이렇게 가요':'이렇게 해요'):w.from?'앞 일정에서 이렇게 와요':'이렇게 가요'}</h3><ol>${g.s.map(([s,q,r,m])=>`<li><div>${j(s)}${q?`<button type="button" class="sg2" data-sp="${E(q)}" aria-label="${E(q)} 소리로 듣기"><div><b lang="ja">${E(q)}</b>${r||m?`<span>${E([r,m&&m!==r?m:''].filter(Boolean).join(' · '))}</span>`:''}</div>${ic('spk')}</button>`:''}</div></li>`).join('')}</ol>`:''}
   ${G?'':`<p class="note">${g.s?.length?'새로 넣거나 이름을 바꾼 일정이라 노선으로 자동으로 만든 안내예요. 출구는 지도에서 확인하세요.':'이 일정에는 아직 길 안내가 없어요. 아래 단추와 지도로 찾아가세요.'}</p>`}
   ${t.cur==='JPY'&&/^인천 출발|나리타.*입국 심사/.test(x.t)?'<button type="button" class="btn full" data-o="entry">입국신고서 쓰는 법, 그림으로 보기</button>':''}${mbtn(x)}${(v=>v?`<button type="button" class="wvb" data-o="win" data-a="${E(x.id)}">${sid(v.c)}<span><small>창밖에는</small><b>${v.c==='양쪽'?'어느 쪽이나 좋아요':v.c+'을 보세요'}</b><small>보이는 것 ${v.l.length}가지를 시각과 함께 보기</small></span></button>`:'')(ride(x))}${t.cur==='JPY'&&/면세|영수증/.test(x.t)?'<button type="button" class="btn q full" data-o="tax">면세 환급 순서 보기</button>':''}
@@ -1712,6 +1713,17 @@ document.addEventListener('click',e=>{const b=e.target.closest?.('[data-fz],[dat
   else if(z==='off'){fset('0');fms='';draw();say('발자취를 멈췄어요. 이미 남긴 것은 그대로 있어요.')}
   else if(z==='del')cut(()=>t.line=t.line.filter(x=>x.id!==d.i),'발자취를 지웠어요.');
   else if(z==='all')cut(()=>t.line=t.line.filter(x=>!(x.fp&&lmine(x))),'내 발자취를 모두 지웠어요.')});
+/* ---------- Visit Japan Web 열기, 귀국 전날 모바일 체크인 ---------- */
+const VJ=c=>`<a class="btn ${c||'q full'} vjw" href="https://www.vjw.digital.go.jp/main/#/vjwplo001" target="_blank" rel="noopener">Visit Japan Web 열기</a>`,isvj=x=>/Visit Japan Web/i.test([x.t,x.m,...(x.gu?.h||[])].join(' '));
+/* 귀국 전날 밤에 모바일 체크인이 없으면 한 번만 넣는다. 번호가 늘 같아서 여러 휴대폰이 넣어도 한 줄이고, 지우면 다시 넣지 않는다 */
+function ci37(){
+  const t=(S.trips||[]).find(t=>t.start==='2027-01-09'),y=t?.plan.find(x=>/7C1188/.test(x.t)&&/출발/.test(x.t)),i='v37-1';
+  if(!y||y.d<1||Date.now()>Date.parse('2027-01-16T10:35:00+09:00')||(ON?D.M[`${t.id}/plan/${i}`]:localStorage['jaturi-trip-ci37'])||t.plan.some(x=>x.id===i||x.d>=y.d-1&&/(모바일|온라인)\s*체크인/.test(x.t+(x.m||''))))return false;
+  const k='제주항공 모바일 체크인';
+  t.plan.push({id:i,d:y.d-1,at:'20:30',t:k,m:'1월 15일 12:05부터 16일 10:35까지 할 수 있음\n맡길 짐은 공항에서 11:05 전에 따로 맡기기',q:'',o:611.5,
+    gu:{k,s:[['제주항공 앱이나 홈페이지에서 7C1188편 예약을 열고 체크인을 눌러요.'],['네 사람을 모두 고르고 좌석과 여권 정보를 확인해요.'],['탑승권 네 장을 휴대폰에 저장해요.']],h:['맡길 짐이 있으면 체크인을 했어도 공항 카운터에 들러야 해요.','면세로 산 것이 있으면 짐을 맡기기 전에 세관 확인을 먼저 받으세요.'],u:['예약이나 여권에 따라 모바일 탑승권이 안 나올 수 있어요. 그러면 공항 카운터에서 받으면 돼요.'],r:[['제주항공, 모바일 탑승권 안내','https://www.jejuair.net/ko/linkService/fastProcedure/guide.do']]}});
+  if(!ON)localStorage['jaturi-trip-ci37']=1;save();return true}
+if(!ON)setTimeout(()=>ci37()&&draw(),0);
 /* ---------- 근처 추천 식당 ---------- 일정 줄의 fd = [[일본어, 읽는 법, 평점, 리뷰 수, 가격, 음식, 시간]] */
 const fdl=x=>`<ul class="fd">${x.fd.map(f=>`<li><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f[0])}" target="_blank" rel="noopener"><div><b>${E(f[1])} <span class="ja" lang="ja">${E(f[0])}</span></b><small>${E([f[5],f[4],f[6]].filter(Boolean).join(', '))}</small></div><em><b>${f[2].toFixed(1)}</b><small>리뷰 ${num(f[3])}</small></em></a></li>`).join('')}</ul><p class="note">2027년 1월 1일에 본 구글 지도 평점이에요. 누르면 지금 평점과 여는 시간이 나와요.${x.fd.some(f=>!f[6])?' 시간이 안 적힌 곳은 확인하지 못한 곳이에요.':''}</p>`;
 O.eat=a=>{const x=T().plan.find(x=>x.id===a);if(x?.fd?.length)pan(`<form method="dialog" class="ad"><div class="row"><h2 id="dh">근처 추천 식당</h2><button type="button" class="lk" data-x>닫기</button></div><p class="gm">${J(x.t)}</p>${fdl(x)}</form>`)};
