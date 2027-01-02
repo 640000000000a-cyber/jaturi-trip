@@ -50,3 +50,20 @@
 1. **작업 전:** `git pull origin main` → `HANDOFF.md` 확인
 2. **작업 중:** 같은 파일(`index.html`)을 두 AI가 동시에 수정하지 않고 **순차 작업** (또는 `feat/<ai-name>` 브랜치 후 PR 병합)
 3. **작업 후:** 구문 검증 → `HANDOFF.md`의 최신 버전·최근 작업 3줄 갱신 → `git commit & push`
+
+---
+
+## 5. 정액제 0원 자동 교차 리뷰 규칙 (`claude -p` ↔ `gemini -p`)
+로컬 환경에 `claude` CLI와 `gemini` CLI가 정액제 계정으로 로그인되어 있다면, 큰 기능 수정이나 리팩터링 후 커밋 전에 아래처럼 **상대 AI에게 자동 교차 리뷰**를 요청합니다.
+
+- **클로드(Claude Code)가 작업했을 때:**
+  ```bash
+  ./scripts/review-ai.sh gemini
+  ```
+- **제미나이(Gemini CLI)가 작업했을 때:**
+  ```bash
+  ./scripts/review-ai.sh claude
+  ```
+- 상대 AI가 지적한 버그·규칙 위반(버전 누락, 휴무일 충돌, 프라이버시 등)을 수정한 뒤 구문 검증을 통과하고 커밋·푸시합니다.
+- 상대 CLI가 설치되어 있지 않거나 오프라인이면 이 단계를 건너뛰고 사용자에게 안내합니다.
+
