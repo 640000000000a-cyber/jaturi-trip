@@ -505,7 +505,7 @@ const RT=(()=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(Date.now()-at>30000)shutW();beat()}});
   return {open,on:false}})();
 const why=()=>er==='none'?'이 계정은 가족 명단에 없어요. 다른 계정으로 로그인해 주세요.':er==='table'?'Supabase에 여행 표가 아직 없어요. 설정 글을 실행한 뒤 다시 열어 주세요.':er==='lost'?'로그인이 풀렸어요. 다시 로그인하면 이 기기에 적어 둔 것까지 올라가요.':er;
-const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-15</footer>';
+const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-16</footer>';
 const loginBox=()=>{const o=TODO.accts().filter(u=>!TODO.st(u).lost);return `<div class="no lg"><h2>가족 계정으로 로그인</h2><p>아빠, 엄마, 아들, 딸 누구나 자기 계정으로 로그인하면 쓴 돈을 적을 수 있어요. 다른 가족 앱에서 쓰던 이메일과 비밀번호예요.</p>${o.map(u=>`<button class="btn full" data-acc="${E(u)}">${E(TODO.name(u)||TODO.st(u).email)} 계정으로 열기</button>`).join('')}<form id="lf"><label>이메일<input id="lm" type="email" autocomplete="username" autocapitalize="none"></label><label>비밀번호<input id="lp" type="password" autocomplete="current-password"></label><p class="er" id="le" role="alert"></p><button class="btn full" id="lb">로그인</button></form></div>`};
 let S=load(),tab='plan',day=null,flt='',bk=false,pk='pack',tt=0,form=null;
 const T=()=>S.trips.find(t=>t.id===S.on)||S.trips[0],num=n=>Math.round(n).toLocaleString('ko-KR'),won=n=>num(n)+'원',inW=(x,t=T())=>x.c==='KRW'?x.a:x.a*(x.r||t.rate),unit=c=>CUR[c]?.[2]||'원';
@@ -1542,7 +1542,7 @@ function txall(t){const o=[`[${t.name}]`,...(t.start?[`${md(dt(t,0))} ~ ${md(dt(
   for(const g of GR){const l=t.pack.filter(x=>x.g===g);if(l.length)o.push('',`■ ${g}`,...l.map(x=>`${full(x)?'[v]':'[ ]'} ${x.t}`))}return o.join('\r\n')}
 const csv=t=>{const q=s=>{s=String(s??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return `"${s.replace(/"/g,'""')}"`};return '\ufeff'+[['날짜','항목','어디에','금액','돈','원화','적은 사람'],...[...t.pay].sort((a,b)=>a.d-b.d||(a.o||0)-(b.o||0)).map(x=>[x.d<0||!t.start?dn(x.d):iso(dt(t,x.d)),x.k,x.t,x.a,x.c==='KRW'?'원':unit(x.c),Math.round(inW(x,t)),x.e?nm(x.e):''])].map(r=>r.map(c=>typeof c==='number'?c:q(c)).join()).join('\r\n')};
 O.backup=()=>{const t=T();pan(`<form method="dialog" class="gd"><div class="row"><h2 id="dh">여행 자료 저장</h2><button type="button" class="lk" data-x>닫기</button></div><p class="note">서버에 문제가 생겨도 볼 수 있게 휴대폰에 파일로 남겨요. 아이폰에서는 ‘파일에 저장’을 고르세요.</p>
-  <button type="button" class="btn full" data-z="bka">전체 자료 저장 (되돌리기용)</button>${t?`<button type="button" class="btn q full" data-z="bkt">일정과 준비물을 글로 저장</button><button type="button" class="btn q full" data-z="bkc">쓴 돈을 표로 저장 (엑셀)</button>`:''}
+  ${t?'<button type="button" class="btn full" data-z="bkh">모든 정보를 파일 하나로 (점검용)</button><p class="note">일정, 길 안내, 예약, 준비물, 쓴 돈, 일본 정보가 한 장에 들어가요. 맨 위에는 앱이 찾은 이상한 곳이 나와요.</p>':''}<button type="button" class="btn q full" data-z="bka">전체 자료 저장 (되돌리기용)</button>${t?`<button type="button" class="btn q full" data-z="bkt">일정과 준비물을 글로 저장</button><button type="button" class="btn q full" data-z="bkc">쓴 돈을 표로 저장 (엑셀)</button>`:''}
   <section class="gx"><h3>저장한 파일로 되돌리기</h3><p class="note">‘전체 자료’ 파일을 고르면 무엇이 달라졌는지 먼저 보여 드려요.</p><label class="btn q full fl">파일 고르기<input type="file" id="bkf" accept=".json,application/json"></label><p class="er" role="alert" id="bke"></p></section></form>`);
   $('bkf').onchange=async e=>{const f=e.target.files[0];if(!f)return;let d=null;try{if(f.size<2e7)d=JSON.parse(await f.text())}catch(x){}
     const r=d?.app==='jaturi-trip'&&d.rows&&typeof d.rows==='object'?Object.entries(d.rows).filter(([i,j])=>bkid.test(i)&&j&&typeof j==='object'&&!Array.isArray(j)):[];if(!r.length||/javascript:/i.test(JSON.stringify(r)))return void($('bke').textContent='이 앱에서 저장한 전체 자료 파일이 아니에요.');
@@ -1861,6 +1861,48 @@ function add1(){
     t.plan.push({...x,d});if(!ON)localStorage['jaturi-trip-'+x.id]=1;c=true}
   if(c)save();return c}
 if(!ON)setTimeout(()=>add1()&&draw(),1);
+/* ---------- 모든 정보를 파일 하나로 (점검용) ----------
+   사람이 읽는 html 한 장. 입국 QR, 승차권 주소, 위치와 발자취는 남에게 보내도 되도록 내용 없이 있는지만 적는다 */
+function achk(t){
+  const o=[],wd=d=>t.start?WD[dt(t,d).getDay()]:'',add=(d,s)=>o.push([d,s]),hol=d=>t.start==='2027-01-09'&&d===2;
+  t.days.forEach((D,d)=>{const l=dayl(t,d),w=wd(d),off1=w==='토'||w==='일'||hol(d),dy=t.start?dt(t,d).getDate():0;
+    for(const x of t.plan.filter(x=>x.d===d&&!x.at))add(d,`${x.t}: 시각이 없어요.`);
+    l.forEach((x,i)=>{const a=mins(x.at),n=l[i+1],k=tk(x),mv=moving(x),R=trip1(t,x).R,T1=[x.m,...(x.gu?.k===x.t?[...(x.gu.h||[]),...(x.gu.g||[]),...(x.gu.u||[])]:[])].filter(Boolean).join('\n');
+      if(n&&n.at===x.at)add(d,`${x.at} ${x.t} / ${n.t}: 시각이 같아요.`);
+      if(l.findIndex(y=>y.t===x.t)<i)add(d,`${x.at} ${x.t}: 같은 일정이 두 번 있어요.`);
+      if(k.by&&mins(k.by[0])>=360&&a>mins(k.by[0]))add(d,`${x.at} ${x.t}: ${k.by[1]} ${k.by[0]}보다 늦어요.`);
+      const h=!mv&&x.m?.match(/(\d\d:\d\d)\s*~\s*(\d\d:\d\d)/);if(h){let b=mins(h[2]);const s=mins(h[1]);if(b<=s)b+=1440;if(a<s||a>=b)add(d,`${x.at} ${x.t}: 적힌 영업시간 ${h[0]} 밖이에요.`)}
+      if(w&&new RegExp(`${w}요일(?:은|에는?|마다)? ?(?:쉼|휴무|쉬|닫)`).test(T1))add(d,`${x.at} ${x.t}: ${w}요일에 쉰다고 적혀 있어요.`);
+      for(const f of x.fd||[])if(w&&f.join(' ').includes(w+'요일 쉼'))add(d,`${x.at} ${x.t}: 추천 식당 ${f[1]}은(는) ${w}요일에 쉬어요.`);
+      const z=T1.split(/[\n.]/).filter(s=>!/쉼|쉬|휴무|공휴일|까지|부터|확인하지|확인함|조사|영업|에만|바꾸면/.test(s));
+      for(const s of z){const m=s.match(/([월화수목금토일])요일/);if(w&&m&&m[1]!==w)add(d,`${x.at} ${x.t}: 이날은 ${w}요일인데 "${s.trim()}"라고 적혀 있어요.`);else if(w&&(off1?/평일/:/주말/).test(s))add(d,`${x.at} ${x.t}: 이날은 ${off1?'쉬는 날':'평일'}인데 "${s.trim()}"라고 적혀 있어요.`);
+        const q=s.match(/(^|\D)1월 (\d+)일/);if(q&&dy&&+q[2]!==dy)add(d,`${x.at} ${x.t}: 이날은 ${dy}일인데 "${s.trim()}"라고 적혀 있어요.`)}
+      if(n&&R.length&&R.every(r=>leg(r))){const u=R.reduce((s,r)=>s+leg(r).n*2,0)+(R.length-1)*5;if(mins(n.at)-a<u)add(d,`${x.at} ${x.t}: 타는 시간만 약 ${u}분인데 다음 일정까지 ${mins(n.at)-a}분이에요.`)}});
+    const nx=(D.n||'').split(/[\n.]/).filter(s=>!/쉼|쉬|쉽|휴무|공휴일/.test(s));for(const s of nx){const m=s.match(/([월화수목금토일])요일/);if(w&&m&&m[1]!==w)add(d,`이날 알아 둘 것: 이날은 ${w}요일인데 "${s.trim()}"라고 적혀 있어요.`)}});
+  const nw=t.pay.filter(x=>!x.w).length;if(nw)add(-1,`쓴 돈 ${nw}건에 쓴 사람이 없어요.`);
+  for(const x of t.pay)if(!(x.a>0))add(-1,`쓴 돈 ${x.t}: 금액이 0이에요.`);
+  return o}
+function alldoc(t){
+  const FN=(k,b)=>!b&&{下吉田:'시모요시다역',河口湖:'가와구치코역'}[k]||BSN[k]?.[0]||ST[k]?.[0]||k,tips=(t.tips||[]).filter(x=>!JSON.stringify(x).includes('예산')),b=s=>E(s??'').replace(/\n/g,'<br>'),li=l=>l.length?`<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`:'',dd=d=>d<0?'출발 전':`${d+1}일차${t.start?` ${md(dt(t,d))}`:''}`,a=(u,s)=>/^https:/.test(u||'')?`<a href="${E(u)}">${E(s)}</a>`:E(s),C=achk(t),r=sett(t),
+    tb=(h,l)=>l.length?`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${l.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</table>`:'<p>없음</p>',
+    way=x=>{const w=trip1(t,x),f=w.R.length||x.fa?cost(x,w.R):null;return [w.R.map(q=>leg(q)?`${LN[q[0]][0]} ${ST[q[1]]?.[0]||q[1]} → ${ST[q[2]]?.[0]||q[2]}`:`${q[3]==='B'?'고속버스':'후지큐행선'} ${FN(q[1],q[3]==='B')} → ${FN(q[2],q[3]==='B')}`).join(', '),f?fyen(f):''].filter(Boolean).join(', ')},
+    gu=x=>{const g=x.gu;if(!g||g.k!==x.t)return '';const q=(h,l)=>l?.length?`<h5>${h}</h5>${li(l)}`:'';return `<div class="g">${q('이렇게 해요',(g.s||[]).map(s=>b(s[0])+(s[1]?` <span lang="ja">${E(s[1])}</span> (${E(s[2]||'')})`:'')))}${q('매표소와 입구',(g.g||[]).map(b))}${q('알아 두기',(g.h||[]).map(b))}${q('할 말',(g.p||[]).map(s=>`${E(s[0])} <span lang="ja">${E(s[1])}</span> (${E(s[2])})`))}${q('확인하지 못한 것',(g.u||[]).map(b))}${q('확인한 곳',(g.r||[]).map(s=>a(s[1],s[0])))}</div>`},
+    plan=x=>`<div class="p"><h4>${E(x.at||'시각 없음')} ${E(x.t)}</h4>${x.m?`<p>${b(x.m)}</p>`:''}${way(x)?`<p>타는 길: ${E(way(x))}</p>`:''}${x.mv?`<p>가는 데 ${x.mv}분</p>`:''}${x.q?`<p>지도: <a href="https://www.google.com/maps/search/?api=1&amp;query=${E(encodeURIComponent(x.q))}">${E(x.q)}</a></p>`:''}${bsr(t,x)?`<p>버스 승차권: ${tkok(x.tkt)?'넣음':'아직 안 넣음'}</p>`:''}${x.fd?.length?`<h5>근처 추천 식당</h5>${li(x.fd.map(f=>E([f[1],f[0],f[5],f[2]&&`평점 ${f[2]}`,f[4],f[6]].filter(Boolean).join(', '))))}`:''}${gu(x)}</div>`;
+  return `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${E(t.name)} 전체 정보</title><style>body{font:16px/1.6 -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;max-width:760px;margin:0 auto;padding:20px 16px 60px;color:#1c1c1e;background:#fff;word-break:keep-all;overflow-wrap:anywhere}h1{font-size:26px}h2{font-size:22px;margin:40px 0 8px;padding-top:12px;border-top:3px solid #1f7a4d}h3{font-size:19px;margin:28px 0 6px}h4{font-size:17px;margin:0 0 4px}h5{font-size:14px;margin:10px 0 2px;color:#1f7a4d}p{margin:4px 0}ul{margin:4px 0;padding-left:20px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid #d1d1d6;padding:6px;text-align:left;vertical-align:top}.p{border:1px solid #d1d1d6;border-radius:10px;padding:12px;margin:10px 0}.g{font-size:14px;color:#3a3a3c}.c{background:#fff6e0;border-radius:10px;padding:12px 16px}nav a{margin-right:12px}@media print{.p{break-inside:avoid}}</style></head><body>
+<h1>${E(t.name)} 전체 정보</h1><p>${md(new Date())} ${phm(new Date())}에 저장함. ${E($('v')?.ownerDocument.body.textContent.match(/화면 버전 [\d.-]+/)?.[0]||'')}</p><p>입국 QR과 승차권 주소, 위치와 발자취는 개인정보라서 있는지만 적었어요.</p>
+<div class="c"><h3 style="margin-top:0">자동 점검: ${C.length?`살펴볼 것 ${C.length}가지`:'걸린 것이 없어요'}</h3>${li(C.map(([d,s])=>`<b>${d<0?'쓴 돈':dd(d)}</b> ${E(s)}`))}<p>시각이 겹치는지, 쉬는 요일과 영업시간, 요일과 날짜 글, 이동 시간만 기계로 살펴본 거예요. 가게 정보가 지금도 맞는지는 알 수 없어요.</p></div>
+<h2>여행 정보</h2>${li([t.start?`${iso(dt(t,0))} ~ ${iso(dt(t,t.days.length-1))}, ${t.days.length}일`:'출발일 없음',t.cur==='KRW'?'원화만':`1${unit(t.cur)} = ${t.rate}원${t.rd?` (${t.rd})`:''}`,...(t.home?[`숙소 주소: ${b([].concat(Object.values(t.home)).filter(x=>typeof x==='string').join(', '))}`]:[]),`입국 QR: ${P.map(([k,s])=>`${s} ${(t.qr||[]).some(x=>x.k===k)?'있음':'없음'}`).join(', ')}`])}
+<h2>예약</h2>${(t.book||[]).map(x=>`<div class="p"><h4>${E(x.t)}</h4><p>${b(x.m)}</p>${x.q?`<p>지도: ${E(x.q)}</p>`:''}</div>`).join('')||'<p>없음</p>'}
+<h2>일정</h2>${t.days.map((D,d)=>{const l=t.plan.filter(x=>x.d===d).sort((a,b)=>(a.at||'99')<(b.at||'99')?-1:1),y=t.cur==='JPY'?daysum(dayway(t,d)):null;return `<h3>${dd(d)} ${E(D.t||'')}</h3>${D.meet?`<p>흩어지면 만날 곳: ${E(D.meet)}</p>`:''}${y?`<p>교통비 한 사람 ${E(fyen(y))}</p>`:''}${D.n?li(D.n.split('\n').map(E)):''}${l.map(plan).join('')}`}).join('')}
+<h2>준비물</h2>${GR.map(g=>{const l=t.pack.filter(x=>x.g===g);return l.length?`<h3>${E(g)}</h3>${tb(['끝냄','할 것','맡은 사람'],l.map(x=>[full(x)?'예':'아니요',`${E(x.t)}${x.m?`<br><small>${b(x.m)}</small>`:''}`,E(nm(x.w))]))}`:''}).join('')}
+<h2>쓴 돈</h2><p>모두 ${won(r.all)}, ${r.n}건. 한 사람에 약 ${won(r.all/4)}</p>${tb(['날짜','어디에','항목','금액','원화','쓴 사람'],[...t.pay].sort((a,b)=>a.d-b.d||(a.o||0)-(b.o||0)).map(x=>[dd(x.d),E(x.t),E(x.k),E(cash(x,t)),won(inW(x,t)),E(nm(x.w)||'안 적음')]))}${[['항목별',r.cat],['쓴 사람별',r.who],['요일별',r.days]].map(([h,l])=>l.length?`<h3>${h}</h3>${tb(['','합계'],l.map(x=>[E(x[0]),won(x[1])]))}`:'').join('')}<h3>처음 정한 예산</h3>${tb(['항목','예산'],Object.entries(t.bud||{}).map(([k,n])=>[E(k),won(+n||0)]))}
+<h2>사 올 것</h2>${tb(['무엇','누구에게','예상 금액','누가','언제','샀는지'],(t.gift||[]).map(x=>[`${E(x.t)}${x.m?`<br><small>${b(x.m)}</small>`:''}`,E(x.f||'우리 가족'),x.a?`${num(x.a)}${x.c==='KRW'?'원':unit(x.c)}`:'',E(nm(x.w)),x.d>=0&&x.d!==''?dd(+x.d):'아무 때나',x.b?'샀음':'아직']))}
+<h2>하루 한 줄</h2>${li((t.line||[]).filter(x=>!x.loc&&!x.p&&!x.fp&&x.s).sort((a,b)=>a.d-b.d).map(x=>`${dd(x.d)} ${E(nm(x.k))}: ${E(x.s)}`))||'<p>아직 없음</p>'}
+${t.cur==='JPY'?`<h2>일본 정보</h2>${(t.info||[]).map(x=>`<h3>${E(x[0])}</h3>${li(x[1].map(b))}`).join('')}<h3>급할 때 전화</h3>${li(TEL.map(x=>E([x[1],x[0],x[2]].filter(Boolean).join(', '))))}<h3>보여 주며 말하기</h3>${tb(['뜻','일본어','읽는 법'],SAY.map(x=>x.slice(0,3).map(E)))}<h3>면세 환급 순서</h3>${TX.map(([h,l])=>`<h5>${E(h)}</h5>${li(l.map(x=>`<b>${E(x[0])}</b> ${b(x[1])}`))}`).join('')}`:''}
+${tips.length?`<h2>돈 쓸 때 알아 둘 것</h2>${tips.map(x=>`<h3>${E(x[0])}</h3>${li([].concat(x[1]).map(b))}`).join('')}`:''}
+${(t.src||[]).length?`<h2>확인한 곳</h2>${li(t.src.map(x=>a(x[1],x[0])))}`:''}
+</body></html>`}
+document.addEventListener('click',e=>{if(!e.target.closest?.('[data-z=bkh]'))return;const t=T();if(t)sendf(`${t.name.replace(/[\\/:*?"<>|]/g,'')}_전체정보_${iso(new Date())}.html`,alldoc(t),'text/html')});
 /* ---------- 근처 추천 식당 ---------- 일정 줄의 fd = [[일본어, 읽는 법, 평점, 리뷰 수, 가격, 음식, 시간]] */
 const fdl=x=>`<ul class="fd">${x.fd.map(f=>`<li><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f[0])}" target="_blank" rel="noopener"><div><b>${E(f[1])} <span class="ja" lang="ja">${E(f[0])}</span></b><small>${E([f[5],f[4],f[6]].filter(Boolean).join(', '))}</small></div><em><b>${f[2].toFixed(1)}</b><small>리뷰 ${num(f[3])}</small></em></a></li>`).join('')}</ul><p class="note">2027년 1월 1일에 본 구글 지도 평점이에요. 누르면 지금 평점과 여는 시간이 나와요.${x.fd.some(f=>!f[6])?' 시간이 안 적힌 곳은 확인하지 못한 곳이에요.':''}</p>`;
 O.eat=a=>{const x=T().plan.find(x=>x.id===a);if(x?.fd?.length)pan(`<form method="dialog" class="ad"><div class="row"><h2 id="dh">근처 추천 식당</h2><button type="button" class="lk" data-x>닫기</button></div><p class="gm">${J(x.t)}</p>${fdl(x)}</form>`)};
