@@ -20,7 +20,7 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#000;--card:#18201b;--ink:#fff;--mute:#9fada5;--line:#4a5a5099;--fill:#6f8a7a52;--tint:#23834f;--link:#62d196;--soft:#2fb56c38;--red:#ff6961;--co:#ff453a;--gold:#ffb340;--warm:#3a2a12;--sign:#1d5238;--glass:#18201bb8;--edge:#ffffff24;--thumb:#566b5f;--sh:0 8px 32px #00000080}:root:not([data-theme=light]) dialog{--bg:#18201b;--card:#273029}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#000;--card:#18201b;--ink:#fff;--mute:#9fada5;--line:#4a5a5099;--fill:#6f8a7a52;--tint:#23834f;--link:#62d196;--soft:#2fb56c38;--red:#ff6961;--co:#ff453a;--gold:#ffb340;--warm:#3a2a12;--sign:#1d5238;--glass:#18201bb8;--edge:#ffffff24;--thumb:#566b5f;--sh:0 8px 32px #00000080}:root[data-theme=dark] dialog{--bg:#18201b;--card:#273029}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;overscroll-behavior-x:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.42 var(--f);letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip;-webkit-font-smoothing:antialiased;padding-bottom:calc(168px + env(safe-area-inset-bottom))}
 h1,h2,h3{font-weight:700;line-height:1.16;margin:0;letter-spacing:-.024em}h1{font-size:34px}h2{font-size:24px}h3{font-size:20px}p,ul{margin:0;padding:0}ul{list-style:none}b{font-weight:600}small{font-size:15px;letter-spacing:0}h2 .ja{font-size:.74em;letter-spacing:0}
 button,input,textarea,select{font:inherit;letter-spacing:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation;text-align:inherit}
@@ -533,7 +533,7 @@ async function go(){
     if($('dlg').open){late=true;return}
     let ch=!D.ok,nx2='',nw=null,nl=null,na=null,nc=null;for(const x of got){D.rev=Math.max(D.rev,+x.rev);const o=D.M[x.id],at=+x.updated_at||0;if(o?.b&&!o.x&&!x.deleted&&at!==o.at&&(o.y||Date.now()-o.u<4000)){const sj=canon(x.data);if(sj!==o.b&&sj!==o.j){const cl=[],j=canon(mrg(JSON.parse(o.b),JSON.parse(o.j),x.data,!!o.y&&o.at>=at,cl));if(cl.some(k=>k!=='stp'&&k!=='al')&&o.y)nx2=JSON.parse(j).t||JSON.parse(j).name||'여행 정보';
       D.M[x.id]=j===sj?{p:x.trip,k:x.kind,j,at}:{p:x.trip,k:x.kind,j,at:Math.max(Date.now(),at+1,o.at+1),y:1,b:sj};ch=true;continue}}if(o&&o.at>at)continue;const n={p:x.trip,k:x.kind,j:canon(x.data),at,...(x.deleted?{x:1}:{})};if(!o||o.j!==n.j||!o.x!==!n.x)ch=true;if(!o&&D.ok&&!x.deleted&&x.kind==='pay'&&x.trip===S.on&&x.data.e&&x.data.e!==S.who[u]&&Date.now()-at<12e4)nw=x.data;if(D.ok&&!x.deleted&&x.kind==='line'&&x.data.loc&&x.data.u!==u&&(!o||o.at<at)&&Date.now()-at<12e4)nl=x.data;if(D.ok&&!o&&!x.deleted&&x.kind==='line'&&x.trip===S.on&&x.data.p&&x.data.u!==u&&Date.now()-at<12e4)nc=x.data;if(D.ok&&!x.deleted&&x.kind==='trip'&&x.trip===S.on&&x.data.al&&x.data.al.u!==u&&Date.now()-x.data.al.at<12e4&&(!o||JSON.parse(o.j).al?.at!==x.data.al.at))na=x.data.al;D.M[x.id]=n}
-    D.ok=1;if(ch)S=load();if(S.who[u]&&ci37())ch=true;if(S.who[u]&&day38())ch=true;if(S.who[u]&&add1())ch=true;if(S.who[u]&&fix40())ch=true;if(S.who[u]&&all41())ch=true;if(S.who[u]&&day44())ch=true;if(S.who[u]&&day45())ch=true;if(S.who[u]&&day46())ch=true;if(S.who[u]&&day47())ch=true;if(S.who[u]&&day48())ch=true;if(S.who[u]&&day49())ch=true;if(S.who[u]&&day50())ch=true;
+    D.ok=1;if(ch)S=load();if(S.who[u]&&ci37())ch=true;if(S.who[u]&&day38())ch=true;if(S.who[u]&&add1())ch=true;if(S.who[u]&&fix40())ch=true;if(S.who[u]&&all41())ch=true;if(S.who[u]&&day44())ch=true;if(S.who[u]&&day45())ch=true;if(S.who[u]&&day46())ch=true;if(S.who[u]&&day47())ch=true;if(S.who[u]&&day48())ch=true;if(S.who[u]&&day49())ch=true;if(S.who[u]&&day50())ch=true;if(S.who[u]&&day51())ch=true;
     if(!S.who[u]){const w=P.find(p=>(D.me.name||'').includes(p[1]));if(w){S.who[u]=w[0];save();ch=true}}
     keep();
     const up=Object.entries(D.M).filter(x=>x[1].y);
@@ -569,7 +569,7 @@ const RT=(()=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(Date.now()-at>30000)shutW();beat()}});
   return {open,on:false}})();
 const why=()=>er==='none'?'이 계정은 가족 명단에 없어요. 다른 계정으로 로그인해 주세요.':er==='table'?'Supabase에 여행 표가 아직 없어요. 설정 글을 실행한 뒤 다시 열어 주세요.':er==='lost'?'로그인이 풀렸어요. 다시 로그인하면 이 기기에 적어 둔 것까지 올라가요.':er;
-const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-37</footer>';
+const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-38</footer>';
 const loginBox=()=>{const o=TODO.accts().filter(u=>!TODO.st(u).lost);return `<div class="no lg"><h2>가족 계정으로 로그인</h2><p>아빠, 엄마, 아들, 딸 누구나 자기 계정으로 로그인하면 쓴 돈을 적을 수 있어요. 다른 가족 앱에서 쓰던 이메일과 비밀번호예요.</p>${o.map(u=>`<button class="btn full" data-acc="${E(u)}">${E(TODO.name(u)||TODO.st(u).email)} 계정으로 열기</button>`).join('')}<form id="lf"><label>이메일<input id="lm" type="email" autocomplete="username" autocapitalize="none"></label><label>비밀번호<input id="lp" type="password" autocomplete="current-password"></label><p class="er" id="le" role="alert"></p><button class="btn full" id="lb">로그인</button></form></div>`};
 let S=load(),tab='plan',day=null,flt='',bk=false,pk='pack',tt=0,form=null;
 const T=()=>S.trips.find(t=>t.id===S.on)||S.trips[0],num=n=>Math.round(n).toLocaleString('ko-KR'),won=n=>num(n)+'원',inW=(x,t=T())=>x.c==='KRW'?x.a:x.a*(x.r||t.rate),unit=c=>CUR[c]?.[2]||'원';
@@ -627,10 +627,13 @@ const ko=(s,c='jl')=>{const a=[];gl(s,'',x=>{a.push(x.trim());return ''},x=>x);r
 const gpin=(t,x)=>{const m=links(t,x).match(/<a [^>]*>/);return m?m[0].replace('<a ','<a class="gpn" ')+ic('pin')+'</a>':''};
 /* 탭과 날을 바꿀 때 부드럽게 넘긴다. 안 되는 휴대폰은 바로 바뀐다 */
 const glide=(f,c='')=>{const r=document.documentElement;if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return f();r.dataset.go=c;document.startViewTransition(f).finished.finally(()=>delete r.dataset.go)};
-{let a=null;const noSw=e=>e.target.closest?.('.chips,.wh,.ptb,.ds,.rp,.qst,input,textarea,select,nav');
-document.addEventListener('touchstart',e=>{a=tab==='plan'&&!$('dlg').open&&e.touches.length===1&&!noSw(e)?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
-document.addEventListener('touchend',e=>{if(!a)return;const t=e.changedTouches[0],x=t.clientX-a[0],y=t.clientY-a[1];a=null;const tr=T(),n=day-Math.sign(x);if(!tr||Math.abs(x)<50||Math.abs(x)<1.4*Math.abs(y)||n<0||n>=tr.days.length)return;dco=false;glide(()=>{day=n;draw();const c=$('dc')?.hidden?document.querySelector('.dcb'):$('dc');if(c&&c.getBoundingClientRect().top<=60)$('dy')?.scrollIntoView()},x<0?'next':'prev')},{passive:true});
-document.addEventListener('touchcancel',()=>{a=null},{passive:true})}
+{let a=null,ma=null,wt=0;const scOf=t=>t?.closest?.('.chips,.wh,.ptb,.ds,.rp'),goDay=d=>{const tr=T(),c=day??0,n=c+d;if(!tr||n<0||n>=tr.days.length)return;dco=false;glide(()=>{day=n;draw();const el=$('dc')?.hidden?document.querySelector('.dcb'):$('dc');if(el&&el.getBoundingClientRect().top<=60)$('dy')?.scrollIntoView()},d>0?'next':'prev')};
+document.addEventListener('touchstart',e=>{if(tab!=='plan'||$('dlg').open||e.touches.length!==1||e.target.closest?.('input,textarea,select')){a=null;return}const sc=scOf(e.target);a=[e.touches[0].clientX,e.touches[0].clientY,sc,sc?sc.scrollLeft:0]},{passive:true});
+document.addEventListener('touchend',e=>{if(!a)return;const t=e.changedTouches[0],x=t.clientX-a[0],y=t.clientY-a[1],sc=a[2],s0=a[3];a=null;if(sc&&Math.abs(sc.scrollLeft-s0)>8)return;if(Math.abs(x)<42||Math.abs(x)<1.25*Math.abs(y))return;goDay(x<0?1:-1)},{passive:true});
+document.addEventListener('touchcancel',()=>{a=null},{passive:true});
+document.addEventListener('mousedown',e=>{if(tab!=='plan'||$('dlg').open||e.button!==0||e.target.closest?.('input,textarea,select,a,button'))return;ma=[e.clientX,e.clientY]});
+document.addEventListener('mouseup',e=>{if(!ma)return;const x=e.clientX-ma[0],y=e.clientY-ma[1];ma=null;if(Math.abs(x)<65||Math.abs(x)<1.6*Math.abs(y)||window.getSelection?.().toString())return;goDay(x<0?1:-1)});
+document.addEventListener('wheel',e=>{if(tab!=='plan'||$('dlg').open||Date.now()-wt<450)return;const sc=scOf(e.target);if(sc&&sc.scrollWidth>sc.clientWidth+4)return;if(Math.abs(e.deltaX)>45&&Math.abs(e.deltaX)>1.6*Math.abs(e.deltaY)){wt=Date.now();goDay(e.deltaX>0?1:-1)}},{passive:true})}
 /* 비행기표: '인천 1터미널 14:50 출발' 꼴이면 표 모양으로 보인다 */
 const bpass=x=>{const r=w=>x.m?.match(new RegExp(`(\\S+)(?: (\\S+))? (\\d\\d:\\d\\d) ${w}`)),a=r('출발'),b=r('도착');if(!a||!b)return '';return `<button class="bps" data-o="book" data-a="${E(x.id)}" data-k="${E(x.id)}"><span class="bpt"><span>${E(x.m.split('\n')[0].split(',')[0].replace('요일',''))}</span><b>${E(x.t.match(/[0-9A-Z]{2}\d{3,4}/)?.[0]||'')}</b></span><span class="bpm"><span><b>${a[1]}</b><strong>${a[3]}</strong><small>${a[2]||''}</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M21 11.800c0-.8-.7-1.400-1.600-1.400h-4.600L10.200 3H8.300l2.100 7.400H6L4.400 8.300H3l.9 3.500-.9 3.500h1.400L6 13.200h4.400L8.300 20.600h1.900l4.600-7.400h4.600c.9 0 1.600-.6 1.600-1.400Z"/></svg><span><b>${b[1]}</b><strong>${b[3]}</strong><small>${b[2]||''}</small></span></span>${(c=>c?`<small class="bpa">${E(c)}</small>`:'')(x.m.split('\n')[0].split(',')[1]?.trim())}</button>`};
 /* 공항 안내판과 여행 잡지는 제 머리판을 그대로 쓴다 */
@@ -1093,6 +1096,7 @@ KITTE 마루노우치|KITTE丸の内|킷테 마루노우치
 더 하베스트 키친 제너럴 스토어|The Harvest Kitchen General Store|더 하베스토 킷친 제네라루 스토아
 미피 오야츠도 가마쿠라점|みっふぃーおやつ堂 鎌倉店|밋휘 오야쓰도 카마쿠라텐
 카페 유키노시타|古民家カフェ ユキノシタ|코민카 카페 유키노시타
+스타벅스 가마쿠라 오나리마치점|スターバックス コーヒー 鎌倉御成町店|스타박스 카마쿠라 오나리마치텐
 긴자 이토야|銀座 伊東屋|
 긴자 식스|GINZA SIX|긴자 싯쿠스
 긴자 중앙거리|銀座 中央通り|긴자 주오도리
@@ -1378,7 +1382,7 @@ setInterval(()=>{if(!document.hidden){sweep();if(tab==='plan'&&T())wx(T())}},600
 const tk=x=>x.tt?.k===x.t?x.tt:{},a0=x=>x.a0&&x.a0[1]===x.at?x.a0[0]:'',pan=h=>{$('dlg').innerHTML=h;if(!$('dlg').open)$('dlg').showModal()},dayl=(t,d)=>t.plan.filter(x=>x.d===d&&x.at).sort((a,b)=>a.at<b.at?-1:a.at>b.at?1:(a.o||0)-(b.o||0)),nowm=()=>{const c=new Date();return c.getHours()*60+c.getMinutes()};
 const tell=(t,s)=>{if(ON)t.al={u:UID(),s,at:Date.now()}};
 /* 늦은 만큼 뒤 일정을 민다. 열차 시각을 아는 이동은 그 뒤 첫 열차에 맞추고, 비행기는 밀지 않는다 */
-const CLOS=[[/로스트\s*앤\s*파운드|LOST\s*AND\s*FOUND/i,[2],'19:00'],[/마루미츠|MARUMITSU/i,[3],'18:00'],[/후글렌|FUGLEN/i,[],'22:00'],[/덜튼|DULTON/i,[],'20:00'],[/갓파바시/i,[],'17:00'],[/아카렌가/i,[],'20:00'],[/쓰리\s*리틀\s*송|Three\s*little/i,[],'18:00'],[/하베스트\s*키친|HARVEST\s*KITCHEN/i,[6],'19:00'],[/하베스트\s*스토어|HARVEST\s*Store/i,[1,2],'18:00'],[/미피\s*오야츠도|みっふぃー/i,[],'18:00'],[/유키노시타|YUKINOSITA|ユキノシタ/i,[],'17:00']],clof=s=>CLOS.find(c=>c[0].test(s||''));
+const CLOS=[[/로스트\s*앤\s*파운드|LOST\s*AND\s*FOUND/i,[2],'19:00'],[/마루미츠|MARUMITSU/i,[3],'18:00'],[/후글렌|FUGLEN/i,[],'22:00'],[/덜튼|DULTON/i,[],'20:00'],[/갓파바시/i,[],'17:00'],[/아카렌가/i,[],'20:00'],[/쓰리\s*리틀\s*송|Three\s*little/i,[],'18:00'],[/하베스트\s*키친|HARVEST\s*KITCHEN/i,[6],'19:00'],[/하베스트\s*스토어|HARVEST\s*Store/i,[1,2],'18:00'],[/미피\s*오야츠도|みっふぃー/i,[],'18:00'],[/유키노시타|YUKINOSITA|ユキノシタ/i,[],'17:00'],[/가마쿠라\s*오나리마치|鎌倉御成町/i,[],'21:00']],clof=s=>CLOS.find(c=>c[0].test(s||''));
 function late1(l,i,D){
   const o=[];let d=D,pf=false,pv=-1;
   for(let j=i;j<l.length;j++){const x=l[j],a=mins(x.at),k=tk(x),w=[];let n=a+d,tr='',nd=d,ok='';
@@ -2209,6 +2213,19 @@ function day50(){
       gu:{k:'카페 유키노시타',s:[['쓰루가오카 하치만구에서 나와 유키노시타 골목 안쪽으로 2~3분 걸어가면 고택(고민가) 입구가 나와요.','古民家カフェ ユキノシタ','코민카 카페 유키노시타','카페 유키노시타']],h:['매일 10:00~17:00 영업(수요일 정상 영업)이에요.','현금은 받지 않는 캐시리스 매장이라 신용카드나 교통카드(Suica/PASMO)로 결제하세요.','카레와 샌드위치가 유명해서 여기서 점심을 해결하면 다음 시라스동 점심은 건너뛰고 여유롭게 이동할 수 있어요.'],p:[['네 명 자리 있나요?','4人ですが、席はありますか','요닌데스가 세키와 아리마스카'],['카드로 결제할게요','カードでお願いします','카도데 오네가이시마스']],u:[['전화 0467-33-6105','tel:0467-33-6105']],r:[['카페 유키노시타 인스타그램','https://www.instagram.com/yukinosita.kamakura/'],['구글 지도 바로가기','https://maps.app.goo.gl/zucyxuYYPwLp3iGb7']]}})}
   tell(t,'5일차 가마쿠라 일정에 쓰루가오카 하치만구 링크와 카페 유키노시타를 추가했어요.');save();return true}
 if(!ON)setTimeout(()=>day50()&&draw(),10);
+function day51(){
+  const t=(S.trips||[]).find(t=>t.start==='2027-01-09');if(!t||Date.now()>=Date.parse('2027-01-10T00:00:00+09:00'))return false;
+  const k4=t.plan.find(x=>x.id==='k5-4');
+  const d5=k4?k4.d:t.days.findIndex(d=>/가마쿠라/.test(d.t||''));
+  if(d5<0||!t.days[d5]||t.days[d5].m51)return false;
+  t.days[d5].m51=1;
+  const sh=[['k5-4','13:50','14:25'],['k5-5','14:55','15:20'],['k5-6','15:25','15:45'],['k5-7','16:35','16:40']];
+  for(const [id,a,b] of sh){const x=t.plan.find(p=>p.id===id&&p.d===d5);if(x&&x.at===a)x.at=b}
+  if(!t.plan.some(x=>x.d===d5&&(x.id==='s51-1'||/오나리마치|鎌倉御成町/i.test(x.t||'')))){
+    t.plan.push({id:'s51-1',d:d5,at:'13:45',t:'스타벅스 가마쿠라 오나리마치점',m:'매일 07:00~21:00\n만화가 요코야마 류이치 저택 터에 지어진 콘셉트 매장. 에메랄드빛 수영장·등나무 정원 테라스·스타벅스 리저브. 가마쿠라역 서쪽 출구 도보 약 4분',q:'スターバックス コーヒー 鎌倉御成町店',o:503.5,st:'鎌倉',tt:{k:'스타벅스 가마쿠라 오나리마치점',by:['21:00','문 닫는 시각']},wk:{k:'스타벅스 가마쿠라 오나리마치점',m:300,r:'수영장 정원 테라스에서 커피를 마시며 쉬어요.'},
+      gu:{k:'스타벅스 가마쿠라 오나리마치점',s:[['가마쿠라역 지하 통로를 지나 서쪽 출구(에노덴 쪽)로 나와 왼쪽으로 약 4분 걸어가면 나와요.','スターバックス コーヒー 鎌倉御成町店','스타박스 카마쿠라 오나리마치텐','스타벅스 가마쿠라 오나리마치점']],h:['매일 07:00~21:00 영업(수요일 정상 영업)이에요.','수영장과 등나무 덩굴이 있는 정원 테라스와 스타벅스 리저브 바가 유명해요.','가마쿠라역 서쪽 출구(에노덴 승강장 쪽)에 있어 여기서 쉬고 바로 에노덴을 타고 하세역(대불)으로 이동하기 딱 좋아요.'],p:[['여기서 마실게요','店内でいただきます','텐나이데 이타다키마스'],['가지고 갈게요','持ち帰りでお願いします','모치카에리데 오네가이시마스']],u:[['전화 0467-61-2161','tel:0467-61-2161']],r:[['스타벅스 가마쿠라 오나리마치점 공식','https://store.starbucks.co.jp/detail-624/'],['구글 지도 바로가기','https://maps.app.goo.gl/25TTE62SUpfRi37e8']]}})}
+  tell(t,'5일차 가마쿠라 일정에 스타벅스 가마쿠라 오나리마치점을 추가했어요.');save();return true}
+if(!ON)setTimeout(()=>day51()&&draw(),11);
 
 /* ---------- 면세 QR ----------
    국세청 안내: 면세 QR은 만든 뒤 24시간만 쓰고 캡처한 것은 쓸 수 없다. 그래서 사진을 담지 않고 진짜 QR을 여는 단추만 둔다 */
