@@ -1,6 +1,6 @@
 /* 새 화면을 먼저 받아 보되, 2초 안에 답이 없으면 마지막에 받은 화면을 먼저 연다. 늦게 온 새 화면은 다음에 열 때 쓴다. 여행 내용(Supabase)은 여기 담지 않는다 */
 /* index.html을 고쳐 올릴 때마다 C의 숫자를 올린다. 그러면 예전 화면을 비우고, 열려 있던 예전 화면도 새로 연다 */
-const C='jaturi-trip-28',WAIT=2000;
+const C='jaturi-trip-29',WAIT=2000;
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','manifest.webmanifest','icon-192.png'].map(u=>new Request(u,{cache:'reload'})))))});
 self.addEventListener('activate',e=>e.waitUntil((async()=>{const l=(await caches.keys()).filter(k=>k.startsWith('jaturi-trip-')&&k!==C);await Promise.all(l.map(k=>caches.delete(k)));await self.clients.claim();
   if(l.length)for(const w of await self.clients.matchAll({type:'window'}))w.navigate(w.url).catch(()=>{})})()));
