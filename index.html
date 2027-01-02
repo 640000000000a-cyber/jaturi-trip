@@ -469,7 +469,7 @@ async function go(){
     if($('dlg').open){late=true;return}
     let ch=!D.ok,nx2='',nw=null,nl=null,na=null,nc=null;for(const x of got){D.rev=Math.max(D.rev,+x.rev);const o=D.M[x.id],at=+x.updated_at||0;if(o?.b&&!o.x&&!x.deleted&&at!==o.at&&(o.y||Date.now()-o.u<4000)){const sj=canon(x.data);if(sj!==o.b&&sj!==o.j){const cl=[],j=canon(mrg(JSON.parse(o.b),JSON.parse(o.j),x.data,!!o.y&&o.at>=at,cl));if(cl.some(k=>k!=='stp'&&k!=='al')&&o.y)nx2=JSON.parse(j).t||JSON.parse(j).name||'여행 정보';
       D.M[x.id]=j===sj?{p:x.trip,k:x.kind,j,at}:{p:x.trip,k:x.kind,j,at:Math.max(Date.now(),at+1,o.at+1),y:1,b:sj};ch=true;continue}}if(o&&o.at>at)continue;const n={p:x.trip,k:x.kind,j:canon(x.data),at,...(x.deleted?{x:1}:{})};if(!o||o.j!==n.j||!o.x!==!n.x)ch=true;if(!o&&D.ok&&!x.deleted&&x.kind==='pay'&&x.trip===S.on&&x.data.e&&x.data.e!==S.who[u]&&Date.now()-at<12e4)nw=x.data;if(D.ok&&!x.deleted&&x.kind==='line'&&x.data.loc&&x.data.u!==u&&(!o||o.at<at)&&Date.now()-at<12e4)nl=x.data;if(D.ok&&!o&&!x.deleted&&x.kind==='line'&&x.trip===S.on&&x.data.p&&x.data.u!==u&&Date.now()-at<12e4)nc=x.data;if(D.ok&&!x.deleted&&x.kind==='trip'&&x.trip===S.on&&x.data.al&&x.data.al.u!==u&&Date.now()-x.data.al.at<12e4&&(!o||JSON.parse(o.j).al?.at!==x.data.al.at))na=x.data.al;D.M[x.id]=n}
-    D.ok=1;if(ch)S=load();if(S.who[u]&&ci37())ch=true;if(S.who[u]&&day38())ch=true;
+    D.ok=1;if(ch)S=load();if(S.who[u]&&ci37())ch=true;if(S.who[u]&&day38())ch=true;if(S.who[u]&&add1())ch=true;
     if(!S.who[u]){const w=P.find(p=>(D.me.name||'').includes(p[1]));if(w){S.who[u]=w[0];save();ch=true}}
     keep();
     const up=Object.entries(D.M).filter(x=>x[1].y);
@@ -505,7 +505,7 @@ const RT=(()=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(Date.now()-at>30000)shutW();beat()}});
   return {open,on:false}})();
 const why=()=>er==='none'?'이 계정은 가족 명단에 없어요. 다른 계정으로 로그인해 주세요.':er==='table'?'Supabase에 여행 표가 아직 없어요. 설정 글을 실행한 뒤 다시 열어 주세요.':er==='lost'?'로그인이 풀렸어요. 다시 로그인하면 이 기기에 적어 둔 것까지 올라가요.':er;
-const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-14</footer>';
+const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-15</footer>';
 const loginBox=()=>{const o=TODO.accts().filter(u=>!TODO.st(u).lost);return `<div class="no lg"><h2>가족 계정으로 로그인</h2><p>아빠, 엄마, 아들, 딸 누구나 자기 계정으로 로그인하면 쓴 돈을 적을 수 있어요. 다른 가족 앱에서 쓰던 이메일과 비밀번호예요.</p>${o.map(u=>`<button class="btn full" data-acc="${E(u)}">${E(TODO.name(u)||TODO.st(u).email)} 계정으로 열기</button>`).join('')}<form id="lf"><label>이메일<input id="lm" type="email" autocomplete="username" autocapitalize="none"></label><label>비밀번호<input id="lp" type="password" autocomplete="current-password"></label><p class="er" id="le" role="alert"></p><button class="btn full" id="lb">로그인</button></form></div>`};
 let S=load(),tab='plan',day=null,flt='',bk=false,pk='pack',tt=0,form=null;
 const T=()=>S.trips.find(t=>t.id===S.on)||S.trips[0],num=n=>Math.round(n).toLocaleString('ko-KR'),won=n=>num(n)+'원',inW=(x,t=T())=>x.c==='KRW'?x.a:x.a*(x.r||t.rate),unit=c=>CUR[c]?.[2]||'원';
@@ -998,6 +998,7 @@ KITTE 마루노우치|KITTE丸の内|킷테 마루노우치
 하라카도|ハラカド|
 하라주쿠 교차로|原宿 交差点|하라주쿠 코사텐
 돈가스 마이센 아오야마 본점|とんかつ まい泉 青山本店|돈카쓰 마이센 아오야마 혼텐
+후글렌 도쿄|FUGLEN TOKYO|
 로스트 앤 파운드 도쿄 스토어|LOST AND FOUND TOKYO STORE|
 마루미츠 포터리|marumitsu poterie|
 덜튼 진난점|DULTON Jinnan Shop|
@@ -1849,6 +1850,17 @@ function day38(){
   for(const {by,wk,gu,...x} of S38)t.plan.push({...x,d:a,gu:{k:x.t,...gu},wk:{k:x.t,m:wk},...(by?{tt:{k:x.t,by}}:{})});
   if(!ON)localStorage['jaturi-trip-s38']=1;save();return true}
 if(!ON)setTimeout(()=>day38()&&draw(),0);
+/* 나중에 더하는 곳: 넣을 줄 x를 near 줄과 같은 날에 한 번만 넣고, mv의 시각은 가족이 고치지 않았을 때만 옮긴다. gs는 길 안내에서 바꿀 말 */
+const ADD1=[{near:'s38-2',x:{id:'s39-1',at:'10:45',t:'후글렌 도쿄',m:'꼭 가는 곳. 일요일 07:00~01:00\n노르웨이 커피와 빵. 로스트 앤 파운드에서 걸어서 약 1분',q:'FUGLEN TOKYO 富ヶ谷',o:201.3,st:'代々木公園',wk:{k:'후글렌 도쿄',m:350,r:'후글렌에서 앉아 쉬어요. 자리가 없으면 들고 나와요.'},
+   gu:{k:'후글렌 도쿄',s:[['요요기코엔역 1번 출구에서 약 4분 걸어요. 구글 길찾기를 켜요.','富ヶ谷','도미가야','도미가야'],['빨간 새 그림 간판을 찾아요.','FUGLEN TOKYO','후구렌 토쿄','후글렌 도쿄']],h:['점심이 14:00이라 여기서 빵을 함께 먹어 두면 좋아요.','원두와 드립백은 선물로 사기 좋다고 해요.','11시에 그릇 가게가 문을 열어요. 11:15쯤 나오면 돼요.'],p:[['카페라떼 두 잔 주세요','カフェラテを2つください','카훼라테오 후타쓰 구다사이'],['핫초코 한 잔 주세요','ホットチョコレートを1つください','홋토 초코레토오 히토쓰 구다사이'],['가지고 갈게요','持ち帰りでお願いします','모치카에리데 오네가이시마스']],u:['카드가 되는지는 확인하지 못했어요. 전화는 03-3481-0884예요.'],r:[['후글렌 공식, 영업시간','https://fuglencoffee.jp/en/pages/fuglen-tokyo'],['보내 준 구글 지도','https://maps.app.goo.gl/RMwxESVC5d5tRHUK6']]}},
+  mv:[['s38-2','11:00','11:20'],['s38-3','11:45','11:55'],['s38-4','12:25','12:30']],gs:[['s38-2','요요기코엔역 1번 출구에서 약 3분 걸어요.','후글렌에서 북쪽으로 약 1분 걸어요. 요요기코엔역 1번 출구에서는 약 3분이에요.']]}];
+function add1(){
+  let c=false;const t=(S.trips||[]).find(t=>t.start==='2027-01-09');if(!t||Date.now()>=Date.parse('2027-01-10T00:00:00+09:00'))return c;
+  for(const {near,x,mv,gs} of ADD1){const g=i=>t.plan.find(y=>y.id===i),d=g(near)?.d;if(d===undefined||g(x.id)||(ON?D.M[`${t.id}/plan/${x.id}`]:localStorage['jaturi-trip-'+x.id]))continue;
+    for(const [i,o,n] of mv){const y=g(i);if(y&&y.at===o)y.at=n}for(const [i,o,n] of gs){const y=g(i);if(y?.gu)y.gu=JSON.parse(JSON.stringify(y.gu).replace(o,n))}
+    t.plan.push({...x,d});if(!ON)localStorage['jaturi-trip-'+x.id]=1;c=true}
+  if(c)save();return c}
+if(!ON)setTimeout(()=>add1()&&draw(),1);
 /* ---------- 근처 추천 식당 ---------- 일정 줄의 fd = [[일본어, 읽는 법, 평점, 리뷰 수, 가격, 음식, 시간]] */
 const fdl=x=>`<ul class="fd">${x.fd.map(f=>`<li><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f[0])}" target="_blank" rel="noopener"><div><b>${E(f[1])} <span class="ja" lang="ja">${E(f[0])}</span></b><small>${E([f[5],f[4],f[6]].filter(Boolean).join(', '))}</small></div><em><b>${f[2].toFixed(1)}</b><small>리뷰 ${num(f[3])}</small></em></a></li>`).join('')}</ul><p class="note">2027년 1월 1일에 본 구글 지도 평점이에요. 누르면 지금 평점과 여는 시간이 나와요.${x.fd.some(f=>!f[6])?' 시간이 안 적힌 곳은 확인하지 못한 곳이에요.':''}</p>`;
 O.eat=a=>{const x=T().plan.find(x=>x.id===a);if(x?.fd?.length)pan(`<form method="dialog" class="ad"><div class="row"><h2 id="dh">근처 추천 식당</h2><button type="button" class="lk" data-x>닫기</button></div><p class="gm">${J(x.t)}</p>${fdl(x)}</form>`)};
