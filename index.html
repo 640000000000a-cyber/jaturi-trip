@@ -356,6 +356,7 @@ nav button{letter-spacing:-.05em;min-width:0}
 /* R5: Polarsteps 여권 스탬프 & 스토리북 */
 [data-r5] .sth,[data-r5] .sti{background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:14px 14px}[data-r5] .sth::before{content:"TOKYO PASSPORT";display:block;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--link);margin-bottom:4px}
 [data-r5] .bd{border:1px solid var(--line);box-shadow:var(--cs,0 4px 16px #0000000d)}[data-r5] .bd>small{display:inline-block;padding:2px 9px;border-radius:10px;background:var(--soft);font-size:12px;margin-bottom:4px}
+:where(.dcb,.pks,.pfk,.lko button,.qst button){box-shadow:var(--cs,none)}[data-look=mag] :is(.dcb,.pks,.pfk,.lko button,.qst button){border-radius:0;border:1px solid var(--line)}
 </style>
 <script>
 /* 디자인: 이 휴대폰에만 적어 두고, 첫 화면이 그려지기 전에 입힌다 */
@@ -568,7 +569,7 @@ const RT=(()=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(Date.now()-at>30000)shutW();beat()}});
   return {open,on:false}})();
 const why=()=>er==='none'?'이 계정은 가족 명단에 없어요. 다른 계정으로 로그인해 주세요.':er==='table'?'Supabase에 여행 표가 아직 없어요. 설정 글을 실행한 뒤 다시 열어 주세요.':er==='lost'?'로그인이 풀렸어요. 다시 로그인하면 이 기기에 적어 둔 것까지 올라가요.':er;
-const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-30</footer>';
+const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-31</footer>';
 const loginBox=()=>{const o=TODO.accts().filter(u=>!TODO.st(u).lost);return `<div class="no lg"><h2>가족 계정으로 로그인</h2><p>아빠, 엄마, 아들, 딸 누구나 자기 계정으로 로그인하면 쓴 돈을 적을 수 있어요. 다른 가족 앱에서 쓰던 이메일과 비밀번호예요.</p>${o.map(u=>`<button class="btn full" data-acc="${E(u)}">${E(TODO.name(u)||TODO.st(u).email)} 계정으로 열기</button>`).join('')}<form id="lf"><label>이메일<input id="lm" type="email" autocomplete="username" autocapitalize="none"></label><label>비밀번호<input id="lp" type="password" autocomplete="current-password"></label><p class="er" id="le" role="alert"></p><button class="btn full" id="lb">로그인</button></form></div>`};
 let S=load(),tab='plan',day=null,flt='',bk=false,pk='pack',tt=0,form=null;
 const T=()=>S.trips.find(t=>t.id===S.on)||S.trips[0],num=n=>Math.round(n).toLocaleString('ko-KR'),won=n=>num(n)+'원',inW=(x,t=T())=>x.c==='KRW'?x.a:x.a*(x.r||t.rate),unit=c=>CUR[c]?.[2]||'원';
@@ -627,7 +628,7 @@ const gpin=(t,x)=>{const m=links(t,x).match(/<a [^>]*>/);return m?m[0].replace('
 /* 탭과 날을 바꿀 때 부드럽게 넘긴다. 안 되는 휴대폰은 바로 바뀐다 */
 const glide=(f,c='')=>{const r=document.documentElement;if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return f();r.dataset.go=c;document.startViewTransition(f).finished.finally(()=>delete r.dataset.go)};
 {let a=null;document.addEventListener('touchstart',e=>{a=tab==='plan'&&!$('dlg').open&&e.touches.length===1&&e.target.closest('.day')?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
-document.addEventListener('touchend',e=>{if(!a)return;const t=e.changedTouches[0],x=t.clientX-a[0],y=t.clientY-a[1];a=null;const n=day-Math.sign(x);if(Math.abs(x)<70||Math.abs(x)<2*Math.abs(y)||n<0||n>=T().days.length)return;glide(()=>{day=n;draw();const c=$('dc');if(c&&c.getBoundingClientRect().top<=60)$('dy').scrollIntoView()},x<0?'next':'prev')},{passive:true})}
+document.addEventListener('touchend',e=>{if(!a)return;const t=e.changedTouches[0],x=t.clientX-a[0],y=t.clientY-a[1];a=null;const n=day-Math.sign(x);if(Math.abs(x)<70||Math.abs(x)<2*Math.abs(y)||n<0||n>=T().days.length)return;glide(()=>{day=n;draw();const c=$('dc')?.hidden?document.querySelector('.dcb'):$('dc');if(c&&c.getBoundingClientRect().top<=60)$('dy').scrollIntoView()},x<0?'next':'prev')},{passive:true})}
 /* 비행기표: '인천 1터미널 14:50 출발' 꼴이면 표 모양으로 보인다 */
 const bpass=x=>{const r=w=>x.m?.match(new RegExp(`(\\S+)(?: (\\S+))? (\\d\\d:\\d\\d) ${w}`)),a=r('출발'),b=r('도착');if(!a||!b)return '';return `<button class="bps" data-o="book" data-a="${E(x.id)}" data-k="${E(x.id)}"><span class="bpt"><span>${E(x.m.split('\n')[0].split(',')[0].replace('요일',''))}</span><b>${E(x.t.match(/[0-9A-Z]{2}\d{3,4}/)?.[0]||'')}</b></span><span class="bpm"><span><b>${a[1]}</b><strong>${a[3]}</strong><small>${a[2]||''}</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M21 11.800c0-.8-.7-1.400-1.600-1.400h-4.600L10.200 3H8.300l2.100 7.400H6L4.400 8.300H3l.9 3.500-.9 3.500h1.400L6 13.200h4.400L8.300 20.600h1.900l4.600-7.400h4.600c.9 0 1.600-.6 1.600-1.400Z"/></svg><span><b>${b[1]}</b><strong>${b[3]}</strong><small>${b[2]||''}</small></span></span>${(c=>c?`<small class="bpa">${E(c)}</small>`:'')(x.m.split('\n')[0].split(',')[1]?.trim())}</button>`};
 /* 공항 안내판과 여행 잡지는 제 머리판을 그대로 쓴다 */
@@ -656,7 +657,7 @@ function plan(t){
   <button class="btn full" data-o="item" data-k="ni">일정 추가</button>${l.some(x=>x.at)&&!(off(t)>day)?`<button class="btn q full rbt" data-o="late" data-a="${day}" data-k="lt">늦었을 때 시간 미루기</button>`:''}<p style="text-align:center"><button class="lk" data-copy data-k="cp">${ic('copy')}이날 일정을 글로 복사</button></p>${lines(t)}</div>`}
 /* 예약 표: 준비물의 예약 묶음 가운데 날짜(d)가 있는 것 */
 const tks=t=>t.pack.filter(x=>x.g==='예약'&&x.d!==undefined&&x.d!=='').sort((a,b)=>a.d-b.d||((a.at||'99')<(b.at||'99')?-1:1));
-const bustks=t=>{const g=t.plan.find(y=>bsr(t,y)===BSR['新宿']&&tkok(y.tkt)),r=t.plan.find(y=>bsr(t,y)===BSR['河口湖']&&tkok(y.tkt));return [g&&['가는 편 승차권',g.tkt],r&&['오는 편 승차권',r.tkt]].filter(Boolean)},isbusp=x=>/고속버스|후지산.*버스|바스타/.test(x.t||'');
+const bustks=t=>{const f=k=>t.plan.find(y=>tkok(y.tkt)&&y.rt?.some(r=>r[0]==='F'&&r[3]==='B'&&r[1]===k)),g=f('新宿'),r=f('河口湖');return [g&&['가는 편 승차권',g.tkt],r&&['오는 편 승차권',r.tkt]].filter(Boolean)},isbusp=x=>/고속버스|후지산.*버스|바스타/.test(x.t||'');
 function tick(t){
   const l=tks(t),n=l.filter(full).length,bt=bustks(t);
   return seg(t)+`<div class="row"><h2>${!l.length?'예약 표':n===l.length?'모두 예약했어요':`${l.length}개 중 ${n}개 예약했어요`}</h2></div><p class="note">입장 QR과 예약 번호는 여기에 적지 말고 각자 휴대폰에 저장해 두세요.</p>
@@ -1630,7 +1631,7 @@ async function sendf(name,s,type){
   const f=new File([s],name,{type});if(navigator.maxTouchPoints>1&&navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}
   const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);say('파일로 저장했어요.')}
 const bkid=/^[\w-]{1,60}\/(trip|info|book|plan|pack|ok|pay|gift|line)\/[^/]{1,120}$/,myrow=x=>x.k!=='line'||!ON||JSON.parse(x.j).u===UID();
-const bkrows=()=>[...flat(S)].filter(([i,x])=>x.k!=='who'&&!(x.k==='book'&&JSON.parse(x.j).qr)&&!(x.k==='line'&&(JSON.parse(x.j).loc||JSON.parse(x.j).fp)));
+const bkrows=()=>[...flat(S)].filter(([i,x])=>x.k!=='who'&&!(x.k==='book'&&JSON.parse(x.j).qr)&&!(x.k==='line'&&(JSON.parse(x.j).loc||JSON.parse(x.j).fp||JSON.parse(x.j).st)));
 function txall(t){const o=[`[${t.name}]`,...(t.start?[`${md(dt(t,0))} ~ ${md(dt(t,t.days.length-1))}`]:[])];for(const x of t.book||[])o.push('',JT(x.t),x.m||'');if(t.home)o.push('','숙소 주소',t.home.n,t.home.a);
   t.days.forEach((D,i)=>{o.push('',`■ ${i+1}일차${t.start?` ${md(dt(t,i))}`:''} ${JT(D.t||'')}`);if(D.meet)o.push(`흩어지면 만날 곳: ${JT(D.meet)}`);for(const x of t.plan.filter(x=>x.d===i).sort((a,b)=>(a.at||'99').localeCompare(b.at||'99')))o.push(`${x.at||''} ${JT(x.t)}`.trim(),...(x.m?['   '+JT(x.m,x.t).replace(/\n/g,'\n   ')]:[]))});
   for(const g of GR){const l=t.pack.filter(x=>x.g===g);if(l.length)o.push('',`■ ${g}`,...l.map(x=>`${full(x)?'[v]':'[ ]'} ${x.t}`))}return o.join('\r\n')}
@@ -1645,7 +1646,7 @@ O.backup=()=>{const t=T();pan(`<form method="dialog" class="gd"><div class="row"
     $('bky').onclick=()=>{shut();cut(()=>{const m=flat(S);for(const [i,x] of l)m.set(i,x);S=build(m,S.on)},'저장한 파일로 되돌렸어요.')}}};
 O.menu2=()=>{const t=T();pan(`<form method="dialog" class="gd"><div class="row"><h2 id="dh">메뉴</h2><button type="button" class="lk" data-x>닫기</button></div><div class="mn2">${[...(ON?[['push','bell','출발 알림','떠날 시각이 되기 전에 알려 줘요'],['log','hist','최근 바뀐 내용','누가 고쳤는지 보고 전으로 돌려요']]:[]),['look','look','디자인','여섯 가지 모양과 밝기 고르기'],['backup','save','여행 자료 저장','휴대폰에 파일로 남겨 둬요'],...(t?[['trip','cal','여행 정보','이름, 날짜, 환율 고치기']]:[]),['trips','bag','여행 목록','다른 여행을 보거나 새로 만들어요'],...(ON?[['acct','me','내 계정','지금 맞추기, 로그아웃']]:[])].map(([o,i,h,s])=>`<button type="button" data-o="${o}">${ic(i)}<span><b>${h}</b><small>${s}</small></span></button>`).join('')}</div></form>`)};
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-z]');if(!b)return;const z=b.dataset.z,t=T(),n=`여행자료_${iso(new Date())}`;
-  if(z==='fday'){day=+b.dataset.n;tab='plan';shut();draw();$('dc')?.scrollIntoView({block:'start'})}
+  if(z==='fday'){day=+b.dataset.n;tab='plan';shut();draw();($('dc')?.hidden?document.querySelector('.dcb'):$('dc'))?.scrollIntoView({block:'start'})}
   else if(z==='bka')sendf(n+'.json',JSON.stringify({app:'jaturi-trip',v:1,at:Date.now(),rows:Object.fromEntries(bkrows().map(([i,x])=>[i,JSON.parse(x.j)]))}),'application/json');
   else if(z==='bkt')sendf(n+'_일정.txt','\ufeff'+txall(t),'text/plain');
   else if(z==='bkc')sendf(n+'_쓴돈.csv',csv(t),'text/csv')});
@@ -1772,7 +1773,7 @@ function amap(t){
   <ul class="al">${L.map(i=>`<li><button data-aday="${i}" data-k="a${i}"><i style="background:${dcol(i)}">${i+1}</i><div><small>${t.start?md(dt(t,i)):`${i+1}일차`}</small><b>${J(D[i].map(s=>s.n).filter((n,j,l)=>l.indexOf(n)===j).join(', ')||t.days[i].t||'')}</b></div></button></li>`).join('')}</ul><p class="note">위치는 실제 좌표로 맞췄고, 선은 들르는 차례예요. 타는 길은 노선도에서 보세요.</p>`}
 O.area=k=>{const t=T(),a=AR[k];if(!a)return;const l=t.days.map((_,i)=>[i,spots(t,i).filter(s=>s.k===k).flatMap(s=>s.x)]).filter(v=>v[1].length);
   pan(`<form method="dialog" class="ad"><div class="row"><h2 id="dh">${J(a[0])}</h2><button type="button" class="lk" data-x>닫기</button></div>${l.map(([i,v])=>`<section class="gx"><h3><i style="background:${dcol(i)}">${i+1}</i>${t.start?md(dt(t,i)):`${i+1}일차`}</h3><ul class="ai">${v.map(x=>`<li><button type="button" data-o="guide" data-a="${E(x.id)}"><small>${E(x.at)}</small><b>${J(x.t)}</b></button></li>`).join('')}</ul></section>`).join('')}<a class="btn q full" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a[1])}" target="_blank" rel="noopener">구글 지도에서 보기</a></form>`)};
-document.addEventListener('click',e=>{const b=e.target.closest?.('[data-ar],[data-md],[data-aday]');if(!b)return;const d=b.dataset;if(d.ar)open('area',d.ar);else if(d.md){md0=+d.md;draw()}else{day=+d.aday;tab='plan';draw();const c=$('dc');scrollTo(0,c?c.getBoundingClientRect().top+scrollY-70:0)}});
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-ar],[data-md],[data-aday]');if(!b)return;const d=b.dataset;if(d.ar)open('area',d.ar);else if(d.md){md0=+d.md;draw()}else{day=+d.aday;tab='plan';draw();const c=$('dc')?.hidden?document.querySelector('.dcb'):$('dc');scrollTo(0,c?c.getBoundingClientRect().top+scrollY-70:0)}});
 document.addEventListener('keydown',e=>{const k=e.target.dataset?.ar;if(k&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open('area',k)}});
 /* ---------- 발자취 ----------
    켜 둔 휴대폰에서만, 여행하는 날에 앱을 보고 있는 동안 위치를 남긴다. 앱이 닫혀 있으면 남지 않는다.
@@ -1887,7 +1888,7 @@ async function qadd(F,K,t0,u0){
    1월 11일 예약 메일의 내용. 승차권 주소는 아는 사람이면 누구나 열 수 있어서 이 파일에 적지 않는다.
    로그인한 가족이 메일을 한 번 붙여 넣으면 두 버스 일정의 tkt에 담겨 식구 모두에게 보인다 */
 const BSR={新宿:['가는 편','1303','신주쿠 고속버스 터미널(바스타 신주쿠)','주오도 시모요시다'],河口湖:['오는 편','1118','가와구치코역','신주쿠 고속버스 터미널(바스타 신주쿠)']},
-  bsr=(t,x)=>{const r=x.rt?.find(r=>r[0]==='F'&&r[3]==='B');return r&&t.start&&iso(dt(t,x.d))==='2027-01-11'&&BSR[r[1]]||null},
+  bsr=(t,x)=>{const r=x.rt?.find(r=>r[0]==='F'&&r[3]==='B');return r&&(tkok(x.tkt)||t.start&&iso(dt(t,x.d))==='2027-01-11')&&BSR[r[1]]||null},
   tkok=u=>/^https:\/\/www\.highwaybus\.com\/gp\/inbound\/inbWebticketPrint\?[\w&=;%.-]+(#[12])?$/.test(u||''),
   tkb=(t,x,c)=>!bsr(t,x)?'':tkok(x.tkt)?`<a class="${c}" href="${E(x.tkt)}" target="_blank" rel="noopener">${ic('ok')}승차권 보기</a>`:`<button type="button" class="${c}" data-tkin>승차권 넣기</button>`;
 function busb(t,x){const b=bsr(t,x);if(!b)return '';const a=(u,s)=>`<a class="lk" href="${u}" target="_blank" rel="noopener">${s}</a>`;
@@ -2081,7 +2082,7 @@ function day45(){
   let cur=1050;
   for(let i=0;i<aza.length;i++){const x=aza[i];x.d=d2;let m=x.at?mins(x.at):cur;if(m<cur)m=cur;
     while(t.plan.some(y=>y!==x&&y!==ret2&&y.d===d2&&y.at===hhmm(m)))m+=15;
-    x.at=hhmm(m);cur=m+45;
+    x.at=hhmm(m);cur=m+(moving(x)?20:45);
     if(i===0){x.rt=[['JY','渋谷','恵比寿'],['H','恵比寿','神谷町']];
       if(x.gu?.s){x.gu.s=[['시부야역에서 JR 야마노테선(에비스 방면)으로 한 정거장 가 에비스역에서 히비야선으로 갈아타고 가미야초역에서 내려요. 약 15분이에요.','日比谷線 神谷町','히비야선 가미야초','히비야선 가미야초역'],...x.gu.s.filter(s=>!/에비스역에서 히비야선/.test(s[0]))]}}}
   if(ret2){const last=aza.at(-1)?.at?mins(aza.at(-1).at)+75:1230;if(!ret2.at||mins(ret2.at)<last)ret2.at=hhmm(Math.min(last,1320));ret2.rt=[['H','神谷町','人形町'],['A','人形町','押上']];ret2.m='가미야초역에서 히비야선 → 닌교초 환승 → 아사쿠사선 오시아게 (약 28분)'}
@@ -2135,7 +2136,7 @@ document.addEventListener('click',async e=>{
   else if(d.ptg){const i=$('f-t');if(i){i.value=d.ptg;const sh=/소라마치|포터리|로스트|덜튼|캐릭터|쇼핑|아메요코|돈키|백화점|편의점|마트|포터스/i.test(d.ptg),r=$('dlg').querySelector(`[name=k][value="${sh?'쇼핑':'식비'}"]`);if(r)r.checked=true}}
   else if(d.qst){const t=T(),l=(t.line||=[]),i=ON?'st-'+UID():'st-p',x=l.find(y=>y.id===i);if(x&&x.st===d.qst){t.line=l.filter(y=>y.id!==i);put('내 상태를 지웠어요.')}else{const y={d:-8,k:ME(),u:ON?UID():'',s:'',st:d.qst,ts:Date.now()};x?Object.assign(x,y):l.push({id:i,o:y.ts,...y});put(ON?`${d.qst} 상태를 가족에게 알렸어요.`:'시험판이라 이 기기에만 표시돼요.')}}
   else if('stx' in d){const t=T();cut(()=>t.line=t.line.filter(x=>!(x.st&&lmine(x))),'내 상태를 지웠어요.')}
-  else if(d.day){const n=+d.day;dco=false;glide(()=>{const was=day;day=n;draw();if(was!==n){const c=$('dc')||document.querySelector('.dcb');if(c&&c.getBoundingClientRect().top<=60)$('dy').scrollIntoView()}},n>day?'next':n<day?'prev':'')}
+  else if(d.day){const n=+d.day;dco=false;glide(()=>{const was=day;day=n;draw();if(was!==n){const c=$('dc')?.hidden?document.querySelector('.dcb'):$('dc');if(c&&c.getBoundingClientRect().top<=60)$('dy').scrollIntoView()}},n>day?'next':n<day?'prev':'')}
   else if(d.f){flt=flt===d.f?'':d.f;draw()}
   else if(d.on){S.on=d.on;day=null;shut();save();draw()}
   else if(d.ok){const [i,k]=d.ok.split('|'),x=T().pack.find(x=>x.id===i);x.ok[k]=x.ok[k]?0:1;put('')}
