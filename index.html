@@ -335,6 +335,27 @@ nav button{letter-spacing:-.05em;min-width:0}
 .qsg2{display:flex;flex-wrap:wrap;gap:6px;margin-top:-4px}.qsg2 button{min-height:34px;padding:0 12px;border-radius:var(--rb,17px);background:var(--soft);color:var(--link);font-size:13.5px;font-weight:600}
 .qst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}.qst button{min-height:42px;padding:6px 8px;border-radius:var(--rb,18px);background:var(--card);font-size:13.5px;font-weight:600;text-align:center;white-space:nowrap}.qst [aria-pressed=true]{background:var(--tint);color:var(--on,#fff)}
 .sww{display:block;color:var(--red)!important;font-weight:600;margin-top:3px}
+/* 레퍼런스 스타일 5종 (메뉴 > 디자인에서 선택) */
+/* R1: Flighty 이동 보드 */
+[data-r1] .bps{box-shadow:0 4px 16px #00000014}[data-r1] .bpt{font-family:ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.02em}[data-r1] .bpm strong{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-weight:800}[data-r1] .bpm>svg.i{color:var(--tint);transform:scale(1.15)}[data-r1] .now .nl b{padding:2px 9px;border-radius:12px;background:var(--warm);color:var(--gold);font-size:13px}[data-r1] .now .nt2 strong{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-weight:800}
+/* R2: 60fps 마이크로 모션 */
+@media(prefers-reduced-motion:no-preference){
+  @keyframes spop{0%{transform:scale(.72)}55%{transform:scale(1.16)}100%{transform:scale(1)}}
+  @keyframes sgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  [data-r2] .ck[aria-checked=true] span,[data-r2] .ea [aria-checked=true] svg{animation:spop .34s cubic-bezier(.22,1.5,.36,1)}
+  [data-r2] .gb>i,[data-r2] .dfg>span>i>i,[data-r2] .sth i,[data-r2] .bar i{transform-origin:left;animation:sgrow .5s cubic-bezier(.2,.9,.3,1)}
+  [data-r2] nav [aria-current],[data-r2] .sg [aria-pressed=true]{animation:spop .26s cubic-bezier(.22,1.35,.36,1)}
+}
+/* R3: Airbnb/Tripsy 장소-이동 리듬 타임라인 */
+[data-r3] .day .tl li::after{background:none!important;border-left:2px dashed var(--line)}
+[data-r3] .day .tl .move .it{margin:0 0 8px 8px}[data-r3] .day .tl .move .it>button:first-child{background:var(--fill);border-radius:99px;padding:7px 14px;min-height:38px}[data-r3] .day .tl .move .it b{font-size:14px;font-weight:600;color:var(--mute)}[data-r3] .day .tl .move .it small{font-size:12.5px;-webkit-line-clamp:1}[data-r3] .day .tl .move i{background:var(--fill)!important;color:var(--link)!important;box-shadow:inset 0 0 0 1.5px var(--line)}
+/* R4: Copilot 경비 요약 위젯 */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.kpis>div{background:var(--bg);border-radius:min(var(--rc,14px),14px);padding:10px 12px}.kpis small{display:block;font-size:12px;color:var(--mute)}.kpis b{display:block;font-size:16px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}.kpis>div:last-child b{color:var(--link)}
+.spk{display:flex;gap:2px;height:9px;border-radius:5px;overflow:hidden;margin-top:10px}.spk i{display:block;height:100%}
+[data-r4] .am b{font-weight:700}[data-r4] .am small{font-size:13px}
+/* R5: Polarsteps 여권 스탬프 & 스토리북 */
+[data-r5] .sth,[data-r5] .sti{background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:14px 14px}[data-r5] .sth::before{content:"TOKYO PASSPORT";display:block;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--link);margin-bottom:4px}
+[data-r5] .bd{border:1px solid var(--line);box-shadow:var(--cs,0 4px 16px #0000000d)}[data-r5] .bd>small{display:inline-block;padding:2px 9px;border-radius:10px;background:var(--soft);font-size:12px;margin-bottom:4px}
 </style>
 <script>
 /* 디자인: 이 휴대폰에만 적어 두고, 첫 화면이 그려지기 전에 입힌다 */
@@ -344,7 +365,7 @@ const LOOK={k:'jaturi-trip-look',d:document.documentElement,m:matchMedia('(prefe
   set(o){const v={...this.get(),...o};try{localStorage.setItem(this.k,JSON.stringify(v))}catch(e){}this.on(v)},
   on(v=this.get()){const d=this.d,s=d.dataset,l=/^(board|mag|sky|soft|post)$/.test(v.l)?v.l:'',h=new Date().getHours();if(v.m)s.theme=v.m;else if(this.t0)s.theme=this.t0;else if(this.v?.m)delete s.theme;this.v=v;
     const dk=s.theme?s.theme==='dark':this.m.matches;d.toggleAttribute('data-dk',dk);if(l)s.look=l;else delete s.look;s.sky=h<5||h>18?'nt':h<9?'am':h<16?'day':'pm';
-    for(const x of ['da','db','dc','dd'])d.toggleAttribute('data-'+x,!!v[x]);
+    for(const x of ['da','db','dc','dd','r1','r2','r3','r4','r5'])d.toggleAttribute('data-'+x,!!v[x]);
     for(const [e,c] of this.tc)e.content=l==='board'?(dk?'#000000':'#14171c'):l==='sky'?getComputedStyle(d).getPropertyValue('--k1').trim():l||v.m?getComputedStyle(d).getPropertyValue('--bg').trim():c}};
 LOOK.on();LOOK.m.addEventListener('change',()=>LOOK.on());document.addEventListener('visibilitychange',()=>document.hidden||LOOK.on());
 </script>
@@ -547,7 +568,7 @@ const RT=(()=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(Date.now()-at>30000)shutW();beat()}});
   return {open,on:false}})();
 const why=()=>er==='none'?'이 계정은 가족 명단에 없어요. 다른 계정으로 로그인해 주세요.':er==='table'?'Supabase에 여행 표가 아직 없어요. 설정 글을 실행한 뒤 다시 열어 주세요.':er==='lost'?'로그인이 풀렸어요. 다시 로그인하면 이 기기에 적어 둔 것까지 올라가요.':er;
-const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-28</footer>';
+const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-29</footer>';
 const loginBox=()=>{const o=TODO.accts().filter(u=>!TODO.st(u).lost);return `<div class="no lg"><h2>가족 계정으로 로그인</h2><p>아빠, 엄마, 아들, 딸 누구나 자기 계정으로 로그인하면 쓴 돈을 적을 수 있어요. 다른 가족 앱에서 쓰던 이메일과 비밀번호예요.</p>${o.map(u=>`<button class="btn full" data-acc="${E(u)}">${E(TODO.name(u)||TODO.st(u).email)} 계정으로 열기</button>`).join('')}<form id="lf"><label>이메일<input id="lm" type="email" autocomplete="username" autocapitalize="none"></label><label>비밀번호<input id="lp" type="password" autocomplete="current-password"></label><p class="er" id="le" role="alert"></p><button class="btn full" id="lb">로그인</button></form></div>`};
 let S=load(),tab='plan',day=null,flt='',bk=false,pk='pack',tt=0,form=null;
 const T=()=>S.trips.find(t=>t.id===S.on)||S.trips[0],num=n=>Math.round(n).toLocaleString('ko-KR'),won=n=>num(n)+'원',inW=(x,t=T())=>x.c==='KRW'?x.a:x.a*(x.r||t.rate),unit=c=>CUR[c]?.[2]||'원';
@@ -675,8 +696,8 @@ function pay(t){
   const A=t.pay.filter(x=>!pc||x.k===pc),u=sum(A),all=sum(t.pay),pct=all?Math.round(u/all*100):0;
   const big=by.filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
   const G=A.filter(x=>pd===null||x.d===pd),ds=[...new Set(G.map(x=>x.d))].sort((a,b)=>b-a),date=d=>d<0?'출발 전':t.start?`${dt(t,d).getMonth()+1}월 ${dt(t,d).getDate()}일 ${WD[dt(t,d).getDay()]}요일, ${d+1}일차`:`${d+1}일차`;
-  const air=!t.pay.some(x=>x.k==='항공')&&t.bud.항공&&(!pc||pc==='항공')&&(pd===null||pd<0);
-  return `${qcard(t)}${tfcard(t)}<div class="pc"><div class="ptb">${['',...CAT].map(c=>`<button data-pc="${c}" data-k="pc${c}" aria-pressed="${pc===c}">${c||'전체'}</button>`).join('')}</div><div class="ph"><div><strong>${won(u)}</strong><p>${pc?`전체 쓴 돈의 ${pct}%`:`모두 ${A.length}건`}</p></div><button class="pq" data-o="settle" data-k="st">정산</button></div>
+  const air=!t.pay.some(x=>x.k==='항공')&&t.bud.항공&&(!pc||pc==='항공')&&(pd===null||pd<0),r4d=Math.max(1,new Set(t.pay.filter(x=>x.d>=0).map(x=>x.d)).size),kpi=LOOK.has('r4')&&all?`<div class="kpis"><div><small>하루 평균</small><b>${won(all/r4d)}</b></div><div><small>한 사람당 (1/4)</small><b>${won(all/4)}</b></div></div><div class="spk" aria-hidden="true">${big.map(([c,n])=>`<i style="width:${n/all*100}%;background:${cc(c)[0]}"></i>`).join('')}</div>`:'';
+  return `${qcard(t)}${tfcard(t)}<div class="pc"><div class="ptb">${['',...CAT].map(c=>`<button data-pc="${c}" data-k="pc${c}" aria-pressed="${pc===c}">${c||'전체'}</button>`).join('')}</div><div class="ph"><div><strong>${won(u)}</strong><p>${pc?`전체 쓴 돈의 ${pct}%`:`모두 ${A.length}건`}</p></div><button class="pq" data-o="settle" data-k="st">정산</button></div>${kpi}
   ${big.length?`<ul class="gbs">${big.filter(x=>!pc||x[0]===pc).map(([c,n])=>{const q=n/all*100;return `<li style="--c:${cc(c)[0]}"><span><b>${c}</b><small>${won(n)}</small><strong>${q<1?'1% 미만':Math.round(q)+'%'}</strong></span><i class="gb"><i style="width:${q}%"></i></i></li>`}).join('')}</ul>`:''}
   ${dfc(t)}<div class="ds">${[-1,...t.days.keys()].map(d=>{const n=sum(A.filter(x=>x.d===d)),D=d>=0&&t.start?dt(t,d):null;return `<button data-pd="${d}" data-k="pd${d}" class="${n?'':'z'}" aria-pressed="${pd===d}" aria-label="${date(d)}, ${n?won(n)+' 씀':'쓴 돈 없음'}"><small>${d<0?'출발':D?WD[D.getDay()]:'일차'}</small><span>${d<0?'전':D?D.getDate():d+1}</span><em>${n?'-'+sm(n):''}</em></button>`}).join('')}</div></div>
   <button class="btn full" data-o="pay" data-k="np">쓴 돈 적기</button>
@@ -1670,13 +1691,17 @@ document.addEventListener('click',async e=>{const b=e.target.closest?.('[data-z]
 const pcard=t=>{const p=getj(PK);return p||!t.start||off(t)>=t.days.length||off(t)<-60?'':`<section class="pcd" id="pcd"><button type="button" data-o="push" data-k="pcd">${ic('bell')}<span><b>출발 알림 켜기</b><small>전철과 버스를 놓치지 않게 미리 알려 줘요</small></span></button><button type="button" class="lk" data-z="pno" aria-label="출발 알림 안내 닫기">닫기</button></section>`};
 /* ---------- 디자인 고르기 ---------- */
 O.look=()=>{const v=LOOK.get(),L=[['base','초록','지금 쓰던 디자인'],['board','공항 안내판','시각이 크게 보여요'],['mag','여행 잡지','굵은 제목과 선'],['sky','하늘','시간 따라 바뀌어요'],['soft','말랑','둥글고 큰 단추'],['post','포스터','종이와 붉은 해']],
-  OP=[['da','5탭 & 컴팩트 일정','지도·노선도·발자취 통합, 1줄 날짜 바, 알약형 쓴 돈 단추'],['db','테마 맞춤 그래프·표면','잡지·포스터·공항·하늘에 맞춘 막대와 카드 질감'],['dc','2×2 면세 한도 & 지갑 QR','320px에서도 시원한 2×2 면세 카드와 순백 QR 프레임'],['dd','가족 링 & 도장·엽서','네 식구 고유 색 테두리, 배너 도장 배지, 말풍선 하루 한 줄']],all=OP.every(([k])=>v[k]);
-  pan(`<form method="dialog" class="gd"><div class="row"><h2 id="dh">디자인</h2><button type="button" class="lk" data-x>닫기</button></div><p class="note" style="margin:0">누르면 바로 바뀌어요. 이 휴대폰에만 적용돼요.</p><div class="lkg" role="radiogroup" aria-label="디자인">${L.map(([k,n,s])=>`<button type="button" role="radio" aria-checked="${k===(v.l||'base')}" data-lk="${k}"><span class="lkp" data-look="${k}" aria-hidden="true"><b>도쿄</b><i></i><i></i><u></u></span>${n}<small>${s}</small></button>`).join('')}</div><h3>화면 밝기</h3><div class="sg" style="margin:0">${[['','휴대폰 설정대로'],['light','밝게'],['dark','어둡게']].map(([k,n])=>`<button type="button" data-lb="${k}" aria-pressed="${k===(v.m||'')}">${n}</button>`).join('')}</div><div class="lkh"><h3>새 디자인 옵션</h3><button type="button" class="lk" data-la="${all?0:1}">${all?'모두 끄기':'모두 켜기'}</button></div><div class="lko">${OP.map(([k,n,s])=>`<button type="button" role="switch" aria-checked="${!!v[k]}" data-lo="${k}"><span><b>${n}</b><small>${s}</small></span><i aria-hidden="true"></i></button>`).join('')}</div></form>`)};
-document.addEventListener('click',e=>{const b=e.target.closest?.('[data-lk],[data-lb],[data-lo],[data-la]');if(!b)return;const {lk,lb,lo,la}=b.dataset;
+  OP=[['da','5탭 & 컴팩트 일정','지도·노선도·발자취 통합, 1줄 날짜 바, 알약형 쓴 돈 단추'],['db','테마 맞춤 그래프·표면','잡지·포스터·공항·하늘에 맞춘 막대와 카드 질감'],['dc','2×2 면세 한도 & 지갑 QR','320px에서도 시원한 2×2 면세 카드와 순백 QR 프레임'],['dd','가족 링 & 도장·엽서','네 식구 고유 색 테두리, 배너 도장 배지, 말풍선 하루 한 줄']],
+  R5=[['r1','Flighty 이동 보드','항공권·지금 할 일 카드의 고정폭 시각과 상태 배지 강조'],['r2','60fps 마이크로 모션','체크박스·탭 전환 스프링 탄성, 차오르는 경비 막대'],['r3','Airbnb/Tripsy 타임라인','이동 구간을 점선 위 컴팩트 알약으로 가볍게 연결'],['r4','Copilot 경비 위젯','하루 평균·1인당 요약 칩과 항목 비율 스파크바'],['r5','Polarsteps 여권 기록','도트 패턴 역 도장 여권 속지와 스토리북 여행 기록장']],
+  all=OP.every(([k])=>v[k]),allr=R5.every(([k])=>v[k]);
+  pan(`<form method="dialog" class="gd"><div class="row"><h2 id="dh">디자인</h2><button type="button" class="lk" data-x>닫기</button></div><p class="note" style="margin:0">누르면 바로 바뀌어요. 이 휴대폰에만 적용돼요.</p><div class="lkg" role="radiogroup" aria-label="디자인">${L.map(([k,n,s])=>`<button type="button" role="radio" aria-checked="${k===(v.l||'base')}" data-lk="${k}"><span class="lkp" data-look="${k}" aria-hidden="true"><b>도쿄</b><i></i><i></i><u></u></span>${n}<small>${s}</small></button>`).join('')}</div><h3>화면 밝기</h3><div class="sg" style="margin:0">${[['','휴대폰 설정대로'],['light','밝게'],['dark','어둡게']].map(([k,n])=>`<button type="button" data-lb="${k}" aria-pressed="${k===(v.m||'')}">${n}</button>`).join('')}</div><div class="lkh"><h3>새 디자인 옵션</h3><button type="button" class="lk" data-la="${all?0:1}">${all?'모두 끄기':'모두 켜기'}</button></div><div class="lko">${OP.map(([k,n,s])=>`<button type="button" role="switch" aria-checked="${!!v[k]}" data-lo="${k}"><span><b>${n}</b><small>${s}</small></span><i aria-hidden="true"></i></button>`).join('')}</div><div class="lkh"><h3>레퍼런스 스타일 5종</h3><button type="button" class="lk" data-lr="${allr?0:1}">${allr?'모두 끄기':'모두 켜기'}</button></div><div class="lko">${R5.map(([k,n,s])=>`<button type="button" role="switch" aria-checked="${!!v[k]}" data-lo="${k}"><span><b>${n}</b><small>${s}</small></span><i aria-hidden="true"></i></button>`).join('')}</div></form>`)};
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-lk],[data-lb],[data-lo],[data-la],[data-lr]');if(!b)return;const {lk,lb,lo,la,lr}=b.dataset;
   if(lk!=null){LOOK.set({l:lk});draw();for(const x of b.parentNode.children)x.setAttribute('aria-checked',x===b)}
   else if(lb!=null){LOOK.set({m:lb});for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b)}
-  else if(lo!=null){const on=!LOOK.has(lo);LOOK.set({[lo]:on});draw();b.setAttribute('aria-checked',on);const a=$('dlg')?.querySelector('[data-la]');if(a){const f=['da','db','dc','dd'].every(k=>LOOK.has(k));a.dataset.la=f?'0':'1';a.textContent=f?'모두 끄기':'모두 켜기'}}
-  else{const on=la==='1';LOOK.set({da:on,db:on,dc:on,dd:on});draw();O.look()}});
+  else if(lo!=null){const on=!LOOK.has(lo);LOOK.set({[lo]:on});draw();b.setAttribute('aria-checked',on);
+    for(const [sel,ks] of [['[data-la]',['da','db','dc','dd']],['[data-lr]',['r1','r2','r3','r4','r5']]]){const a=$('dlg')?.querySelector(sel);if(a){const f=ks.every(k=>LOOK.has(k));a.dataset[sel.slice(6,8)]=f?'0':'1';a.textContent=f?'모두 끄기':'모두 켜기'}}}
+  else if(la!=null){const on=la==='1';LOOK.set({da:on,db:on,dc:on,dd:on});draw();O.look()}
+  else{const on=lr==='1';LOOK.set({r1:on,r2:on,r3:on,r4:on,r5:on});draw();O.look()}});
 /* ---------- 지금 창밖에는 ----------
    타는 구간(첫 역>끝 역)이나 비행기 편마다 몇 분쯤 뒤 어느 쪽에 무엇이 보이는지. 출발 시각에서 셈하므로 늦춤과 날 바꾸기를 따라간다.
    n 걸리는 분, c 볼 쪽, h 앉기 요령, l [몇 분 뒤, 쪽, 보이는 것], u 덧붙임, r 확인한 곳 */
