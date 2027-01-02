@@ -533,7 +533,7 @@ async function go(){
     if($('dlg').open){late=true;return}
     let ch=!D.ok,nx2='',nw=null,nl=null,na=null,nc=null;for(const x of got){D.rev=Math.max(D.rev,+x.rev);const o=D.M[x.id],at=+x.updated_at||0;if(o?.b&&!o.x&&!x.deleted&&at!==o.at&&(o.y||Date.now()-o.u<4000)){const sj=canon(x.data);if(sj!==o.b&&sj!==o.j){const cl=[],j=canon(mrg(JSON.parse(o.b),JSON.parse(o.j),x.data,!!o.y&&o.at>=at,cl));if(cl.some(k=>k!=='stp'&&k!=='al')&&o.y)nx2=JSON.parse(j).t||JSON.parse(j).name||'여행 정보';
       D.M[x.id]=j===sj?{p:x.trip,k:x.kind,j,at}:{p:x.trip,k:x.kind,j,at:Math.max(Date.now(),at+1,o.at+1),y:1,b:sj};ch=true;continue}}if(o&&o.at>at)continue;const n={p:x.trip,k:x.kind,j:canon(x.data),at,...(x.deleted?{x:1}:{})};if(!o||o.j!==n.j||!o.x!==!n.x)ch=true;if(!o&&D.ok&&!x.deleted&&x.kind==='pay'&&x.trip===S.on&&x.data.e&&x.data.e!==S.who[u]&&Date.now()-at<12e4)nw=x.data;if(D.ok&&!x.deleted&&x.kind==='line'&&x.data.loc&&x.data.u!==u&&(!o||o.at<at)&&Date.now()-at<12e4)nl=x.data;if(D.ok&&!o&&!x.deleted&&x.kind==='line'&&x.trip===S.on&&x.data.p&&x.data.u!==u&&Date.now()-at<12e4)nc=x.data;if(D.ok&&!x.deleted&&x.kind==='trip'&&x.trip===S.on&&x.data.al&&x.data.al.u!==u&&Date.now()-x.data.al.at<12e4&&(!o||JSON.parse(o.j).al?.at!==x.data.al.at))na=x.data.al;D.M[x.id]=n}
-    D.ok=1;if(ch)S=load();if(S.who[u]&&ci37())ch=true;if(S.who[u]&&day38())ch=true;if(S.who[u]&&add1())ch=true;if(S.who[u]&&fix40())ch=true;if(S.who[u]&&all41())ch=true;if(S.who[u]&&day44())ch=true;if(S.who[u]&&day45())ch=true;if(S.who[u]&&day46())ch=true;
+    D.ok=1;if(ch)S=load();if(S.who[u]&&ci37())ch=true;if(S.who[u]&&day38())ch=true;if(S.who[u]&&add1())ch=true;if(S.who[u]&&fix40())ch=true;if(S.who[u]&&all41())ch=true;if(S.who[u]&&day44())ch=true;if(S.who[u]&&day45())ch=true;if(S.who[u]&&day46())ch=true;if(S.who[u]&&day47())ch=true;
     if(!S.who[u]){const w=P.find(p=>(D.me.name||'').includes(p[1]));if(w){S.who[u]=w[0];save();ch=true}}
     keep();
     const up=Object.entries(D.M).filter(x=>x[1].y);
@@ -569,7 +569,7 @@ const RT=(()=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(Date.now()-at>30000)shutW();beat()}});
   return {open,on:false}})();
 const why=()=>er==='none'?'이 계정은 가족 명단에 없어요. 다른 계정으로 로그인해 주세요.':er==='table'?'Supabase에 여행 표가 아직 없어요. 설정 글을 실행한 뒤 다시 열어 주세요.':er==='lost'?'로그인이 풀렸어요. 다시 로그인하면 이 기기에 적어 둔 것까지 올라가요.':er;
-const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-32</footer>';
+const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-33</footer>';
 const loginBox=()=>{const o=TODO.accts().filter(u=>!TODO.st(u).lost);return `<div class="no lg"><h2>가족 계정으로 로그인</h2><p>아빠, 엄마, 아들, 딸 누구나 자기 계정으로 로그인하면 쓴 돈을 적을 수 있어요. 다른 가족 앱에서 쓰던 이메일과 비밀번호예요.</p>${o.map(u=>`<button class="btn full" data-acc="${E(u)}">${E(TODO.name(u)||TODO.st(u).email)} 계정으로 열기</button>`).join('')}<form id="lf"><label>이메일<input id="lm" type="email" autocomplete="username" autocapitalize="none"></label><label>비밀번호<input id="lp" type="password" autocomplete="current-password"></label><p class="er" id="le" role="alert"></p><button class="btn full" id="lb">로그인</button></form></div>`};
 let S=load(),tab='plan',day=null,flt='',bk=false,pk='pack',tt=0,form=null;
 const T=()=>S.trips.find(t=>t.id===S.on)||S.trips[0],num=n=>Math.round(n).toLocaleString('ko-KR'),won=n=>num(n)+'원',inW=(x,t=T())=>x.c==='KRW'?x.a:x.a*(x.r||t.rate),unit=c=>CUR[c]?.[2]||'원';
@@ -2139,6 +2139,15 @@ function day46(){
   t.days[d5].meet='가마쿠라역 동쪽 출구 시계탑 앞';t.days[d5].mq='鎌倉駅 東口';
   tell(t,'5일차(1월 13일) 일정을 가마쿠라·에노시마로 바꿨어요.');save();return true}
 if(!ON)setTimeout(()=>day46()&&draw(),6);
+function day47(){
+  const t=(S.trips||[]).find(t=>t.start==='2027-01-09');if(!t||Date.now()>=Date.parse('2027-01-10T00:00:00+09:00'))return false;
+  const d6=t.days.findIndex(d=>/하코네/.test(d.t||''))>=0?t.days.findIndex(d=>/하코네/.test(d.t||'')):5;
+  if(!t.days[d6]||t.days[d6].m47)return false;
+  t.days[d6].m47=1;
+  t.plan=t.plan.filter(x=>x.d!==d6);
+  t.days[d6].t='자유 일정';t.days[d6].n='';t.days[d6].meet='';t.days[d6].mq='';
+  tell(t,'6일차(1월 14일) 일정을 모두 비웠어요.');save();return true}
+if(!ON)setTimeout(()=>day47()&&draw(),7);
 
 /* ---------- 면세 QR ----------
    국세청 안내: 면세 QR은 만든 뒤 24시간만 쓰고 캡처한 것은 쓸 수 없다. 그래서 사진을 담지 않고 진짜 QR을 여는 단추만 둔다 */
