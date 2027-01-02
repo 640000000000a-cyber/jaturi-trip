@@ -507,7 +507,7 @@ const RT=(()=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(Date.now()-at>30000)shutW();beat()}});
   return {open,on:false}})();
 const why=()=>er==='none'?'이 계정은 가족 명단에 없어요. 다른 계정으로 로그인해 주세요.':er==='table'?'Supabase에 여행 표가 아직 없어요. 설정 글을 실행한 뒤 다시 열어 주세요.':er==='lost'?'로그인이 풀렸어요. 다시 로그인하면 이 기기에 적어 둔 것까지 올라가요.':er;
-const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-18</footer>';
+const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-19</footer>';
 const loginBox=()=>{const o=TODO.accts().filter(u=>!TODO.st(u).lost);return `<div class="no lg"><h2>가족 계정으로 로그인</h2><p>아빠, 엄마, 아들, 딸 누구나 자기 계정으로 로그인하면 쓴 돈을 적을 수 있어요. 다른 가족 앱에서 쓰던 이메일과 비밀번호예요.</p>${o.map(u=>`<button class="btn full" data-acc="${E(u)}">${E(TODO.name(u)||TODO.st(u).email)} 계정으로 열기</button>`).join('')}<form id="lf"><label>이메일<input id="lm" type="email" autocomplete="username" autocapitalize="none"></label><label>비밀번호<input id="lp" type="password" autocomplete="current-password"></label><p class="er" id="le" role="alert"></p><button class="btn full" id="lb">로그인</button></form></div>`};
 let S=load(),tab='plan',day=null,flt='',bk=false,pk='pack',tt=0,form=null;
 const T=()=>S.trips.find(t=>t.id===S.on)||S.trips[0],num=n=>Math.round(n).toLocaleString('ko-KR'),won=n=>num(n)+'원',inW=(x,t=T())=>x.c==='KRW'?x.a:x.a*(x.r||t.rate),unit=c=>CUR[c]?.[2]||'원';
@@ -1006,6 +1006,7 @@ KITTE 마루노우치|KITTE丸の内|킷테 마루노우치
 후글렌 도쿄|FUGLEN TOKYO|
 로스트 앤 파운드 도쿄 스토어|LOST AND FOUND TOKYO STORE|
 마루미츠 포터리|marumitsu poterie|
+쓰리 리틀 송 버즈|Three little song birds|
 덜튼 진난점|DULTON Jinnan Shop|
 캣 스트리트|キャットストリート|캿토 스토리토
 시부야 파르코|渋谷PARCO|시부야 파루코
@@ -1858,7 +1859,9 @@ if(!ON)setTimeout(()=>day38()&&draw(),0);
 /* 나중에 더하는 곳: 넣을 줄 x를 near 줄과 같은 날에 한 번만 넣고, mv의 시각은 가족이 고치지 않았을 때만 옮긴다. gs는 길 안내에서 바꿀 말 */
 const ADD1=[{near:'s38-2',x:{id:'s39-1',at:'10:45',t:'후글렌 도쿄',m:'꼭 가는 곳. 일요일 07:00~01:00\n노르웨이 커피와 빵. 로스트 앤 파운드에서 걸어서 약 1분',q:'FUGLEN TOKYO 富ヶ谷',o:201.3,st:'代々木公園',wk:{k:'후글렌 도쿄',m:350,r:'후글렌에서 앉아 쉬어요. 자리가 없으면 들고 나와요.'},
    gu:{k:'후글렌 도쿄',s:[['요요기코엔역 1번 출구에서 약 4분 걸어요. 구글 길찾기를 켜요.','富ヶ谷','도미가야','도미가야'],['빨간 새 그림 간판을 찾아요.','FUGLEN TOKYO','후구렌 토쿄','후글렌 도쿄']],h:['점심이 14:00이라 여기서 빵을 함께 먹어 두면 좋아요.','원두와 드립백은 선물로 사기 좋다고 해요.','11시에 그릇 가게가 문을 열어요. 11:15쯤 나오면 돼요.'],p:[['카페라떼 두 잔 주세요','カフェラテを2つください','카훼라테오 후타쓰 구다사이'],['핫초코 한 잔 주세요','ホットチョコレートを1つください','홋토 초코레토오 히토쓰 구다사이'],['가지고 갈게요','持ち帰りでお願いします','모치카에리데 오네가이시마스']],u:['카드가 되는지는 확인하지 못했어요. 전화는 03-3481-0884예요.'],r:[['후글렌 공식, 영업시간','https://fuglencoffee.jp/en/pages/fuglen-tokyo'],['보내 준 구글 지도','https://maps.app.goo.gl/RMwxESVC5d5tRHUK6']]}},
-  mv:[['s38-2','11:00','11:20'],['s38-3','11:45','11:55'],['s38-4','12:25','12:30']],gs:[['s38-2','요요기코엔역 1번 출구에서 약 3분 걸어요.','후글렌에서 북쪽으로 약 1분 걸어요. 요요기코엔역 1번 출구에서는 약 3분이에요.']]}];
+  mv:[['s38-2','11:00','11:20'],['s38-3','11:45','11:55'],['s38-4','12:25','12:30']],gs:[['s38-2','요요기코엔역 1번 출구에서 약 3분 걸어요.','후글렌에서 북쪽으로 약 1분 걸어요. 요요기코엔역 1번 출구에서는 약 3분이에요.']]},
+ {near:'n5-1',x:{id:'s42-1',at:'11:45',t:'쓰리 리틀 송 버즈',m:'11:00~20:00, 한 달에 하루쯤 쉼. 상가 건물 2층\n일본 그릇, 생활 잡화, 선물. 자유가오카역에서 걸어서 약 4분',q:'Three little song birds 自由が丘',o:501.5,st:'自由が丘',tt:{k:'쓰리 리틀 송 버즈',by:['20:00','문 닫는 시각']},wk:{k:'쓰리 리틀 송 버즈',m:300},
+   gu:{k:'쓰리 리틀 송 버즈',s:[['구글 길찾기를 켜고 상가 건물 ‘자유가오카 데 아오네’를 찾아요.','JIYUGAOKA de aone','지유가오카 데 아오네','자유가오카 데 아오네'],['2층으로 올라가 3번 가게를 찾아요.','Three little song birds','스리 리토루 송구 바즈','쓰리 리틀 송 버즈']],h:['같은 이름의 요코하마 사쿠라기초점이 있어요. 지도에서 자유가오카(自由が丘)가 맞는지 보세요.','문을 닫았으면 바로 점심을 먹거나 잡화 거리를 더 보세요.'],p:[['선물용으로 포장해 주세요','プレゼント用に包んでください','푸레젠토요니 쓰쓴데 구다사이'],['면세 되나요?','免税できますか','멘제이 데키마스카']],u:['구글 지도에는 ‘영업이 종료된 장소일 수도 있다’고 나오지만, 가게와 상가 공식 누리집에는 그대로 있어요. 쉬는 날이 정해져 있지 않으니 전날 090-2664-0023으로 물어보세요.','면세가 되는지는 확인하지 못했어요.'],r:[['가게 공식, 지점 안내','https://www.kiso-nakamura.com/tlsb/shop'],['자유가오카 데 아오네 공식','https://jiyugaoka-de-aone.aeonmall.com/'],['보내 준 구글 지도','https://maps.app.goo.gl/nCoWnjsVETVjB6mp6']]}},mv:[],gs:[]}];
 function add1(){
   let c=false;const t=(S.trips||[]).find(t=>t.start==='2027-01-09');if(!t||Date.now()>=Date.parse('2027-01-10T00:00:00+09:00'))return c;
   for(const {near,x,mv,gs} of ADD1){const g=i=>t.plan.find(y=>y.id===i),d=g(near)?.d;if(d===undefined||g(x.id)||(ON?D.M[`${t.id}/plan/${x.id}`]:localStorage['jaturi-trip-'+x.id]))continue;
