@@ -471,7 +471,7 @@ async function go(){
     if($('dlg').open){late=true;return}
     let ch=!D.ok,nx2='',nw=null,nl=null,na=null,nc=null;for(const x of got){D.rev=Math.max(D.rev,+x.rev);const o=D.M[x.id],at=+x.updated_at||0;if(o?.b&&!o.x&&!x.deleted&&at!==o.at&&(o.y||Date.now()-o.u<4000)){const sj=canon(x.data);if(sj!==o.b&&sj!==o.j){const cl=[],j=canon(mrg(JSON.parse(o.b),JSON.parse(o.j),x.data,!!o.y&&o.at>=at,cl));if(cl.some(k=>k!=='stp'&&k!=='al')&&o.y)nx2=JSON.parse(j).t||JSON.parse(j).name||'여행 정보';
       D.M[x.id]=j===sj?{p:x.trip,k:x.kind,j,at}:{p:x.trip,k:x.kind,j,at:Math.max(Date.now(),at+1,o.at+1),y:1,b:sj};ch=true;continue}}if(o&&o.at>at)continue;const n={p:x.trip,k:x.kind,j:canon(x.data),at,...(x.deleted?{x:1}:{})};if(!o||o.j!==n.j||!o.x!==!n.x)ch=true;if(!o&&D.ok&&!x.deleted&&x.kind==='pay'&&x.trip===S.on&&x.data.e&&x.data.e!==S.who[u]&&Date.now()-at<12e4)nw=x.data;if(D.ok&&!x.deleted&&x.kind==='line'&&x.data.loc&&x.data.u!==u&&(!o||o.at<at)&&Date.now()-at<12e4)nl=x.data;if(D.ok&&!o&&!x.deleted&&x.kind==='line'&&x.trip===S.on&&x.data.p&&x.data.u!==u&&Date.now()-at<12e4)nc=x.data;if(D.ok&&!x.deleted&&x.kind==='trip'&&x.trip===S.on&&x.data.al&&x.data.al.u!==u&&Date.now()-x.data.al.at<12e4&&(!o||JSON.parse(o.j).al?.at!==x.data.al.at))na=x.data.al;D.M[x.id]=n}
-    D.ok=1;if(ch)S=load();if(S.who[u]&&ci37())ch=true;if(S.who[u]&&day38())ch=true;if(S.who[u]&&add1())ch=true;if(S.who[u]&&fix40())ch=true;if(S.who[u]&&all41())ch=true;
+    D.ok=1;if(ch)S=load();if(S.who[u]&&ci37())ch=true;if(S.who[u]&&day38())ch=true;if(S.who[u]&&add1())ch=true;if(S.who[u]&&fix40())ch=true;if(S.who[u]&&all41())ch=true;if(S.who[u]&&day44())ch=true;
     if(!S.who[u]){const w=P.find(p=>(D.me.name||'').includes(p[1]));if(w){S.who[u]=w[0];save();ch=true}}
     keep();
     const up=Object.entries(D.M).filter(x=>x[1].y);
@@ -507,7 +507,7 @@ const RT=(()=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(Date.now()-at>30000)shutW();beat()}});
   return {open,on:false}})();
 const why=()=>er==='none'?'이 계정은 가족 명단에 없어요. 다른 계정으로 로그인해 주세요.':er==='table'?'Supabase에 여행 표가 아직 없어요. 설정 글을 실행한 뒤 다시 열어 주세요.':er==='lost'?'로그인이 풀렸어요. 다시 로그인하면 이 기기에 적어 둔 것까지 올라가요.':er;
-const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-20</footer>';
+const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-21</footer>';
 const loginBox=()=>{const o=TODO.accts().filter(u=>!TODO.st(u).lost);return `<div class="no lg"><h2>가족 계정으로 로그인</h2><p>아빠, 엄마, 아들, 딸 누구나 자기 계정으로 로그인하면 쓴 돈을 적을 수 있어요. 다른 가족 앱에서 쓰던 이메일과 비밀번호예요.</p>${o.map(u=>`<button class="btn full" data-acc="${E(u)}">${E(TODO.name(u)||TODO.st(u).email)} 계정으로 열기</button>`).join('')}<form id="lf"><label>이메일<input id="lm" type="email" autocomplete="username" autocapitalize="none"></label><label>비밀번호<input id="lp" type="password" autocomplete="current-password"></label><p class="er" id="le" role="alert"></p><button class="btn full" id="lb">로그인</button></form></div>`};
 let S=load(),tab='plan',day=null,flt='',bk=false,pk='pack',tt=0,form=null;
 const T=()=>S.trips.find(t=>t.id===S.on)||S.trips[0],num=n=>Math.round(n).toLocaleString('ko-KR'),won=n=>num(n)+'원',inW=(x,t=T())=>x.c==='KRW'?x.a:x.a*(x.r||t.rate),unit=c=>CUR[c]?.[2]||'원';
@@ -1947,6 +1947,30 @@ if(!ON)setTimeout(()=>fix40()&&draw(),2);
 
 const all41=()=>{const t=(S.trips||[]).find(t=>t.start==='2027-01-09');let c=false;for(const x of t?.pay||[])if(!x.w&&['p1','bus0111','air0109'].includes(x.id)){x.w='all';c=true}if(c)save();return c};
 if(!ON)setTimeout(()=>all41()&&draw(),3);
+/* ---------- 2일차에서 메이지 신궁을 빼고 오모테산도에서 시부야로 한 방향으로 (진형, 2027-01-02) ----------
+   날짜 줄의 m44가 표시라서 한 번만 바뀐다 */
+function day44(){
+  const t=(S.trips||[]).find(t=>t.start==='2027-01-09'),g=i=>t.plan.find(x=>x.id===i),z=t&&g('n2-1'),D=z&&t.days[z.d];
+  if(!z||D.m44||!z.t.includes('메이지 신궁')||!g('s38-5')||!g('s39-1')||Date.now()>=Date.parse('2027-01-10T00:00:00+09:00'))return false;
+  D.m44=1;t.plan=t.plan.filter(x=>x!==z);
+  const put=(i,at,o)=>{const x=g(i);if(!x)return;const k=x.t;Object.assign(x,{at},o);for(const n of ['gu','wk','tt'])if(x[n]?.k===k)x[n].k=x.t;return x},gu=(x,f)=>{if(x?.gu)f(x.gu)};
+  gu(put('n2-0','10:05',{m:'갈아타지 않고 약 35분. 오모테산도역 A2 출구로 나가기',rt:[['Z','押上','表参道']]}),u=>{u.s=[u.s[0],['오모테산도역에서 내려 A2 출구로 나와요. 이날은 갈아타지 않아요.','表参道 A2出口','오모테산도 에이니 데구치','오모테산도역 A2 출구']];u.s[0][0]=u.s[0][0].replace(' 8호차가 갈아타기 편해요.','');u.h=['그릇을 살 날이니 가방을 가볍게 하고 나오세요.'];u.p=[['A2 출구는 어디예요?','A2出口はどこですか','에이니 데구치와 도코데스카']];u.r=u.r.filter(r=>!/meiji-jingu/.test(r[1]))});
+  const n0=g('n2-0');if(n0?.wk)delete n0.wk.s;
+  gu(put('n2-4','11:00',{m:'11:00~22:00, 마지막 주문 21:00. 문 열 때 들어가 이른 점심\n오모테산도역 A2 출구에서 걸어서 약 4분'}),u=>{u.s[0]=['오모테산도역 A2 출구에서 구글 길찾기를 켜고 약 4분 걸어요. 골목 안쪽 가게예요.','A2出口','에이니 데구치','A2 출구'];u.s.splice(1,1);u.h=['11:00에 문을 열어요. 10:50쯤 가면 덜 기다려요.',...u.h]});
+  gu(put('n2-5','12:00',{t:'캣 스트리트',m:'옷 가게와 편집숍이 모인 골목. 마음에 드는 곳만 둘러보기',q:'キャットストリート 原宿',st:'明治神宮前'}),u=>{u.s=[['마이센에서 오모테산도 가로수길로 나와 하라주쿠 쪽으로 내려가요. 진구마에 파출소 옆이 캣 스트리트 입구예요.','神宮前交番','진구마에 고반','진구마에 파출소'],['차가 적은 구불구불한 길을 10분쯤 구경하고 가로수길로 돌아와요.','キャットストリート','캿토 스토리토','캣 스트리트']];u.h=['끝까지 걸으면 시부야가 나와요. 이날은 그릇 가게에 먼저 가야 하니 중간에서 돌아오세요.'];u.p=[['하라카도는 어느 쪽이에요?','ハラカドはどちらですか','하라카도와 도치라데스카']]});
+  const c=g('n2-5');if(c?.wk)c.wk.m=900;
+  gu(put('n2-3','12:25',{}),u=>{u.s[0]=['캣 스트리트에서 가로수길로 나와 하라주쿠 쪽으로 내려가요.','表参道','오모테산도','오모테산도']});
+  gu(put('n2-2','12:55',{}),u=>{u.s=[['하라카도에서 메이지 거리를 따라 북쪽으로 약 5분 걸어요.','明治通り','메이지도리','메이지 거리'],['왼쪽에 사람이 많은 좁은 길이 다케시타 거리예요. 완만한 오르막을 따라 구경해요.','竹下通り','다케시타도리','다케시타 거리'],['길 끝에 글자 아치와 JR 하라주쿠역이 나와요.','原宿駅 竹下口','하라주쿠에키 다케시타구치','하라주쿠역 다케시타 출구']];u.h=u.h.map(s=>s.replace('큰길로 나가는 끝에서','하라주쿠역 쪽 아치 밑에서'))});
+  gu(put('s38-1','13:25',{}),u=>{u.s[0]=['하라주쿠역 앞 큰길을 따라 남쪽으로 걸어 메이지진구마에역 2번 출구로 내려가요.','明治神宮前〈原宿〉','메이지진구마에 하라주쿠','메이지진구마에(하라주쿠)']});
+  gu(put('s39-1','13:40',{}),u=>{u.h=['많이 걸었으니 여기서 앉아 쉬어요. 일요일 오후라 자리가 없으면 들고 나와요.','원두와 드립백은 선물로 사기 좋다고 해요.']});
+  put('s38-2','14:10',{});put('s38-3','14:45',{});
+  const w=g('s38-4');if(w)Object.assign(w,{at:'15:15',t:'시부야 진난으로 걸어가기',m:'마루미츠에서 시부야 쪽으로 약 15분. 힘들면 택시',q:'',rt:[],gd:['marumitsu poterie 富ヶ谷','DULTON Jinnan Shop 渋谷','walking'],wk:{k:'시부야 진난으로 걸어가기',m:1000},gu:{k:'시부야 진난으로 걸어가기',s:[['구글 길찾기를 켜고 시부야 쪽으로 걸어요. 약 15분으로 어림했어요.','渋谷・神南方面','시부야, 진난 호멘','시부야·진난 방면']],h:['그릇이 무거우면 택시를 타요. 기사에게 아래 글자를 보여 주세요.'],p:[['진난 1초메로 가 주세요','神南一丁目までお願いします','진난 잇초메마데 오네가이시마스']]}});
+  gu(put('s38-5','15:30',{m:(g('s38-5').m||'').replace('캣 스트리트에서 걸어서 약 7분','마루미츠에서 걸어서 약 15분')}),u=>{u.s[0]=['진난 쪽에 닿으면 구글 길찾기로 마지막 골목을 찾아요.','神南一丁目','진난 잇초메','진난 1초메']});
+  const q=g('n2-6');if(q?.at==='15:55')q.at='16:00';
+  D.t='오모테산도, 하라주쿠, 시부야 쇼핑';D.n=(D.n||'')+'\n그릇 가게가 오후라 산 그릇을 들고 시부야를 걷게 됩니다. 무거우면 시부야역 보관함에 맡기세요.';
+  tell(t,'1월 10일에서 메이지 신궁을 빼고 오모테산도, 시부야 순서로 바꿨어요.');save();return true}
+if(!ON)setTimeout(()=>day44()&&draw(),4);
+
 /* ---------- 근처 추천 식당 ---------- 일정 줄의 fd = [[일본어, 읽는 법, 평점, 리뷰 수, 가격, 음식, 시간]] */
 const fdl=x=>`<ul class="fd">${x.fd.map(f=>`<li><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f[0])}" target="_blank" rel="noopener"><div><b>${E(f[1])} <span class="ja" lang="ja">${E(f[0])}</span></b><small>${E([f[5],f[4],f[6]].filter(Boolean).join(', '))}</small></div><em><b>${f[2].toFixed(1)}</b><small>리뷰 ${num(f[3])}</small></em></a></li>`).join('')}</ul><p class="note">2027년 1월 1일에 본 구글 지도 평점이에요. 누르면 지금 평점과 여는 시간이 나와요.${x.fd.some(f=>!f[6])?' 시간이 안 적힌 곳은 확인하지 못한 곳이에요.':''}</p>`;
 O.eat=a=>{const x=T().plan.find(x=>x.id===a);if(x?.fd?.length)pan(`<form method="dialog" class="ad"><div class="row"><h2 id="dh">근처 추천 식당</h2><button type="button" class="lk" data-x>닫기</button></div><p class="gm">${J(x.t)}</p>${fdl(x)}</form>`)};
