@@ -631,7 +631,7 @@ async function go(){
     if($('dlg').open){late=true;return}
     let ch=!D.ok,nx2='',nw=null,nl=null,na=null,nc=null;for(const x of got){D.rev=Math.max(D.rev,+x.rev);const o=D.M[x.id],at=+x.updated_at||0;if(o?.b&&!o.x&&!x.deleted&&at!==o.at&&(o.y||Date.now()-o.u<4000)){const sj=canon(x.data);if(sj!==o.b&&sj!==o.j){const cl=[],j=canon(mrg(JSON.parse(o.b),JSON.parse(o.j),x.data,!!o.y&&o.at>=at,cl));if(cl.some(k=>k!=='stp'&&k!=='al')&&o.y)nx2=JSON.parse(j).t||JSON.parse(j).name||'여행 정보';
       D.M[x.id]=j===sj?{p:x.trip,k:x.kind,j,at}:{p:x.trip,k:x.kind,j,at:Math.max(Date.now(),at+1,o.at+1),y:1,b:sj};ch=true;continue}}if(o&&o.at>at)continue;const n={p:x.trip,k:x.kind,j:canon(x.data),at,...(x.deleted?{x:1}:{})};if(!o||o.j!==n.j||!o.x!==!n.x)ch=true;if(!o&&D.ok&&!x.deleted&&x.kind==='pay'&&x.trip===S.on&&x.data.e&&x.data.e!==S.who[u]&&Date.now()-at<12e4)nw=x.data;if(D.ok&&!x.deleted&&x.kind==='line'&&x.data.loc&&x.data.u!==u&&(!o||o.at<at)&&Date.now()-at<12e4)nl=x.data;if(D.ok&&!o&&!x.deleted&&x.kind==='line'&&x.trip===S.on&&x.data.p&&x.data.u!==u&&Date.now()-at<12e4)nc=x.data;if(D.ok&&!x.deleted&&x.kind==='trip'&&x.trip===S.on&&x.data.al&&x.data.al.u!==u&&Date.now()-x.data.al.at<12e4&&(!o||JSON.parse(o.j).al?.at!==x.data.al.at))na=x.data.al;D.M[x.id]=n}
-    D.ok=1;if(ch)S=load();if(S.who[u]&&ci37())ch=true;if(S.who[u]&&day38())ch=true;if(S.who[u]&&add1())ch=true;if(S.who[u]&&fix40())ch=true;if(S.who[u]&&all41())ch=true;if(S.who[u]&&day44())ch=true;if(S.who[u]&&day45())ch=true;if(S.who[u]&&day46())ch=true;if(S.who[u]&&day47())ch=true;if(S.who[u]&&day48())ch=true;if(S.who[u]&&day49())ch=true;if(S.who[u]&&day50())ch=true;if(S.who[u]&&day51())ch=true;if(S.who[u]&&day52())ch=true;if(S.who[u]&&day53())ch=true;if(S.who[u]&&day54())ch=true;if(S.who[u]&&day55())ch=true;if(S.who[u]&&day56())ch=true;
+    D.ok=1;if(ch)S=load();if(S.who[u]&&ci37())ch=true;if(S.who[u]&&day38())ch=true;if(S.who[u]&&add1())ch=true;if(S.who[u]&&fix40())ch=true;if(S.who[u]&&all41())ch=true;if(S.who[u]&&day44())ch=true;if(S.who[u]&&day45())ch=true;if(S.who[u]&&day46())ch=true;if(S.who[u]&&day47())ch=true;if(S.who[u]&&day48())ch=true;if(S.who[u]&&day49())ch=true;if(S.who[u]&&day50())ch=true;if(S.who[u]&&day51())ch=true;if(S.who[u]&&day52())ch=true;if(S.who[u]&&day53())ch=true;if(S.who[u]&&day54())ch=true;if(S.who[u]&&day55())ch=true;if(S.who[u]&&day56())ch=true;if(S.who[u]&&day57())ch=true;
     if(!S.who[u]){const w=P.find(p=>(D.me.name||'').includes(p[1]));if(w){S.who[u]=w[0];save();ch=true}}
     keep();
     const up=Object.entries(D.M).filter(x=>x[1].y);
@@ -667,7 +667,7 @@ const RT=(()=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(Date.now()-at>30000)shutW();beat()}});
   return {open,on:false}})();
 const why=()=>er==='none'?'이 계정은 가족 명단에 없어요. 다른 계정으로 로그인해 주세요.':er==='table'?'Supabase에 여행 표가 아직 없어요. 설정 글을 실행한 뒤 다시 열어 주세요.':er==='lost'?'로그인이 풀렸어요. 다시 로그인하면 이 기기에 적어 둔 것까지 올라가요.':er;
-const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-49</footer>';
+const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-50</footer>';
 const loginBox=()=>{const o=TODO.accts().filter(u=>!TODO.st(u).lost);return `<div class="no lg"><h2>가족 계정으로 로그인</h2><p>아빠, 엄마, 아들, 딸 누구나 자기 계정으로 로그인하면 쓴 돈을 적을 수 있어요. 다른 가족 앱에서 쓰던 이메일과 비밀번호예요.</p>${o.map(u=>`<button class="btn full" data-acc="${E(u)}">${E(TODO.name(u)||TODO.st(u).email)} 계정으로 열기</button>`).join('')}<form id="lf"><label>이메일<input id="lm" type="email" autocomplete="username" autocapitalize="none"></label><label>비밀번호<input id="lp" type="password" autocomplete="current-password"></label><p class="er" id="le" role="alert"></p><button class="btn full" id="lb">로그인</button></form></div>`};
 let S=load(),tab='plan',day=null,flt='',bk=false,pk='pack',tt=0,form=null;
 const T=()=>S.trips.find(t=>t.id===S.on)||S.trips[0],num=n=>Math.round(n).toLocaleString('ko-KR'),won=n=>num(n)+'원',inW=(x,t=T())=>x.c==='KRW'?x.a:x.a*(x.r||t.rate),unit=c=>CUR[c]?.[2]||'원';
@@ -2439,6 +2439,32 @@ function day56(){
   if(!ON)localStorage['jaturi-trip-s56']=1;
   tell(t,'1일차에 영등포역 6007번 리무진 타는 법과 시간표를 넣었어요.');save();return true}
 if(!ON)setTimeout(()=>day56()&&draw(),16);
+/* 돌아오는 날, 인천공항 1터미널에서 6007번 리무진으로 영등포역. 공항리무진 공식 1층 6B-2 시간표, 2027-01-02 확인 */
+const BUS57=['06:59','07:39','08:19','08:54','09:29','10:04','10:44','11:19','11:54','12:34','13:04','13:39','14:14','14:54','15:24','16:04','16:44','17:24','18:04','18:39','19:19','19:54','20:29','21:04','21:44','22:14','22:54'];
+const TT57='06:59\n07:39\n08:19, 08:54\n09:29\n10:04, 10:44\n11:19, 11:54\n12:34\n13:04, 13:39\n14:14, 14:54\n15:24\n16:04, 16:44\n17:24\n18:04, 18:39\n19:19, 19:54\n20:29\n21:04, 21:44\n22:14, 22:54';
+function day57(){
+  const t=(S.trips||[]).find(t=>t.start==='2027-01-09');
+  if(!t||Date.now()>=Date.parse('2027-01-17T00:00:00+09:00')||t.plan.some(x=>x.id==='s57-1')||(ON?D.M[`${t.id}/plan/s57-1`]:localStorage['jaturi-trip-s57']))return false;
+  const fly=t.plan.find(x=>/7C1188/.test(x.t)&&/출발/.test(x.t));
+  const d=fly?.d??t.days.findIndex(x=>/귀국/.test(x.t||''));
+  if(d<0||!t.days[d])return false;
+  const text=(t.book||[]).map(x=>`${x.t||''}\n${x.m||''}`).join('\n')+'\n'+t.plan.filter(x=>x.d===d).map(x=>`${x.t||''}\n${x.m||''}`).join('\n');
+  const arr=(text.match(/인천[^\n]{0,28}?(\d\d:\d\d)\s*도착/)||[])[1]||(/7C1188/.test(text)?'15:10':'');
+  const ready=arr?mins(arr)+90:0;
+  const early=ready?BUS57.find(x=>mins(x)>=ready):'';
+  const go=early&&BUS57[BUS57.indexOf(early)+1]||early||'';
+  const when=go?`${arr}에 1터미널에 닿는 일정이에요. 입국 심사와 짐 찾기에 1시간 30분을 잡으면 ${hhmm(ready)} 무렵 나올 수 있어요. ${early&&early!==go?`${early} 버스는 빠듯하니 ${go} 버스를 타세요. 빨리 나오면 ${early}도 탈 수 있어요.`:`${go} 버스를 타세요.`}`:'입국 심사와 짐을 찾은 뒤, 아래 시간표에서 다음 버스를 고르세요.';
+  const k='인천공항 1터미널에서 6007번 리무진 타고 영등포역 가기';
+  t.plan.push({id:'s57-1',d,at:go,t:k,o:(fly?.o||90)+0.5,q:'인천공항 1터미널 버스 6B-2',
+    m:`6007번, 1터미널 1층 6B-2 승차장\n${when}\n먼저 매표소나 무인발권기에서 표를 사요. 성인 17,000원, 초등학생 12,000원\n영등포역 페어필드호텔 앞, 내리는 곳 19819에서 내려요.\n\n1터미널 출발 시간표\n${TT57}\n첫차 06:59, 막차 22:54. 도로 사정에 따라 늦을 수 있어요.`,
+    gu:{k,s:[['입국 심사를 받고 짐을 찾아요. 7C1188은 1터미널로 들어와요.'],['1층 버스 매표소나 무인발권기에서 6007번, 영등포 가는 표를 사요. 매표소는 입국장 4·9번 출구 옆과 바깥 출구 근처에 있어요.'],['1층 6B-2 승차장으로 가서 6007번 줄에 서요. 표를 보여 주고 캐리어를 맡긴 뒤 짐표를 받아요.'],['영등포역에 가까워지면 하차 벨을 누르고, 페어필드호텔 앞 정류소 19819에서 내려요. 짐표를 보여 주고 캐리어를 찾아요.']],
+      h:[when,'표가 있는 사람이 먼저 타요. 1터미널에서는 출발 직전에 자리가 남으면 교통카드나 현금으로도 탈 수 있지만, 표를 먼저 사는 편이 안전해요.','타임스퀘어 쪽에서 내리려면 신세계백화점 앞, 기업은행 앞에서 내려요. 영등포역보다 한 정거장 먼저예요.','중학생부터는 어른 요금이에요. 짐은 한 사람에 2개까지이고, 넘으면 개수마다 8,000원이 더 들 수 있어요.'],
+      r:[['공항리무진 공식, 6007번 1터미널 시간표','https://www.airportlimousine.co.kr/sub/sub01.php?cat_no=33'],['공항리무진 공식, 공항에서 타는 법','https://www.airportlimousine.co.kr/']]}});
+  const note='돌아오는 날에는 인천공항 1터미널에서 6007번 리무진을 타고 영등포역으로 가요. 시간표는 그 일정 메모에 있어요.';
+  if(!(t.days[d].n||'').includes('6007'))t.days[d].n=((t.days[d].n||'')+'\n'+note).trim();
+  if(!ON)localStorage['jaturi-trip-s57']=1;
+  tell(t,'돌아오는 날에 인천공항 6007번 리무진 타는 법과 시간표를 넣었어요.');save();return true}
+if(!ON)setTimeout(()=>day57()&&draw(),17);
 
 /* ---------- 면세 QR ----------
    국세청 안내: 면세 QR은 만든 뒤 24시간만 쓰고 캡처한 것은 쓸 수 없다. 그래서 사진을 담지 않고 진짜 QR을 여는 단추만 둔다 */
