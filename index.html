@@ -106,7 +106,7 @@ dialog{position:fixed;inset:auto 0 0;z-index:9;border:0;padding:0;width:100%;max
 dialog form{position:relative;padding:28px 18px max(18px,env(safe-area-inset-bottom));display:grid;gap:12px}dialog form::before{content:"";position:absolute;top:7px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:#8e8e9380}
 dialog h2{font-size:26px}dialog .row>.lk[data-x]{width:44px;height:44px;margin:-6px -7px -6px 0;font-size:0;justify-content:center}dialog .row>.lk[data-x]::before{content:"";width:30px;height:30px;border-radius:50%;background:var(--fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='m10 10 10 10M20 10 10 20' stroke='%237c7c82' stroke-width='2.400' stroke-linecap='round'/%3E%3C/svg%3E")}
 label,legend{font-size:14px;color:var(--mute);padding:0}fieldset{border:0;margin:0;padding:0}legend{padding-left:16px}
-input:not([type=radio]),textarea,select{display:block;width:100%;min-height:44px;margin:0;border:0;border-radius:0;background:none;padding:4px 0;font-size:17px;color:var(--ink);-webkit-appearance:none;appearance:none;text-align:left}input::-webkit-date-and-time-value{text-align:left}select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 18'%3E%3Cpath d='m2 7 4-4 4 4M2 11l4 4 4-4' fill='none' stroke='%238e8e93' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 2px center/12px 18px!important;padding-right:24px!important}textarea{min-height:80px;resize:vertical}::placeholder{color:var(--mute);opacity:.8}input:focus-visible,textarea:focus-visible,select:focus-visible{outline:0}
+input:not([type=radio]),textarea,select{display:block;width:100%;min-height:44px;margin:0;border:0;border-radius:0;background:none;padding:4px 0;font-size:17px;color:var(--ink);-webkit-appearance:none;appearance:none;text-align:left}input::-webkit-date-and-time-value{text-align:left}select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 18'%3E%3Cpath d='m2 7 4-4 4 4M2 11l4 4 4-4' fill='none' stroke='%238e8e93' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 2px center/12px 18px!important;padding-right:24px!important}textarea{min-height:80px;resize:vertical}::placeholder{color:var(--mute);opacity:.8}
 dialog form>label,.lg form label{display:block;background:var(--card);border-radius:var(--rc,18px);padding:9px 16px 3px}dialog form>label:focus-within,.lg form label:focus-within{box-shadow:0 0 0 2px var(--tint)}.lg form label{background:var(--bg)}
 .op{display:flex;flex-wrap:wrap;gap:8px;margin-top:7px}.op label{position:relative;font-size:16px;color:var(--ink)}.op input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0}.op span{display:block;padding:10px 16px;border-radius:var(--rb,22px);background:var(--card);line-height:24px}.op :checked+span{background:var(--tint);color:var(--on,#fff);font-weight:600}.op :focus-visible+span{outline:3px solid var(--tint);outline-offset:2px}
 .er{color:var(--red);font-weight:500}.er:empty{display:none}.fa{display:flex;gap:10px;position:sticky;bottom:0;z-index:2;margin:0 -18px;padding:8px 18px;background:linear-gradient(transparent,var(--bg) 14px)}.fa .btn{flex:1}.fa .btn.q{background:linear-gradient(var(--fill),var(--fill)),var(--bg)}.fa .x{flex:none;padding:0 14px;color:var(--red)}.gb{position:static;margin:0;padding:0}
@@ -631,7 +631,7 @@ async function go(){
     if($('dlg').open){late=true;return}
     let ch=!D.ok,nx2='',nw=null,nl=null,na=null,nc=null;for(const x of got){D.rev=Math.max(D.rev,+x.rev);const o=D.M[x.id],at=+x.updated_at||0;if(o?.b&&!o.x&&!x.deleted&&at!==o.at&&(o.y||Date.now()-o.u<4000)){const sj=canon(x.data);if(sj!==o.b&&sj!==o.j){const cl=[],j=canon(mrg(JSON.parse(o.b),JSON.parse(o.j),x.data,!!o.y&&o.at>=at,cl));if(cl.some(k=>k!=='stp'&&k!=='al')&&o.y)nx2=JSON.parse(j).t||JSON.parse(j).name||'여행 정보';
       D.M[x.id]=j===sj?{p:x.trip,k:x.kind,j,at}:{p:x.trip,k:x.kind,j,at:Math.max(Date.now(),at+1,o.at+1),y:1,b:sj};ch=true;continue}}if(o&&o.at>at)continue;const n={p:x.trip,k:x.kind,j:canon(x.data),at,...(x.deleted?{x:1}:{})};if(!o||o.j!==n.j||!o.x!==!n.x)ch=true;if(!o&&D.ok&&!x.deleted&&x.kind==='pay'&&x.trip===S.on&&x.data.e&&x.data.e!==S.who[u]&&Date.now()-at<12e4)nw=x.data;if(D.ok&&!x.deleted&&x.kind==='line'&&x.data.loc&&x.data.u!==u&&(!o||o.at<at)&&Date.now()-at<12e4)nl=x.data;if(D.ok&&!o&&!x.deleted&&x.kind==='line'&&x.trip===S.on&&x.data.p&&x.data.u!==u&&Date.now()-at<12e4)nc=x.data;if(D.ok&&!x.deleted&&x.kind==='trip'&&x.trip===S.on&&x.data.al&&x.data.al.u!==u&&Date.now()-x.data.al.at<12e4&&(!o||JSON.parse(o.j).al?.at!==x.data.al.at))na=x.data.al;D.M[x.id]=n}
-    D.ok=1;if(ch)S=load();if(S.who[u]&&ci37())ch=true;if(S.who[u]&&day38())ch=true;if(S.who[u]&&add1())ch=true;if(S.who[u]&&fix40())ch=true;if(S.who[u]&&all41())ch=true;if(S.who[u]&&day44())ch=true;if(S.who[u]&&day45())ch=true;if(S.who[u]&&day46())ch=true;if(S.who[u]&&day47())ch=true;if(S.who[u]&&day48())ch=true;if(S.who[u]&&day49())ch=true;if(S.who[u]&&day50())ch=true;if(S.who[u]&&day51())ch=true;if(S.who[u]&&day52())ch=true;if(S.who[u]&&day53())ch=true;if(S.who[u]&&day54())ch=true;
+    D.ok=1;if(ch)S=load();if(S.who[u]&&ci37())ch=true;if(S.who[u]&&day38())ch=true;if(S.who[u]&&add1())ch=true;if(S.who[u]&&fix40())ch=true;if(S.who[u]&&all41())ch=true;if(S.who[u]&&day44())ch=true;if(S.who[u]&&day45())ch=true;if(S.who[u]&&day46())ch=true;if(S.who[u]&&day47())ch=true;if(S.who[u]&&day48())ch=true;if(S.who[u]&&day49())ch=true;if(S.who[u]&&day50())ch=true;if(S.who[u]&&day51())ch=true;if(S.who[u]&&day52())ch=true;if(S.who[u]&&day53())ch=true;if(S.who[u]&&day54())ch=true;if(S.who[u]&&day55())ch=true;
     if(!S.who[u]){const w=P.find(p=>(D.me.name||'').includes(p[1]));if(w){S.who[u]=w[0];save();ch=true}}
     keep();
     const up=Object.entries(D.M).filter(x=>x[1].y);
@@ -667,7 +667,7 @@ const RT=(()=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(Date.now()-at>30000)shutW();beat()}});
   return {open,on:false}})();
 const why=()=>er==='none'?'이 계정은 가족 명단에 없어요. 다른 계정으로 로그인해 주세요.':er==='table'?'Supabase에 여행 표가 아직 없어요. 설정 글을 실행한 뒤 다시 열어 주세요.':er==='lost'?'로그인이 풀렸어요. 다시 로그인하면 이 기기에 적어 둔 것까지 올라가요.':er;
-const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-46</footer>';
+const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-48</footer>';
 const loginBox=()=>{const o=TODO.accts().filter(u=>!TODO.st(u).lost);return `<div class="no lg"><h2>가족 계정으로 로그인</h2><p>아빠, 엄마, 아들, 딸 누구나 자기 계정으로 로그인하면 쓴 돈을 적을 수 있어요. 다른 가족 앱에서 쓰던 이메일과 비밀번호예요.</p>${o.map(u=>`<button class="btn full" data-acc="${E(u)}">${E(TODO.name(u)||TODO.st(u).email)} 계정으로 열기</button>`).join('')}<form id="lf"><label>이메일<input id="lm" type="email" autocomplete="username" autocapitalize="none"></label><label>비밀번호<input id="lp" type="password" autocomplete="current-password"></label><p class="er" id="le" role="alert"></p><button class="btn full" id="lb">로그인</button></form></div>`};
 let S=load(),tab='plan',day=null,flt='',bk=false,pk='pack',tt=0,form=null;
 const T=()=>S.trips.find(t=>t.id===S.on)||S.trips[0],num=n=>Math.round(n).toLocaleString('ko-KR'),won=n=>num(n)+'원',inW=(x,t=T())=>x.c==='KRW'?x.a:x.a*(x.r||t.rate),unit=c=>CUR[c]?.[2]||'원';
@@ -737,7 +737,7 @@ const bpass=x=>{const r=w=>x.m?.match(new RegExp(`(\\S+)(?: (\\S+))? (\\d\\d:\\d
 const flp=s=>`<span class="flp">${[...String(s)].map((c,i)=>`<i style="animation-delay:${i*45}ms">${E(c)}</i>`).join('')}</span>`;
 const amb=(t,D)=>{const w=t.start&&t.cur==='JPY'?wxd(t,day)[wpl(t,day)]:null,sn=w&&(w[0]>=70&&w[0]<80||w[0]===85||w[0]===86),h=new Date().getHours(),km=/가마쿠라|에노시마/.test(D.t||'');
   if(sn)return `<svg class="amb" viewBox="0 0 390 212" aria-hidden="true">${Array.from({length:16},(_,i)=>`<circle cx="${(i*25+12)%386}" cy="0" r="${1.6+(i%3)*.9}" fill="#fff" class="snw" style="--d:${3.4+(i%5)*.6}s;--dl:-${(i*.5)%4}s"/>`).join('')}</svg>`;
-  if(km)return `<svg class="amb" viewBox="0 0 390 212" aria-hidden="true"><g class="eno"><rect x="0" y="106" width="66" height="15" rx="3.5" fill="#1e6b43"/><rect x="0" y="114" width="66" height="4" fill="#f3d678"/><rect x="6" y="109" width="10" height="4" rx="1" fill="#e0f2fe"/><rect x="20" y="109" width="11" height="4" rx="1" fill="#e0f2fe"/><rect x="35" y="109" width="11" height="4" rx="1" fill="#e0f2fe"/><rect x="50" y="109" width="10" height="4" rx="1" fill="#e0f2fe"/></g>${[[260,52,'#67e8f9'],[295,40,'#fde047'],[332,58,'#f9a8d4'],[360,44,'#a5b4fc']].map(([x,y,c],i)=>`<circle cx="${x}" cy="${y}" r="2.6" fill="${c}" class="stw" style="--d:${2+i*.3}s;--dl:${i*.2}s"/>`).join('')}</svg>`;
+  if(km)return `<svg class="amb" viewBox="0 0 390 212" aria-hidden="true"><g class="rail"><path d="M0 114h390M0 118h390" stroke="#e7d3b0" stroke-width="1.6" opacity=".95"/>${Array.from({length:28},(_,i)=>`<path d="M${i*14} 112v8" stroke="#c4a882" stroke-width="2"/>`).join('')}</g><g class="eno"><rect x="0" y="96" width="66" height="15" rx="3.5" fill="#1e6b43"/><rect x="0" y="104" width="66" height="4" fill="#f3d678"/><rect x="6" y="99" width="10" height="4" rx="1" fill="#e0f2fe"/><rect x="20" y="99" width="11" height="4" rx="1" fill="#e0f2fe"/><rect x="35" y="99" width="11" height="4" rx="1" fill="#e0f2fe"/><rect x="50" y="99" width="10" height="4" rx="1" fill="#e0f2fe"/><circle cx="14" cy="113" r="3.2" fill="#1b1b1b"/><circle cx="50" cy="113" r="3.2" fill="#1b1b1b"/></g>${[[260,52,'#67e8f9'],[295,40,'#fde047'],[332,58,'#f9a8d4'],[360,44,'#a5b4fc']].map(([x,y,c],i)=>`<circle cx="${x}" cy="${y}" r="2.6" fill="${c}" class="stw" style="--d:${2+i*.3}s;--dl:${i*.2}s"/>`).join('')}</svg>`;
   if(h<7||h>=19)return `<svg class="amb" viewBox="0 0 390 212" aria-hidden="true">${[[42,28],[108,44],[176,24],[246,38],[318,22],[364,46],[78,66],[290,62]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${1.3+(i%2)*.7}" fill="#fff" class="stw" style="--d:${2.2+i*.25}s;--dl:${i*.22}s"/>`).join('')}</svg>`;
   return `<svg class="amb" viewBox="0 0 390 212" aria-hidden="true">${[[80,45,18],[210,36,14],[330,52,22]].map(([x,y,r],i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".12" class="stw" style="--d:${3.4+i*.6}s;--dl:${i*.4}s"/>`).join('')}</svg>`};
 const gOn=k=>!LOOK.has('noanim')&&LOOK.get()[k]!==false,calmM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -2368,7 +2368,7 @@ function day53(){
   if(d5<0||!t.days[d5]||t.days[d5].m53)return false;
   t.days[d5].m53=1;
   if(!t.plan.some(x=>x.d===d5&&x.id==='s53-0')){
-    t.plan.push({id:'s53-0',d:d5,at:'05:00',t:'기상 & 출발 준비',m:'5시 기상 후 05:45 오시아게역 출발 준비\n아침 일찍 움직여 출근 혼잡을 피하고 스타벅스(07:00)·하치만구(06:00)·더 하베스트(09:00)·미피(10:00) 오픈런 코스',q:'',o:499,st:'押上'})}
+    t.plan.push({id:'s53-0',d:d5,at:'05:00',t:'기상 & 출발 준비',m:'5시 기상 후 05:45 오시아게역 출발 준비\n아침 일찍 움직여 출근 혼잡을 피하고 스타벅스(07:10)·하치만구(08:05)·더 하베스트(09:05)·미피(10:00) 오픈런 코스',q:'',o:499,st:'押上'})}
   const map={
     'k5-0':['05:45',500,'아사쿠사선 신바시 환승 → JR 요코스카선 가마쿠라역 (약 1시간 15분, 07:00 도착)\n편도 한 사람 약 1,150엔. 도착 후 에노덴 1일권 ‘노리오리쿤(800엔)’ 구입'],
     's51-1':['07:10',501],
@@ -2386,7 +2386,7 @@ function day53(){
     'k5-8':['17:45',513]
   };
   for(const x of t.plan){if(x.d!==d5||!map[x.id])continue;const [at,o,m]=map[x.id];x.at=at;x.o=o;if(m)x.m=m}
-  t.days[d5].n='새벽 5시 기상·05:45 출발로 출근길 혼잡 없이 가마쿠라 07:00 도착! 스타벅스 오나리마치(07:00) → 하치만구(06:00) → 더 하베스트(09:00) → 미피(10:00) 오픈런 후 오후 에노시마 일몰·일루미네이션까지 여유롭게 도는 일정입니다.';
+  t.days[d5].n='새벽 5시 기상·05:45 출발로 출근길 혼잡 없이 가마쿠라 07:00 도착! 스타벅스 오나리마치(07:10) → 하치만구(08:05) → 더 하베스트(09:05) → 미피(10:00) 오픈런 후 오후 에노시마 일몰·일루미네이션까지 여유롭게 도는 일정입니다.';
   tell(t,'5일차 가마쿠라 일정을 새벽 5시 기상·조기 출발 코스로 바꿨어요.');save();return true}
 if(!ON)setTimeout(()=>day53()&&draw(),13);
 function day54(){
@@ -2401,6 +2401,17 @@ function day54(){
   if(ret4&&(!ret4.at||mins(ret4.at)<1110))ret4.at='18:30';
   tell(t,'4일차 에비스 일정에 투데이스 스페셜 에비스 가든 플레이스를 추가했어요.');save();return true}
 if(!ON)setTimeout(()=>day54()&&draw(),14);
+/* 가마쿠라 날 안내 글이 실제 시각과 달랐다. 가족이 이미 고친 글은 그대로 둔다 */
+function day55(){
+  const t=(S.trips||[]).find(t=>t.start==='2027-01-09');if(!t)return false;
+  const d5=t.plan.find(x=>x.id==='k5-0')?.d??t.days.findIndex(d=>/가마쿠라/.test(d.t||''));
+  if(d5<0||!t.days[d5]||t.days[d5].m55)return false;
+  const badN='스타벅스 오나리마치(07:00) → 하치만구(06:00) → 더 하베스트(09:00) → 미피(10:00)',goodN='스타벅스 오나리마치(07:10) → 하치만구(08:05) → 더 하베스트(09:05) → 미피(10:00)';
+  const badM='스타벅스(07:00)·하치만구(06:00)·더 하베스트(09:00)·미피(10:00)',goodM='스타벅스(07:10)·하치만구(08:05)·더 하베스트(09:05)·미피(10:00)';
+  let c=false;if((t.days[d5].n||'').includes(badN)){t.days[d5].n=t.days[d5].n.split(badN).join(goodN);c=true}
+  const x=t.plan.find(p=>p.id==='s53-0'&&p.d===d5);if(x?.m?.includes(badM)){x.m=x.m.split(badM).join(goodM);c=true}
+  t.days[d5].m55=1;save();return c}
+if(!ON)setTimeout(()=>day55()&&draw(),15);
 
 /* ---------- 면세 QR ----------
    국세청 안내: 면세 QR은 만든 뒤 24시간만 쓰고 캡처한 것은 쓸 수 없다. 그래서 사진을 담지 않고 진짜 QR을 여는 단추만 둔다 */
