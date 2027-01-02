@@ -616,7 +616,7 @@ async function go(){
     if($('dlg').open){late=true;return}
     let ch=!D.ok,nx2='',nw=null,nl=null,na=null,nc=null;for(const x of got){D.rev=Math.max(D.rev,+x.rev);const o=D.M[x.id],at=+x.updated_at||0;if(o?.b&&!o.x&&!x.deleted&&at!==o.at&&(o.y||Date.now()-o.u<4000)){const sj=canon(x.data);if(sj!==o.b&&sj!==o.j){const cl=[],j=canon(mrg(JSON.parse(o.b),JSON.parse(o.j),x.data,!!o.y&&o.at>=at,cl));if(cl.some(k=>k!=='stp'&&k!=='al')&&o.y)nx2=JSON.parse(j).t||JSON.parse(j).name||'여행 정보';
       D.M[x.id]=j===sj?{p:x.trip,k:x.kind,j,at}:{p:x.trip,k:x.kind,j,at:Math.max(Date.now(),at+1,o.at+1),y:1,b:sj};ch=true;continue}}if(o&&o.at>at)continue;const n={p:x.trip,k:x.kind,j:canon(x.data),at,...(x.deleted?{x:1}:{})};if(!o||o.j!==n.j||!o.x!==!n.x)ch=true;if(!o&&D.ok&&!x.deleted&&x.kind==='pay'&&x.trip===S.on&&x.data.e&&x.data.e!==S.who[u]&&Date.now()-at<12e4)nw=x.data;if(D.ok&&!x.deleted&&x.kind==='line'&&x.data.loc&&x.data.u!==u&&(!o||o.at<at)&&Date.now()-at<12e4)nl=x.data;if(D.ok&&!o&&!x.deleted&&x.kind==='line'&&x.trip===S.on&&x.data.p&&x.data.u!==u&&Date.now()-at<12e4)nc=x.data;if(D.ok&&!x.deleted&&x.kind==='trip'&&x.trip===S.on&&x.data.al&&x.data.al.u!==u&&Date.now()-x.data.al.at<12e4&&(!o||JSON.parse(o.j).al?.at!==x.data.al.at))na=x.data.al;D.M[x.id]=n}
-    D.ok=1;if(ch)S=load();if(S.who[u]&&ci37())ch=true;if(S.who[u]&&day38())ch=true;if(S.who[u]&&add1())ch=true;if(S.who[u]&&fix40())ch=true;if(S.who[u]&&all41())ch=true;if(S.who[u]&&day44())ch=true;if(S.who[u]&&day45())ch=true;if(S.who[u]&&day46())ch=true;if(S.who[u]&&day47())ch=true;if(S.who[u]&&day48())ch=true;if(S.who[u]&&day49())ch=true;if(S.who[u]&&day50())ch=true;if(S.who[u]&&day51())ch=true;if(S.who[u]&&day52())ch=true;if(S.who[u]&&day53())ch=true;
+    D.ok=1;if(ch)S=load();if(S.who[u]&&ci37())ch=true;if(S.who[u]&&day38())ch=true;if(S.who[u]&&add1())ch=true;if(S.who[u]&&fix40())ch=true;if(S.who[u]&&all41())ch=true;if(S.who[u]&&day44())ch=true;if(S.who[u]&&day45())ch=true;if(S.who[u]&&day46())ch=true;if(S.who[u]&&day47())ch=true;if(S.who[u]&&day48())ch=true;if(S.who[u]&&day49())ch=true;if(S.who[u]&&day50())ch=true;if(S.who[u]&&day51())ch=true;if(S.who[u]&&day52())ch=true;if(S.who[u]&&day53())ch=true;if(S.who[u]&&day54())ch=true;
     if(!S.who[u]){const w=P.find(p=>(D.me.name||'').includes(p[1]));if(w){S.who[u]=w[0];save();ch=true}}
     keep();
     const up=Object.entries(D.M).filter(x=>x[1].y);
@@ -1198,6 +1198,7 @@ KITTE 마루노우치|KITTE丸の内|킷테 마루노우치
 카페 유키노시타|古民家カフェ ユキノシタ|코민카 카페 유키노시타
 스타벅스 가마쿠라 오나리마치점|スターバックス コーヒー 鎌倉御成町店|스타박스 카마쿠라 오나리마치텐
 다나카 이용원|タナカ理容店|타나카 리요텐
+투데이스 스페셜 에비스 가든 플레이스|TODAY'S SPECIAL 恵比寿ガーデンプレイス|투데이즈 스페샤루 에비스
 긴자 이토야|銀座 伊東屋|
 긴자 식스|GINZA SIX|긴자 싯쿠스
 긴자 중앙거리|銀座 中央通り|긴자 주오도리
@@ -1485,7 +1486,7 @@ setInterval(()=>{if(!document.hidden){sweep();if(tab==='plan'&&T())wx(T())}},600
 const tk=x=>x.tt?.k===x.t?x.tt:{},a0=x=>x.a0&&x.a0[1]===x.at?x.a0[0]:'',pan=h=>{$('dlg').innerHTML=h;if(!$('dlg').open)$('dlg').showModal()},dayl=(t,d)=>t.plan.filter(x=>x.d===d&&x.at).sort((a,b)=>a.at<b.at?-1:a.at>b.at?1:(a.o||0)-(b.o||0)),nowm=()=>{const c=new Date();return c.getHours()*60+c.getMinutes()};
 const tell=(t,s)=>{if(ON)t.al={u:UID(),s,at:Date.now()}};
 /* 늦은 만큼 뒤 일정을 민다. 열차 시각을 아는 이동은 그 뒤 첫 열차에 맞추고, 비행기는 밀지 않는다 */
-const CLOS=[[/로스트\s*앤\s*파운드|LOST\s*AND\s*FOUND/i,[2],'19:00'],[/마루미츠|MARUMITSU/i,[3],'18:00'],[/후글렌|FUGLEN/i,[],'22:00'],[/덜튼|DULTON/i,[],'20:00'],[/갓파바시/i,[],'17:00'],[/아카렌가/i,[],'20:00'],[/쓰리\s*리틀\s*송|Three\s*little/i,[],'18:00'],[/하베스트\s*키친|HARVEST\s*KITCHEN/i,[6],'19:00'],[/하베스트\s*스토어|HARVEST\s*Store/i,[1,2],'18:00'],[/미피\s*오야츠도|みっふぃー/i,[],'18:00'],[/유키노시타|YUKINOSITA|ユキノシタ/i,[],'17:00'],[/가마쿠라\s*오나리마치|鎌倉御成町/i,[],'21:00']],clof=s=>CLOS.find(c=>c[0].test(s||''));
+const CLOS=[[/로스트\s*앤\s*파운드|LOST\s*AND\s*FOUND/i,[2],'19:00'],[/마루미츠|MARUMITSU/i,[3],'18:00'],[/후글렌|FUGLEN/i,[],'22:00'],[/덜튼|DULTON/i,[],'20:00'],[/갓파바시/i,[],'17:00'],[/아카렌가/i,[],'20:00'],[/쓰리\s*리틀\s*송|Three\s*little/i,[],'18:00'],[/하베스트\s*키친|HARVEST\s*KITCHEN/i,[6],'19:00'],[/하베스트\s*스토어|HARVEST\s*Store/i,[1,2],'18:00'],[/미피\s*오야츠도|みっふぃー/i,[],'18:00'],[/유키노시타|YUKINOSITA|ユキノシタ/i,[],'17:00'],[/가마쿠라\s*오나리마치|鎌倉御成町/i,[],'21:00'],[/투데이스\s*스페셜|TODAY'S\s*SPECIAL/i,[],'20:00']],clof=s=>CLOS.find(c=>c[0].test(s||''));
 function late1(l,i,D){
   const o=[];let d=D,pf=false,pv=-1;
   for(let j=i;j<l.length;j++){const x=l[j],a=mins(x.at),k=tk(x),w=[];let n=a+d,tr='',nd=d,ok='';
@@ -2373,6 +2374,18 @@ function day53(){
   t.days[d5].n='새벽 5시 기상·05:45 출발로 출근길 혼잡 없이 가마쿠라 07:00 도착! 스타벅스 오나리마치(07:00) → 하치만구(06:00) → 더 하베스트(09:00) → 미피(10:00) 오픈런 후 오후 에노시마 일몰·일루미네이션까지 여유롭게 도는 일정입니다.';
   tell(t,'5일차 가마쿠라 일정을 새벽 5시 기상·조기 출발 코스로 바꿨어요.');save();return true}
 if(!ON)setTimeout(()=>day53()&&draw(),13);
+function day54(){
+  const t=(S.trips||[]).find(t=>t.start==='2027-01-09');if(!t||Date.now()>=Date.parse('2027-01-10T00:00:00+09:00'))return false;
+  const d4=t.plan.find(x=>x.id==='n5-1')?.d??t.days.findIndex(d=>/자유가오카|에비스/.test(d.t||''));
+  if(d4<0||!t.days[d4]||t.days[d4].m54)return false;
+  t.days[d4].m54=1;
+  if(!t.plan.some(x=>x.d===d4&&(x.id==='s54-1'||/투데이스\s*스페셜|TODAY'S\s*SPECIAL/i.test(x.t||'')))){
+    t.plan.push({id:'s54-1',d:d4,at:'17:15',t:'투데이스 스페셜 에비스 가든 플레이스',m:'매일 10:00~20:00 (에비스 가든 플레이스 B1)\n그릇·화병·인테리어 소품·식료품·선물용 잡화 라이프스타일 셀렉트숍. 에비스역 동쪽 출구 스카이워크 도보 약 6분',q:"TODAY'S SPECIAL 恵比寿ガーデンプレイス",o:506.5,st:'恵比寿',tt:{k:'투데이스 스페셜 에비스 가든 플레이스',by:['20:00','문 닫는 시각']},wk:{k:'투데이스 스페셜 에비스 가든 플레이스',m:500},
+      gu:{k:'투데이스 스페셜 에비스 가든 플레이스',s:[['에비스역 동쪽 출구에서 무빙워크(에비스 스카이워크)를 타고 끝까지 가면 에비스 가든 플레이스예요.','恵比寿スカイウォーク','에비스 스카이워쿠','에비스 스카이워크'],['가든 플레이스 센터 플라자 지하 1층(B1)으로 내려가면 투데이스 스페셜 매장이에요.','TODAY\'S SPECIAL 恵比寿ガーデンプレイス','투데이즈 스페샤루 에비스','투데이스 스페셜 에비스']],h:['매일 10:00~20:00 영업(화요일 정상 영업)이에요.','통로가 넓고 그릇·화병·식료품·선물용 잡화가 잘 꾸며져 있어 가족이 함께 천천히 구경하기 좋아요.','구매 후 반품이 까다롭다는 후기가 있으니 신중히 고르세요.','구경 후 에비스 가든 플레이스 겨울 일루미네이션을 보고 에비스역에서 히비야선으로 숙소로 돌아가기 좋아요.'],p:[['선물용으로 포장해 주실 수 있나요?','プレゼント用に包んでいただけますか','푸레젠토요니 쓰쓴데 이타다케마스카']],u:[['전화 03-6721-6481','tel:03-6721-6481']],r:[['TODAY\'S SPECIAL 공식','https://www.todaysspecial.jp/'],['구글 지도 바로가기','https://maps.app.goo.gl/C3R1iBcNvULMzjke6']]}})}
+  const ret4=t.plan.find(x=>x.d===d4&&/숙소|돌아오기/.test(x.t)&&moving(x));
+  if(ret4&&(!ret4.at||mins(ret4.at)<1110))ret4.at='18:30';
+  tell(t,'4일차 에비스 일정에 투데이스 스페셜 에비스 가든 플레이스를 추가했어요.');save();return true}
+if(!ON)setTimeout(()=>day54()&&draw(),14);
 
 /* ---------- 면세 QR ----------
    국세청 안내: 면세 QR은 만든 뒤 24시간만 쓰고 캡처한 것은 쓸 수 없다. 그래서 사진을 담지 않고 진짜 QR을 여는 단추만 둔다 */
