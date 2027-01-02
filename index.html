@@ -699,7 +699,7 @@ const RT=(()=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(Date.now()-at>30000)shutW();beat()}});
   return {open,on:false}})();
 const why=()=>er==='none'?'이 계정은 가족 명단에 없어요. 다른 계정으로 로그인해 주세요.':er==='table'?'Supabase에 여행 표가 아직 없어요. 설정 글을 실행한 뒤 다시 열어 주세요.':er==='lost'?'로그인이 풀렸어요. 다시 로그인하면 이 기기에 적어 둔 것까지 올라가요.':er;
-const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-51</footer>';
+const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-52</footer>';
 const loginBox=()=>{const o=TODO.accts().filter(u=>!TODO.st(u).lost);return `<div class="no lg"><h2>가족 계정으로 로그인</h2><p>아빠, 엄마, 아들, 딸 누구나 자기 계정으로 로그인하면 쓴 돈을 적을 수 있어요. 다른 가족 앱에서 쓰던 이메일과 비밀번호예요.</p>${o.map(u=>`<button class="btn full" data-acc="${E(u)}">${E(TODO.name(u)||TODO.st(u).email)} 계정으로 열기</button>`).join('')}<form id="lf"><label>이메일<input id="lm" type="email" autocomplete="username" autocapitalize="none"></label><label>비밀번호<input id="lp" type="password" autocomplete="current-password"></label><p class="er" id="le" role="alert"></p><button class="btn full" id="lb">로그인</button></form></div>`};
 let S=load(),tab='plan',day=null,flt='',bk=false,pk='pack',tt=0,form=null;
 const T=()=>S.trips.find(t=>t.id===S.on)||S.trips[0],num=n=>Math.round(n).toLocaleString('ko-KR'),won=n=>num(n)+'원',inW=(x,t=T())=>x.c==='KRW'?x.a:x.a*(x.r||t.rate),unit=c=>CUR[c]?.[2]||'원';
@@ -2286,7 +2286,8 @@ if(!ON)setTimeout(()=>day45()&&draw(),5);
 function day46(){
   const t=(S.trips||[]).find(t=>t.start==='2027-01-09');if(!t||Date.now()>=Date.parse('2027-01-10T00:00:00+09:00'))return false;
   const d5=t.days.findIndex(d=>/요코하마/.test(d.t||''))>=0?t.days.findIndex(d=>/요코하마/.test(d.t||'')):4;
-  if(!t.days[d5]||t.days[d5].m46)return false;
+  /* 표시는 날과 함께 옮겨 다닌다. 날을 바꿔도 다시 돌지 않게 여행 전체에서 찾는다 */
+  if(!t.days[d5]||t.days.some(d=>d.m46)||(ON&&D.M[`${t.id}/plan/k5-0`]))return false;
   t.days[d5].m46=1;
   t.plan=t.plan.filter(x=>x.d!==d5);
   const K5=[
@@ -2317,8 +2318,8 @@ function day46(){
 if(!ON)setTimeout(()=>day46()&&draw(),6);
 function day47(){
   const t=(S.trips||[]).find(t=>t.start==='2027-01-09');if(!t||Date.now()>=Date.parse('2027-01-10T00:00:00+09:00'))return false;
-  const d6=t.days.findIndex(d=>/하코네/.test(d.t||''))>=0?t.days.findIndex(d=>/하코네/.test(d.t||'')):5;
-  if(!t.days[d6]||t.days[d6].m47)return false;
+  const d6=t.days.findIndex(d=>/하코네/.test(d.t||''));
+  if(!t.days[d6]||t.days.some(d=>d.m47))return false;
   t.days[d6].m47=1;
   t.plan=t.plan.filter(x=>x.d!==d6);
   t.days[d6].t='자유 일정';t.days[d6].n='';t.days[d6].meet='';t.days[d6].mq='';
