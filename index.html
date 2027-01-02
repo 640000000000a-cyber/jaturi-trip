@@ -469,7 +469,7 @@ async function go(){
     if($('dlg').open){late=true;return}
     let ch=!D.ok,nx2='',nw=null,nl=null,na=null,nc=null;for(const x of got){D.rev=Math.max(D.rev,+x.rev);const o=D.M[x.id],at=+x.updated_at||0;if(o?.b&&!o.x&&!x.deleted&&at!==o.at&&(o.y||Date.now()-o.u<4000)){const sj=canon(x.data);if(sj!==o.b&&sj!==o.j){const cl=[],j=canon(mrg(JSON.parse(o.b),JSON.parse(o.j),x.data,!!o.y&&o.at>=at,cl));if(cl.some(k=>k!=='stp'&&k!=='al')&&o.y)nx2=JSON.parse(j).t||JSON.parse(j).name||'여행 정보';
       D.M[x.id]=j===sj?{p:x.trip,k:x.kind,j,at}:{p:x.trip,k:x.kind,j,at:Math.max(Date.now(),at+1,o.at+1),y:1,b:sj};ch=true;continue}}if(o&&o.at>at)continue;const n={p:x.trip,k:x.kind,j:canon(x.data),at,...(x.deleted?{x:1}:{})};if(!o||o.j!==n.j||!o.x!==!n.x)ch=true;if(!o&&D.ok&&!x.deleted&&x.kind==='pay'&&x.trip===S.on&&x.data.e&&x.data.e!==S.who[u]&&Date.now()-at<12e4)nw=x.data;if(D.ok&&!x.deleted&&x.kind==='line'&&x.data.loc&&x.data.u!==u&&(!o||o.at<at)&&Date.now()-at<12e4)nl=x.data;if(D.ok&&!o&&!x.deleted&&x.kind==='line'&&x.trip===S.on&&x.data.p&&x.data.u!==u&&Date.now()-at<12e4)nc=x.data;if(D.ok&&!x.deleted&&x.kind==='trip'&&x.trip===S.on&&x.data.al&&x.data.al.u!==u&&Date.now()-x.data.al.at<12e4&&(!o||JSON.parse(o.j).al?.at!==x.data.al.at))na=x.data.al;D.M[x.id]=n}
-    D.ok=1;if(ch)S=load();if(S.who[u]&&ci37())ch=true;if(S.who[u]&&day38())ch=true;if(S.who[u]&&add1())ch=true;
+    D.ok=1;if(ch)S=load();if(S.who[u]&&ci37())ch=true;if(S.who[u]&&day38())ch=true;if(S.who[u]&&add1())ch=true;if(S.who[u]&&fix40())ch=true;
     if(!S.who[u]){const w=P.find(p=>(D.me.name||'').includes(p[1]));if(w){S.who[u]=w[0];save();ch=true}}
     keep();
     const up=Object.entries(D.M).filter(x=>x[1].y);
@@ -505,7 +505,7 @@ const RT=(()=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(Date.now()-at>30000)shutW();beat()}});
   return {open,on:false}})();
 const why=()=>er==='none'?'이 계정은 가족 명단에 없어요. 다른 계정으로 로그인해 주세요.':er==='table'?'Supabase에 여행 표가 아직 없어요. 설정 글을 실행한 뒤 다시 열어 주세요.':er==='lost'?'로그인이 풀렸어요. 다시 로그인하면 이 기기에 적어 둔 것까지 올라가요.':er;
-const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-16</footer>';
+const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-17</footer>';
 const loginBox=()=>{const o=TODO.accts().filter(u=>!TODO.st(u).lost);return `<div class="no lg"><h2>가족 계정으로 로그인</h2><p>아빠, 엄마, 아들, 딸 누구나 자기 계정으로 로그인하면 쓴 돈을 적을 수 있어요. 다른 가족 앱에서 쓰던 이메일과 비밀번호예요.</p>${o.map(u=>`<button class="btn full" data-acc="${E(u)}">${E(TODO.name(u)||TODO.st(u).email)} 계정으로 열기</button>`).join('')}<form id="lf"><label>이메일<input id="lm" type="email" autocomplete="username" autocapitalize="none"></label><label>비밀번호<input id="lp" type="password" autocomplete="current-password"></label><p class="er" id="le" role="alert"></p><button class="btn full" id="lb">로그인</button></form></div>`};
 let S=load(),tab='plan',day=null,flt='',bk=false,pk='pack',tt=0,form=null;
 const T=()=>S.trips.find(t=>t.id===S.on)||S.trips[0],num=n=>Math.round(n).toLocaleString('ko-KR'),won=n=>num(n)+'원',inW=(x,t=T())=>x.c==='KRW'?x.a:x.a*(x.r||t.rate),unit=c=>CUR[c]?.[2]||'원';
@@ -950,6 +950,9 @@ JR 야마노테선|JR 山手線|제이아루 야마노테센
 요코하마 아카렌가 창고|横浜赤レンガ倉庫|요코하마 아카렌가 소코
 아카렌가 창고|赤レンガ倉庫|아카렌가 소코
 조노하나 공원|象の鼻パーク|조노하나 파쿠
+요코하마 월드 포터스|横浜ワールドポーターズ|요코하마 와루도 포타즈
+월드 포터스|ワールドポーターズ|와루도 포타즈
+대관람차 코스모 클록 21|コスモクロック21|코스모쿠롯쿠 니주이치
 컵누들 박물관 요코하마|カップヌードルミュージアム 横浜|캇푸누도루 뮤지아무 요코하마
 컵누들 박물관|カップヌードルミュージアム|캇푸누도루 뮤지아무
 퀸즈 스퀘어|クイーンズスクエア|쿠인즈 스쿠에아
@@ -1891,7 +1894,7 @@ function alldoc(t){
   return `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${E(t.name)} 전체 정보</title><style>body{font:16px/1.6 -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;max-width:760px;margin:0 auto;padding:20px 16px 60px;color:#1c1c1e;background:#fff;word-break:keep-all;overflow-wrap:anywhere}h1{font-size:26px}h2{font-size:22px;margin:40px 0 8px;padding-top:12px;border-top:3px solid #1f7a4d}h3{font-size:19px;margin:28px 0 6px}h4{font-size:17px;margin:0 0 4px}h5{font-size:14px;margin:10px 0 2px;color:#1f7a4d}p{margin:4px 0}ul{margin:4px 0;padding-left:20px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid #d1d1d6;padding:6px;text-align:left;vertical-align:top}.p{border:1px solid #d1d1d6;border-radius:10px;padding:12px;margin:10px 0}.g{font-size:14px;color:#3a3a3c}.c{background:#fff6e0;border-radius:10px;padding:12px 16px}nav a{margin-right:12px}@media print{.p{break-inside:avoid}}</style></head><body>
 <h1>${E(t.name)} 전체 정보</h1><p>${md(new Date())} ${phm(new Date())}에 저장함. ${E($('v')?.ownerDocument.body.textContent.match(/화면 버전 [\d.-]+/)?.[0]||'')}</p><p>입국 QR과 승차권 주소, 위치와 발자취는 개인정보라서 있는지만 적었어요.</p>
 <div class="c"><h3 style="margin-top:0">자동 점검: ${C.length?`살펴볼 것 ${C.length}가지`:'걸린 것이 없어요'}</h3>${li(C.map(([d,s])=>`<b>${d<0?'쓴 돈':dd(d)}</b> ${E(s)}`))}<p>시각이 겹치는지, 쉬는 요일과 영업시간, 요일과 날짜 글, 이동 시간만 기계로 살펴본 거예요. 가게 정보가 지금도 맞는지는 알 수 없어요.</p></div>
-<h2>여행 정보</h2>${li([t.start?`${iso(dt(t,0))} ~ ${iso(dt(t,t.days.length-1))}, ${t.days.length}일`:'출발일 없음',t.cur==='KRW'?'원화만':`1${unit(t.cur)} = ${t.rate}원${t.rd?` (${t.rd})`:''}`,...(t.home?[`숙소 주소: ${b([].concat(Object.values(t.home)).filter(x=>typeof x==='string').join(', '))}`]:[]),`입국 QR: ${P.map(([k,s])=>`${s} ${(t.qr||[]).some(x=>x.k===k)?'있음':'없음'}`).join(', ')}`])}
+<h2>여행 정보</h2>${li([t.start?`${iso(dt(t,0))} ~ ${iso(dt(t,t.days.length-1))}, ${t.days.length}일`:'출발일 없음',t.cur==='KRW'?'원화만':`1${unit(t.cur)} = ${t.rate}원${t.rd?` (${t.rd})`:''}`,...(t.home?[`숙소 주소: ${b([t.home.n,t.home.a,t.home.tel].filter(Boolean).join(', '))}`]:[]),`입국 QR: ${P.map(([k,s])=>`${s} ${(t.qr||[]).some(x=>x.k===k)?'있음':'없음'}`).join(', ')}`])}
 <h2>예약</h2>${(t.book||[]).map(x=>`<div class="p"><h4>${E(x.t)}</h4><p>${b(x.m)}</p>${x.q?`<p>지도: ${E(x.q)}</p>`:''}</div>`).join('')||'<p>없음</p>'}
 <h2>일정</h2>${t.days.map((D,d)=>{const l=t.plan.filter(x=>x.d===d).sort((a,b)=>(a.at||'99')<(b.at||'99')?-1:1),y=t.cur==='JPY'?daysum(dayway(t,d)):null;return `<h3>${dd(d)} ${E(D.t||'')}</h3>${D.meet?`<p>흩어지면 만날 곳: ${E(D.meet)}</p>`:''}${y?`<p>교통비 한 사람 ${E(fyen(y))}</p>`:''}${D.n?li(D.n.split('\n').map(E)):''}${l.map(plan).join('')}`}).join('')}
 <h2>준비물</h2>${GR.map(g=>{const l=t.pack.filter(x=>x.g===g);return l.length?`<h3>${E(g)}</h3>${tb(['끝냄','할 것','맡은 사람'],l.map(x=>[full(x)?'예':'아니요',`${E(x.t)}${x.m?`<br><small>${b(x.m)}</small>`:''}`,E(nm(x.w))]))}`:''}).join('')}
@@ -1903,6 +1906,37 @@ ${tips.length?`<h2>돈 쓸 때 알아 둘 것</h2>${tips.map(x=>`<h3>${E(x[0])}<
 ${(t.src||[]).length?`<h2>확인한 곳</h2>${li(t.src.map(x=>a(x[1],x[0])))}`:''}
 </body></html>`}
 document.addEventListener('click',e=>{if(!e.target.closest?.('[data-z=bkh]'))return;const t=T();if(t)sendf(`${t.name.replace(/[\\/:*?"<>|]/g,'')}_전체정보_${iso(new Date())}.html`,alldoc(t),'text/html')});
+/* ---------- 점검해서 고친 것 (진형 승인, 2027-01-02) ----------
+   컵누들 박물관은 1월 12~15일 점검 휴관이라 월드 포터스와 대관람차로 바꾼다. 표시는 s40-1. 가족이 고친 값은 그대로 둔다 */
+const SRC40=[['컵누들 박물관 요코하마 휴관 공지, 1월 12~15일','https://www.cupnoodles-museum.jp/ja/yokohama/news/18717/'],['요코하마 코스모월드 1월 영업 달력','https://cosmoworld.jp/calendar/'],['요코하마 대관람차 요금','https://cosmoworld.jp/cosmoclock21/'],['요코하마 관광 공식, 월드 포터스','https://www.welcome.city.yokohama.jp/spot/details.php?bbid=200'],['JR 동일본, 도쿄역 1월 평일 시각표','https://timetables.jreast.co.jp/2701/timetable/tt1039/1039100.html'],['후지큐 트래블, 신주쿠~가와구치코 버스 시각표와 요금','https://www.fujikyu-travel.co.jp/free5/timetablehighway_shinjuku2.html'],['하이웨이버스, 승차권과 취소 수수료','https://highway-buses.jp/kor/boarding/'],['하코네 프리패스','https://www.hakonenavi.jp/travel/ko/freepass/'],['하코네 로프웨이 점검으로 멈추는 구간','https://www.hakonenavi.jp/_wp/wp-content/uploads/2025/10/4531bb77512201beed24664cf5b3381e.pdf'],['하코네 유료 온천','https://www.hakone.or.jp/674'],['로스트 앤 파운드 도쿄 스토어','https://lost-found-store.jp/pages/tokyo-store'],['마루미츠 포터리','https://www.marumitsu.jp/m_a_d/dishes/'],['후글렌 도쿄','https://fuglencoffee.jp/en/pages/fuglen-tokyo']];
+function fix40(){
+  const t=(S.trips||[]).find(t=>t.start==='2027-01-09');
+  if(!t||Date.now()>=Date.parse('2027-01-10T00:00:00+09:00')||t.plan.some(x=>x.id==='s40-1')||(ON?D.M[`${t.id}/plan/s40-1`]:localStorage['jaturi-trip-s40']))return false;
+  const g=i=>t.plan.find(x=>x.id===i),d=t.days.findIndex(x=>x.t.includes('요코하마'));if(d<0)return false;
+  const R=(o,l)=>{let s=JSON.stringify(o);for(const [a,b] of l)s=s.split(a).join(b);return JSON.parse(s)},
+    both=(x,l)=>{if(!x)return;x.m=R(x.m||'',l);if(x.gu)x.gu=R(x.gu,l)};
+  const m=g('y1-4'),n='요코하마 월드 포터스';
+  if(m&&m.t.includes('컵누들'))Object.assign(m,{t:n,m:'10:30~21:00, 쉬는 날 없음. 잡화, 옷, 과자 가게가 모인 쇼핑몰\n아카렌가 창고에서 걸어서 약 7분',q:'横浜ワールドポーターズ',gd:['横浜赤レンガ倉庫','横浜ワールドポーターズ','walking'],tt:{k:n,by:['21:00','문 닫는 시각']},wk:{k:n,m:700},
+    gu:{k:n,s:[['아카렌가 창고에서 구글 길찾기를 켜고 대관람차 쪽으로 걸어요. 약 7분으로 어림했어요.','横浜ワールドポーターズ','요코하마 와루도 포타즈','요코하마 월드 포터스'],['입구의 층 안내판에서 가고 싶은 가게를 골라요.','フロアガイド','후로아 가이도','층 안내']],g:['입장료가 없어요.'],h:['쇼핑 층은 10:30~21:00, 식당은 11:00~23:00이고 가게마다 달라요.','16:35쯤 나오면 해 질 무렵에 대관람차를 탈 수 있어요.','컵누들 박물관은 1월 12일부터 15일까지 점검으로 쉬어서 이곳으로 바꿨어요.'],p:[['면세 되나요?','免税できますか','멘제이 데키마스카']],r:[['요코하마 관광 공식, 월드 포터스','https://www.welcome.city.yokohama.jp/spot/details.php?bbid=200'],['컵누들 박물관 휴관 공지','https://www.cupnoodles-museum.jp/ja/yokohama/news/18717/']]}});
+  const w='대관람차 코스모 클록 21';
+  t.plan.push({id:'s40-1',d,at:'16:40',t:w,m:'한 사람 1,000엔, 한 바퀴 약 15분. 해가 16:50 무렵 져서 노을과 야경을 함께 볼 수 있음\n바람이 세면 멈출 수 있음',q:'コスモクロック21 横浜',o:114.5,st:'みなとみらい',gd:['横浜ワールドポーターズ','コスモクロック21 横浜','walking'],tt:{k:w,by:['19:45','표 마감']},wk:{k:w,m:300,r:'관람차 안에서 15분 앉아 쉬어요.'},
+    gu:{k:w,s:[['월드 포터스에서 보이는 대관람차 쪽으로 걸어요. 약 5분으로 어림했어요.','よこはまコスモワールド','요코하마 코스모와루도','요코하마 코스모월드'],['유원지는 그냥 들어가요. 대관람차 표만 사요.','大観覧車 コスモクロック21','다이칸란샤 코스모쿠롯쿠 니주이치','대관람차 코스모 클록 21']],g:['한 사람 1,000엔이에요. 바닥이 보이는 칸도 값이 같아요.'],h:['1월 13일 수요일은 11:00~20:00이고, 표는 닫기 15분 전까지 받아요.','줄이 길거나 바람으로 멈추면 건너뛰고 퀸즈 스퀘어로 가요.'],p:[['네 명이에요','4人です','요닌데스'],['바닥이 보이는 칸을 타고 싶어요','シースルーゴンドラに乗りたいです','시스루 곤도라니 노리타이데스']],u:['무엇으로 돈을 낼 수 있는지는 확인하지 못했어요. 현금 4,000엔을 챙기세요.'],r:[['코스모월드 공식, 1월 영업 달력','https://cosmoworld.jp/calendar/'],['코스모월드 공식, 대관람차','https://cosmoworld.jp/cosmoclock21/']]}});
+  both(g('y1-5'),[['박물관에서 걸어서 약 8분','대관람차에서 걸어서 약 7분'],['컵누들 박물관에서 미나토미라이역 쪽으로 걸어요. 약 8분이에요.','대관람차에서 미나토미라이역 쪽으로 걸어요. 약 7분으로 어림했어요.'],['불 켜진 대관람차가 보여요. 밖에서 구경만 해도 예뻐요.','방금 탄 대관람차에 불이 켜진 모습이 보여요.'],['가나가와 관광, 컵누들 박물관','가나가와 관광, 미나토미라이']]);
+  const y=g('y1-5');if(y?.gd)y.gd=R(y.gd,[['カップヌードルミュージアム 横浜','コスモクロック21 横浜']]);
+  const fee=[['인터넷으로 하고 수수료가 들어요.','인터넷으로 하고, 수수료는 편도 100엔, 왕복 200엔이에요.']];both(g('n3-1'),fee);both(g('n3-9'),fee);
+  both(g('h1-9'),[['쾌속급행 신주쿠행. 20:47 도착','쾌속급행 신주쿠행. 바로 갈아타면 20:47 도착, 놓치면 20분쯤 늦음'],['20:47에 신주쿠에 닿아요.','20:47에 신주쿠에 닿아요. 갈아타는 시간이 1분뿐이라, 놓치면 다음 쾌속급행을 타고 21:05 무렵 닿는다고 생각하세요. 휴일 시각표로 어림했어요.']]);
+  for(const D of t.days)if(D.n)D.n=R(D.n,[['컵누들 박물관은 마지막 입장이 17:00입니다. 늦어지면 야마시타 공원을 짧게 보고 먼저 가세요.\\n딸은 학생증을 가져가세요. 컵누들 박물관은 고등학생 이하 무료입니다.','컵누들 박물관은 1월 12일부터 15일까지 점검으로 쉬어 뺐습니다.\\n대관람차는 20:00에 닫습니다. 해 질 무렵에 맞추려면 월드 포터스에서 16:35쯤 나오세요.'],['12일, 13일, 14일 가운데 하루로 통째로 바뀝니다.','12일, 13일, 14일 가운데 하루를 고르면 후지산이 그날로 가고, 그날 일정은 11일로 옵니다.'],['오는 편 16:00까지이고 수수료가 듭니다.','오는 편 16:00까지이고 수수료는 편도 100엔, 왕복 200엔입니다.'],['이날을 13일이나 14일로 옮기면 고소안이 쉴 수 있습니다.','후지산 날과 바꾸면 이 일정은 11일 공휴일로 갑니다. 고소안이 그날 여는지 먼저 확인하세요.']]);
+  if(t.info)t.info=R(t.info,[['후지산 날은 12일, 13일, 14일 가운데 하루와 바꾸세요.','후지산 날은 12일, 13일, 14일 가운데 하루와 바꿀 수 있고, 그날 일정은 11일로 가요.']]);
+  if(t.bud?.교통===470400)t.bud.교통=660000;if(t.bud?.입장료===500000)t.bud.입장료=150000;
+  if(!t.pay.some(x=>x.k==='항공'))t.pay.push({id:'air0109',o:2,a:1677200,c:'KRW',t:'제주항공 왕복, 네 사람',k:'항공',w:'',d:-1});
+  const k=t.pack.find(x=>x.id==='k1');if(k&&k.t==='항공권 결제와 예약자 이름 확인'){k.t='항공권 예약자 이름 확인';k.m='결제는 마침. '+k.m}
+  for(const b of t.book||[])b.m=R(b.m||'',[['파일에는 항공권 예약 완료, 제주항공 스탠다드 4명으로 표시되어 있습니다. 실제 결제 완료 여부와 예약자 영문 이름이 여권과 같은지 확인하세요.','제주항공 스탠다드 4명, 결제를 마쳤습니다. 예약자 영문 이름이 여권과 같은지 확인하세요.']]);
+  if(t.tips)t.tips=t.tips.filter(x=>x[0]!=='입장료를 올린 까닭'&&x[0]!=='교통비와 식비');
+  if(t.src){const no=/sunshinecity|teamlab|skytree\.jp\/ticket|enoden|divercity|cupnoodles|yokohama-air-cabin|cosmoworld|kotoku-in|hasedera|enoshima|shuyuomuni|keishicho/;t.src=[...SRC40,...t.src.filter(x=>!no.test(x[1])&&!SRC40.some(y=>y[1]===x[1]))]}
+  tell(t,'컵누들 박물관이 쉬는 날이라 13일 일정이 대관람차로 바뀌었어요.');
+  if(!ON)localStorage['jaturi-trip-s40']=1;save();return true}
+if(!ON)setTimeout(()=>fix40()&&draw(),2);
+
 /* ---------- 근처 추천 식당 ---------- 일정 줄의 fd = [[일본어, 읽는 법, 평점, 리뷰 수, 가격, 음식, 시간]] */
 const fdl=x=>`<ul class="fd">${x.fd.map(f=>`<li><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f[0])}" target="_blank" rel="noopener"><div><b>${E(f[1])} <span class="ja" lang="ja">${E(f[0])}</span></b><small>${E([f[5],f[4],f[6]].filter(Boolean).join(', '))}</small></div><em><b>${f[2].toFixed(1)}</b><small>리뷰 ${num(f[3])}</small></em></a></li>`).join('')}</ul><p class="note">2027년 1월 1일에 본 구글 지도 평점이에요. 누르면 지금 평점과 여는 시간이 나와요.${x.fd.some(f=>!f[6])?' 시간이 안 적힌 곳은 확인하지 못한 곳이에요.':''}</p>`;
 O.eat=a=>{const x=T().plan.find(x=>x.id===a);if(x?.fd?.length)pan(`<form method="dialog" class="ad"><div class="row"><h2 id="dh">근처 추천 식당</h2><button type="button" class="lk" data-x>닫기</button></div><p class="gm">${J(x.t)}</p>${fdl(x)}</form>`)};
