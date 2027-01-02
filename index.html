@@ -297,6 +297,7 @@ nav button{letter-spacing:-.05em;min-width:0}
 /* 면세 한도, QR 접기 */
 .dfl{display:block;width:100%;margin:14px 0 4px;padding:12px 0 0;border-top:.5px solid var(--line);color:var(--ink)}.dfl small{font-size:12px;color:var(--mute);line-height:1.3}.dfh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.dfh b{font-size:15px;font-weight:600}.dfg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}.dfg>span{display:block;min-width:0;text-align:center}.dfg b{display:block;font-size:16px;line-height:1.3;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.dfg>span>small{display:block;white-space:nowrap;letter-spacing:-.04em}.dff{display:flex;align-items:center;justify-content:center;gap:3px}.dff svg{width:24px;height:24px;flex:none}.dfg i{display:block;height:5px;border-radius:3px;background:var(--fill);overflow:hidden;margin-top:5px}.dfg i i{margin:0;background:var(--tint)}.dfg .lo i i{background:#e39a2d}.dfg .ov i i{background:var(--red)}.dfg .ov b,.dfg .ov>small{color:var(--red)}.dfn{display:block;margin-top:8px}.dft li{display:block}.qrc>summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin:-8px 0;font-size:18px;font-weight:600;cursor:pointer;list-style:none}.qrc>summary::-webkit-details-marker{display:none}.qrc>summary::after{content:"펼치기";width:auto;height:auto;margin:0;border:0;transform:none!important;opacity:1;font-size:14px;font-weight:500;color:var(--link)}.qrc[open]>summary::after{content:"접기"}.qrc[open]>summary{margin-bottom:4px}
 .whf .op{gap:0}.whf .op span{width:40px;padding-inline:0}.cwf .op:not(.whf .op) span{padding-inline:12px}@media(max-width:375px){.cwf{gap:4px}.whf .op span{width:36px}.whf svg{width:26px;height:26px}.cwf .op:not(.whf .op) span{padding-inline:9px}}
+.tfs{margin:0;font-weight:600}.tfl{list-style:none;margin:6px 0 0;padding:0}.tfl li{display:flex;align-items:center;gap:6px;min-height:52px;border:0;padding:0;background:none}.tfl .ck{margin-left:-6px}.tfl .tx{flex:1;min-width:0}
 </style>
 <script>
 /* 디자인: 이 휴대폰에만 적어 두고, 첫 화면이 그려지기 전에 입힌다 */
@@ -507,7 +508,7 @@ const RT=(()=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(Date.now()-at>30000)shutW();beat()}});
   return {open,on:false}})();
 const why=()=>er==='none'?'이 계정은 가족 명단에 없어요. 다른 계정으로 로그인해 주세요.':er==='table'?'Supabase에 여행 표가 아직 없어요. 설정 글을 실행한 뒤 다시 열어 주세요.':er==='lost'?'로그인이 풀렸어요. 다시 로그인하면 이 기기에 적어 둔 것까지 올라가요.':er;
-const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-21</footer>';
+const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-22</footer>';
 const loginBox=()=>{const o=TODO.accts().filter(u=>!TODO.st(u).lost);return `<div class="no lg"><h2>가족 계정으로 로그인</h2><p>아빠, 엄마, 아들, 딸 누구나 자기 계정으로 로그인하면 쓴 돈을 적을 수 있어요. 다른 가족 앱에서 쓰던 이메일과 비밀번호예요.</p>${o.map(u=>`<button class="btn full" data-acc="${E(u)}">${E(TODO.name(u)||TODO.st(u).email)} 계정으로 열기</button>`).join('')}<form id="lf"><label>이메일<input id="lm" type="email" autocomplete="username" autocapitalize="none"></label><label>비밀번호<input id="lp" type="password" autocomplete="current-password"></label><p class="er" id="le" role="alert"></p><button class="btn full" id="lb">로그인</button></form></div>`};
 let S=load(),tab='plan',day=null,flt='',bk=false,pk='pack',tt=0,form=null;
 const T=()=>S.trips.find(t=>t.id===S.on)||S.trips[0],num=n=>Math.round(n).toLocaleString('ko-KR'),won=n=>num(n)+'원',inW=(x,t=T())=>x.c==='KRW'?x.a:x.a*(x.r||t.rate),unit=c=>CUR[c]?.[2]||'원';
@@ -624,7 +625,7 @@ function pay(t){
   const big=by.filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),leg=big.length>4?[...big.slice(0,3),['그 외',big.slice(3).reduce((s,x)=>s+x[1],0)]]:big,col=c=>c==='그 외'?'#aeaeb2':cc(c)[0];
   const G=A.filter(x=>pd===null||x.d===pd),ds=[...new Set(G.map(x=>x.d))].sort((a,b)=>b-a),date=d=>d<0?'출발 전':t.start?`${dt(t,d).getMonth()+1}월 ${dt(t,d).getDate()}일 ${WD[dt(t,d).getDay()]}요일, ${d+1}일차`:`${d+1}일차`;
   const air=!t.pay.some(x=>x.k==='항공')&&t.bud.항공&&(!pc||pc==='항공')&&(pd===null||pd<0);
-  return `${qcard(t)}<div class="pc"><div class="ptb">${['',...CAT].map(c=>`<button data-pc="${c}" data-k="pc${c}" aria-pressed="${pc===c}">${c||'전체'}</button>`).join('')}</div><div class="ph"><div><strong>${won(u)}</strong><p>${pc?`전체 쓴 돈의 ${pct}%`:`모두 ${A.length}건`}</p></div><button class="pq" data-o="settle" data-k="st">정산</button></div>
+  return `${qcard(t)}${tfcard(t)}<div class="pc"><div class="ptb">${['',...CAT].map(c=>`<button data-pc="${c}" data-k="pc${c}" aria-pressed="${pc===c}">${c||'전체'}</button>`).join('')}</div><div class="ph"><div><strong>${won(u)}</strong><p>${pc?`전체 쓴 돈의 ${pct}%`:`모두 ${A.length}건`}</p></div><button class="pq" data-o="settle" data-k="st">정산</button></div>
   ${pc?`<div class="bar"><i style="width:${pct}%;background:${cc(pc)[0]}"></i></div>`:`<div class="sb">${leg.map(([c,n])=>`<i style="flex:${n} 0 10px;background:${col(c)}"></i>`).join('')||'<i style="flex:1;background:var(--fill)"></i>'}</div>${leg.length?`<ul class="lg2">${leg.map(([c,n])=>`<li><i style="background:${col(c)}"></i>${c} ${Math.round(n/u*100)}%</li>`).join('')}</ul>`:''}`}
   ${dfc(t)}<div class="ds">${[-1,...t.days.keys()].map(d=>{const n=sum(A.filter(x=>x.d===d)),D=d>=0&&t.start?dt(t,d):null;return `<button data-pd="${d}" data-k="pd${d}" class="${n?'':'z'}" aria-pressed="${pd===d}" aria-label="${date(d)}, ${n?won(n)+' 씀':'쓴 돈 없음'}"><small>${d<0?'출발':D?WD[D.getDay()]:'일차'}</small><span>${d<0?'전':D?D.getDate():d+1}</span><em>${n?'-'+sm(n):''}</em></button>`}).join('')}</div></div>
   <button class="btn full" data-o="pay" data-k="np">쓴 돈 적기</button>
@@ -1772,7 +1773,7 @@ async function qread(f){
   const X=found.map(p=>p[0]),Y=found.map(p=>p[1]),a=Math.min(...X),b=Math.min(...Y),w=Math.max(Math.max(...X)-a,Math.max(...Y)-b),m=w*.07,[c,g]=cv(900,900);g.drawImage(im,a-m,b-m,w+2*m,w+2*m,0,0,900,900);return {img:c.toDataURL('image/jpeg',.92)}}
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-qw],[data-qb],[data-qx]');if(!b)return;const d=b.dataset;
   if('qw' in d){qw=d.qw;qm='';if($('dlg').open)qbig();draw()}else if('qb' in d)qbig();
-  else{const t=T();shut();cut(()=>{t.qr=[]},'입국 QR을 지웠어요.')}});
+  else{const t=T();shut();cut(()=>{t.qr=(t.qr||[]).filter(x=>x.qr.tf)},'입국 QR을 지웠어요.')}});
 /* 사진을 고르는 동안 가족의 새 내용이 와서 화면을 다시 그리면 화면 안의 입력 칸은 사라지고 고른 사진도 놓친다.
    그래서 입력 칸은 다시 그리지 않는 body에 두고, 누구 것인지는 누를 때 정해 둔다 */
 document.addEventListener('click',e=>{if(!e.target.closest?.('[data-qp]'))return;const K=qk(),t0=T().id,u0=ON?UID():'';$('qfi')?.remove();
@@ -1820,7 +1821,7 @@ O.dfl=()=>{const t=T(),L=dfx(t);pan(`<form method="dialog" class="gd"><div class
 O.usd=()=>{const t=T();sheet('달러 환율 고치기',[['u','1달러는 몇 원인가요','num',dfr(t),'예: 1338.48']],v=>{const n=N(v.u);if(!n||n<500||n>5000)return '500에서 5000 사이 숫자로 적어 주세요.';t.usd=n})};
 /* 입국 QR 접기: 휴대폰마다 기억한다. 고르지 않았으면 첫날까지는 펼치고 그 뒤에는 접는다 */
 const QF='jaturi-trip-qrf',qfold=past=>{let v=null;try{v=localStorage.getItem(QF)}catch(e){}return v===null?past:v==='1'};
-document.addEventListener('click',e=>{const s=e.target.closest?.('.qrc>summary');if(!s)return;e.preventDefault();try{localStorage.setItem(QF,s.parentNode.open?'1':'0')}catch(x){}s.parentNode.open=!s.parentNode.open});
+document.addEventListener('click',e=>{const s=e.target.closest?.('.qrc>summary');if(!s)return;e.preventDefault();try{localStorage.setItem(s.parentNode.classList.contains('tfc')?TFF:QF,s.parentNode.open?'1':'0')}catch(x){}s.parentNode.open=!s.parentNode.open});
 /* ---------- 시부야 날과 요코하마 날 바꾸기, 꼭 가는 들를 가게 세 곳 ----------
    진형이 2027-01-02에 정함. 마루미츠는 수요일, 로스트 앤 파운드는 화요일에 쉬어서 시부야 날을 10일 일요일로 옮긴다.
    넣은 줄의 번호(s38-)가 표시라서 여러 휴대폰이 열어도 한 번만 바뀌고, 나중에 지워도 다시 넣지 않는다. 가족이 고친 시각은 그대로 둔다 */
@@ -1902,7 +1903,7 @@ function alldoc(t){
   return `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${E(t.name)} 전체 정보</title><style>body{font:16px/1.6 -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;max-width:760px;margin:0 auto;padding:20px 16px 60px;color:#1c1c1e;background:#fff;word-break:keep-all;overflow-wrap:anywhere}h1{font-size:26px}h2{font-size:22px;margin:40px 0 8px;padding-top:12px;border-top:3px solid #1f7a4d}h3{font-size:19px;margin:28px 0 6px}h4{font-size:17px;margin:0 0 4px}h5{font-size:14px;margin:10px 0 2px;color:#1f7a4d}p{margin:4px 0}ul{margin:4px 0;padding-left:20px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid #d1d1d6;padding:6px;text-align:left;vertical-align:top}.p{border:1px solid #d1d1d6;border-radius:10px;padding:12px;margin:10px 0}.g{font-size:14px;color:#3a3a3c}.c{background:#fff6e0;border-radius:10px;padding:12px 16px}nav a{margin-right:12px}@media print{.p{break-inside:avoid}}</style></head><body>
 <h1>${E(t.name)} 전체 정보</h1><p>${md(new Date())} ${phm(new Date())}에 저장함. ${E($('v')?.ownerDocument.body.textContent.match(/화면 버전 [\d.-]+/)?.[0]||'')}</p><p>입국 QR과 승차권 주소, 위치와 발자취는 개인정보라서 있는지만 적었어요.</p>
 <div class="c"><h3 style="margin-top:0">자동 점검: ${C.length?`살펴볼 것 ${C.length}가지`:'걸린 것이 없어요'}</h3>${li(C.map(([d,s])=>`<b>${d<0?'쓴 돈':dd(d)}</b> ${E(s)}`))}<p>시각이 겹치는지, 쉬는 요일과 영업시간, 요일과 날짜 글, 이동 시간만 기계로 살펴본 거예요. 가게 정보가 지금도 맞는지는 알 수 없어요.</p></div>
-<h2>여행 정보</h2>${li([t.start?`${iso(dt(t,0))} ~ ${iso(dt(t,t.days.length-1))}, ${t.days.length}일`:'출발일 없음',t.cur==='KRW'?'원화만':`1${unit(t.cur)} = ${t.rate}원${t.rd?` (${t.rd})`:''}`,...(t.home?[`숙소 주소: ${b([t.home.n,t.home.a,t.home.tel].filter(Boolean).join(', '))}`]:[]),`입국 QR: ${P.map(([k,s])=>`${s} ${(t.qr||[]).some(x=>x.k===k)?'있음':'없음'}`).join(', ')}`])}
+<h2>여행 정보</h2>${li([t.start?`${iso(dt(t,0))} ~ ${iso(dt(t,t.days.length-1))}, ${t.days.length}일`:'출발일 없음',t.cur==='KRW'?'원화만':`1${unit(t.cur)} = ${t.rate}원${t.rd?` (${t.rd})`:''}`,...(t.home?[`숙소 주소: ${b([t.home.n,t.home.a,t.home.tel].filter(Boolean).join(', '))}`]:[]),`입국 QR: ${P.map(([k,s])=>`${s} ${(t.qr||[]).some(x=>x.k===k)?'있음':'없음'}`).join(', ')}`,`면세 QR 준비: ${P.map(([k,s])=>`${s} ${[t.pack.find(x=>x.id==='x35-1')?.ok[k]&&'여권 등록함',tfr(t,k)&&'스티커 등록함'].filter(Boolean).join('·')||'아직'}`).join(', ')}`])}
 <h2>예약</h2>${(t.book||[]).map(x=>`<div class="p"><h4>${E(x.t)}</h4><p>${b(x.m)}</p>${x.q?`<p>지도: ${E(x.q)}</p>`:''}</div>`).join('')||'<p>없음</p>'}
 <h2>일정</h2>${t.days.map((D,d)=>{const l=t.plan.filter(x=>x.d===d).sort((a,b)=>(a.at||'99')<(b.at||'99')?-1:1),y=t.cur==='JPY'?daysum(dayway(t,d)):null;return `<h3>${dd(d)} ${E(D.t||'')}</h3>${D.meet?`<p>흩어지면 만날 곳: ${E(D.meet)}</p>`:''}${y?`<p>교통비 한 사람 ${E(fyen(y))}</p>`:''}${D.n?li(D.n.split('\n').map(E)):''}${l.map(plan).join('')}`}).join('')}
 <h2>준비물</h2>${GR.map(g=>{const l=t.pack.filter(x=>x.g===g);return l.length?`<h3>${E(g)}</h3>${tb(['끝냄','할 것','맡은 사람'],l.map(x=>[full(x)?'예':'아니요',`${E(x.t)}${x.m?`<br><small>${b(x.m)}</small>`:''}`,E(nm(x.w))]))}`:''}).join('')}
@@ -1970,6 +1971,20 @@ function day44(){
   D.t='오모테산도, 하라주쿠, 시부야 쇼핑';D.n=(D.n||'')+'\n그릇 가게가 오후라 산 그릇을 들고 시부야를 걷게 됩니다. 무거우면 시부야역 보관함에 맡기세요.';
   tell(t,'1월 10일에서 메이지 신궁을 빼고 오모테산도, 시부야 순서로 바꿨어요.');save();return true}
 if(!ON)setTimeout(()=>day44()&&draw(),4);
+
+/* ---------- 면세 QR ----------
+   국세청 안내: 면세 QR은 만든 뒤 24시간만 쓰고, 화면의 움직이는 시계와 얼굴 사진까지 보므로 캡처한 것은 쓸 수 없다.
+   그래서 사진을 담지 않고, 식구마다 준비가 됐는지와 진짜 QR을 여는 단추만 둔다. 입국 스티커 등록은 book 줄 tfq-누구에 적는다 */
+const TFF='jaturi-trip-tff',tfo=()=>{try{return localStorage.getItem(TFF)!=='1'}catch(e){return true}},tfr=(t,k)=>(t.qr||[]).some(x=>x.k==='tf-'+k&&x.qr.tf);
+function tfcard(t){
+  if(t.cur!=='JPY')return '';const k=qk(),N=nm(k),a=t.pack.find(x=>x.id==='x35-1'),A=!!a?.ok[k],B=tfr(t,k),
+    row=(on,at,s,m)=>`<li class="${on?'dn':''}"><button type="button" class="ck" role="checkbox" aria-checked="${on}" aria-label="${N}, ${s}" ${at}><span>${ic('ok')}</span></button><span class="tx"><span>${s}</span><small>${m}</small></span></li>`;
+  return `<details class="pc qrc tfc" ${tfo()?'open':''}><summary data-k="tff">면세 QR</summary>${qseg(t,P.map(p=>p[0]))}
+  <p class="tfs">${A&&B?`${N} 준비 끝. 가게에서 아래 단추로 여세요.`:`${N}, 아직 ${[!A&&'여권 등록',!B&&'스티커 등록'].filter(Boolean).join('과 ')}이 남았어요.`}</p>
+  <ul class="tfl">${a?row(A,`data-ok="x35-1|${k}" data-k="tfa"`,'여권을 카메라로 찍어 등록','출발 전에 해 두기'):''}${row(B,`data-tf="${k}" data-k="tfb"`,'입국 스티커의 QR 찍어 등록','일본에 내려 여권에 스티커를 받은 뒤')}</ul>
+  <a class="btn full vjw" href="https://www.vjw.digital.go.jp/main/#/vjwplo001" target="_blank" rel="noopener">${N} 면세 QR 열기</a>
+  <p class="note">누르면 이 휴대폰의 Visit Japan Web이 열려요. 면세 QR은 24시간이 지나면 거기서 새로 고쳐야 하고, 캡처한 사진은 가게에서 쓸 수 없어요. 안 열리면 여권 원본을 보여 주세요.</p></details>`}
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-tf]');if(!b)return;const t=T(),k=b.dataset.tf,i='tfq-'+k,on=tfr(t,k);t.qr=(t.qr||[]).filter(x=>x.id!==i);if(!on)t.qr.push({id:i,t:'면세 QR',k:'tf-'+k,qr:{tf:1}});put('')});
 
 /* ---------- 근처 추천 식당 ---------- 일정 줄의 fd = [[일본어, 읽는 법, 평점, 리뷰 수, 가격, 음식, 시간]] */
 const fdl=x=>`<ul class="fd">${x.fd.map(f=>`<li><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f[0])}" target="_blank" rel="noopener"><div><b>${E(f[1])} <span class="ja" lang="ja">${E(f[0])}</span></b><small>${E([f[5],f[4],f[6]].filter(Boolean).join(', '))}</small></div><em><b>${f[2].toFixed(1)}</b><small>리뷰 ${num(f[3])}</small></em></a></li>`).join('')}</ul><p class="note">2027년 1월 1일에 본 구글 지도 평점이에요. 누르면 지금 평점과 여는 시간이 나와요.${x.fd.some(f=>!f[6])?' 시간이 안 적힌 곳은 확인하지 못한 곳이에요.':''}</p>`;
