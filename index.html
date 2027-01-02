@@ -539,7 +539,7 @@ async function go(){
     if($('dlg').open){late=true;return}
     let ch=!D.ok,nx2='',nw=null,nl=null,na=null,nc=null;for(const x of got){D.rev=Math.max(D.rev,+x.rev);const o=D.M[x.id],at=+x.updated_at||0;if(o?.b&&!o.x&&!x.deleted&&at!==o.at&&(o.y||Date.now()-o.u<4000)){const sj=canon(x.data);if(sj!==o.b&&sj!==o.j){const cl=[],j=canon(mrg(JSON.parse(o.b),JSON.parse(o.j),x.data,!!o.y&&o.at>=at,cl));if(cl.some(k=>k!=='stp'&&k!=='al')&&o.y)nx2=JSON.parse(j).t||JSON.parse(j).name||'여행 정보';
       D.M[x.id]=j===sj?{p:x.trip,k:x.kind,j,at}:{p:x.trip,k:x.kind,j,at:Math.max(Date.now(),at+1,o.at+1),y:1,b:sj};ch=true;continue}}if(o&&o.at>at)continue;const n={p:x.trip,k:x.kind,j:canon(x.data),at,...(x.deleted?{x:1}:{})};if(!o||o.j!==n.j||!o.x!==!n.x)ch=true;if(!o&&D.ok&&!x.deleted&&x.kind==='pay'&&x.trip===S.on&&x.data.e&&x.data.e!==S.who[u]&&Date.now()-at<12e4)nw=x.data;if(D.ok&&!x.deleted&&x.kind==='line'&&x.data.loc&&x.data.u!==u&&(!o||o.at<at)&&Date.now()-at<12e4)nl=x.data;if(D.ok&&!o&&!x.deleted&&x.kind==='line'&&x.trip===S.on&&x.data.p&&x.data.u!==u&&Date.now()-at<12e4)nc=x.data;if(D.ok&&!x.deleted&&x.kind==='trip'&&x.trip===S.on&&x.data.al&&x.data.al.u!==u&&Date.now()-x.data.al.at<12e4&&(!o||JSON.parse(o.j).al?.at!==x.data.al.at))na=x.data.al;D.M[x.id]=n}
-    D.ok=1;if(ch)S=load();if(S.who[u]&&ci37())ch=true;if(S.who[u]&&day38())ch=true;if(S.who[u]&&add1())ch=true;if(S.who[u]&&fix40())ch=true;if(S.who[u]&&all41())ch=true;if(S.who[u]&&day44())ch=true;if(S.who[u]&&day45())ch=true;if(S.who[u]&&day46())ch=true;if(S.who[u]&&day47())ch=true;if(S.who[u]&&day48())ch=true;if(S.who[u]&&day49())ch=true;if(S.who[u]&&day50())ch=true;if(S.who[u]&&day51())ch=true;if(S.who[u]&&day52())ch=true;
+    D.ok=1;if(ch)S=load();if(S.who[u]&&ci37())ch=true;if(S.who[u]&&day38())ch=true;if(S.who[u]&&add1())ch=true;if(S.who[u]&&fix40())ch=true;if(S.who[u]&&all41())ch=true;if(S.who[u]&&day44())ch=true;if(S.who[u]&&day45())ch=true;if(S.who[u]&&day46())ch=true;if(S.who[u]&&day47())ch=true;if(S.who[u]&&day48())ch=true;if(S.who[u]&&day49())ch=true;if(S.who[u]&&day50())ch=true;if(S.who[u]&&day51())ch=true;if(S.who[u]&&day52())ch=true;if(S.who[u]&&day53())ch=true;
     if(!S.who[u]){const w=P.find(p=>(D.me.name||'').includes(p[1]));if(w){S.who[u]=w[0];save();ch=true}}
     keep();
     const up=Object.entries(D.M).filter(x=>x[1].y);
@@ -575,7 +575,7 @@ const RT=(()=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(Date.now()-at>30000)shutW();beat()}});
   return {open,on:false}})();
 const why=()=>er==='none'?'이 계정은 가족 명단에 없어요. 다른 계정으로 로그인해 주세요.':er==='table'?'Supabase에 여행 표가 아직 없어요. 설정 글을 실행한 뒤 다시 열어 주세요.':er==='lost'?'로그인이 풀렸어요. 다시 로그인하면 이 기기에 적어 둔 것까지 올라가요.':er;
-const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-40</footer>';
+const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-41</footer>';
 const loginBox=()=>{const o=TODO.accts().filter(u=>!TODO.st(u).lost);return `<div class="no lg"><h2>가족 계정으로 로그인</h2><p>아빠, 엄마, 아들, 딸 누구나 자기 계정으로 로그인하면 쓴 돈을 적을 수 있어요. 다른 가족 앱에서 쓰던 이메일과 비밀번호예요.</p>${o.map(u=>`<button class="btn full" data-acc="${E(u)}">${E(TODO.name(u)||TODO.st(u).email)} 계정으로 열기</button>`).join('')}<form id="lf"><label>이메일<input id="lm" type="email" autocomplete="username" autocapitalize="none"></label><label>비밀번호<input id="lp" type="password" autocomplete="current-password"></label><p class="er" id="le" role="alert"></p><button class="btn full" id="lb">로그인</button></form></div>`};
 let S=load(),tab='plan',day=null,flt='',bk=false,pk='pack',tt=0,form=null;
 const T=()=>S.trips.find(t=>t.id===S.on)||S.trips[0],num=n=>Math.round(n).toLocaleString('ko-KR'),won=n=>num(n)+'원',inW=(x,t=T())=>x.c==='KRW'?x.a:x.a*(x.r||t.rate),unit=c=>CUR[c]?.[2]||'원';
@@ -2247,6 +2247,33 @@ function day52(){
       gu:{k:'다나카 이용원 (사카노시타 에노덴 골목)',s:[['고토쿠인(대불)에서 하세역 쪽으로 내려온 뒤 사카노시타 골목으로 약 5분 걸으면 에노덴 선로 옆 다나카 이용원이 나와요.','タナカ理容店','타나카 리요텐','다나카 이용원']],h:['실제 운영 중인 동네 이발소이자 거주지예요. 가게 건물이나 주인을 향해 사진 찍는 것은 금지되어 있으니 프라이버시를 꼭 지켜 주세요.','구경 후 하세역으로 돌아가 에노덴을 타고 가마쿠라코코마에·에노시마로 이동해요.'],u:[['전화 0467-23-1021','tel:0467-23-1021']],r:[['구글 지도 바로가기','https://maps.app.goo.gl/C8hkLNdQMoUKTrph7']]}})}
   tell(t,'5일차 가마쿠라 일정에 다나카 이용원(사카노시타 에노덴 골목)을 추가했어요.');save();return true}
 if(!ON)setTimeout(()=>day52()&&draw(),12);
+function day53(){
+  const t=(S.trips||[]).find(t=>t.start==='2027-01-09');if(!t||Date.now()>=Date.parse('2027-01-10T00:00:00+09:00'))return false;
+  const d5=t.plan.find(x=>x.id==='k5-0')?.d??t.days.findIndex(d=>/가마쿠라/.test(d.t||''));
+  if(d5<0||!t.days[d5]||t.days[d5].m53)return false;
+  t.days[d5].m53=1;
+  if(!t.plan.some(x=>x.d===d5&&x.id==='s53-0')){
+    t.plan.push({id:'s53-0',d:d5,at:'05:00',t:'기상 & 출발 준비',m:'5시 기상 후 05:45 오시아게역 출발 준비\n아침 일찍 움직여 출근 혼잡을 피하고 스타벅스(07:00)·하치만구(06:00)·더 하베스트(09:00)·미피(10:00) 오픈런 코스',q:'',o:499,st:'押上'})}
+  const map={
+    'k5-0':['05:45',500,'아사쿠사선 신바시 환승 → JR 요코스카선 가마쿠라역 (약 1시간 15분, 07:00 도착)\n편도 한 사람 약 1,150엔. 도착 후 에노덴 1일권 ‘노리오리쿤(800엔)’ 구입'],
+    's51-1':['07:10',501],
+    'k5-2':['08:05',502],
+    'k5-1':['08:50',503],
+    's48-1':['09:05',504],
+    's48-2':['10:00',505],
+    's50-1':['10:40',506],
+    'k5-3':['11:45',507],
+    'k5-4':['13:00',508],
+    's52-1':['13:55',509],
+    'k5-5':['14:30',510],
+    'k5-6':['15:10',511],
+    'k5-7':['16:30',512],
+    'k5-8':['17:45',513]
+  };
+  for(const x of t.plan){if(x.d!==d5||!map[x.id])continue;const [at,o,m]=map[x.id];x.at=at;x.o=o;if(m)x.m=m}
+  t.days[d5].n='새벽 5시 기상·05:45 출발로 출근길 혼잡 없이 가마쿠라 07:00 도착! 스타벅스 오나리마치(07:00) → 하치만구(06:00) → 더 하베스트(09:00) → 미피(10:00) 오픈런 후 오후 에노시마 일몰·일루미네이션까지 여유롭게 도는 일정입니다.';
+  tell(t,'5일차 가마쿠라 일정을 새벽 5시 기상·조기 출발 코스로 바꿨어요.');save();return true}
+if(!ON)setTimeout(()=>day53()&&draw(),13);
 
 /* ---------- 면세 QR ----------
    국세청 안내: 면세 QR은 만든 뒤 24시간만 쓰고 캡처한 것은 쓸 수 없다. 그래서 사진을 담지 않고 진짜 QR을 여는 단추만 둔다 */
