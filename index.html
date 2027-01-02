@@ -568,7 +568,7 @@ const RT=(()=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(Date.now()-at>30000)shutW();beat()}});
   return {open,on:false}})();
 const why=()=>er==='none'?'이 계정은 가족 명단에 없어요. 다른 계정으로 로그인해 주세요.':er==='table'?'Supabase에 여행 표가 아직 없어요. 설정 글을 실행한 뒤 다시 열어 주세요.':er==='lost'?'로그인이 풀렸어요. 다시 로그인하면 이 기기에 적어 둔 것까지 올라가요.':er;
-const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-29</footer>';
+const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-30</footer>';
 const loginBox=()=>{const o=TODO.accts().filter(u=>!TODO.st(u).lost);return `<div class="no lg"><h2>가족 계정으로 로그인</h2><p>아빠, 엄마, 아들, 딸 누구나 자기 계정으로 로그인하면 쓴 돈을 적을 수 있어요. 다른 가족 앱에서 쓰던 이메일과 비밀번호예요.</p>${o.map(u=>`<button class="btn full" data-acc="${E(u)}">${E(TODO.name(u)||TODO.st(u).email)} 계정으로 열기</button>`).join('')}<form id="lf"><label>이메일<input id="lm" type="email" autocomplete="username" autocapitalize="none"></label><label>비밀번호<input id="lp" type="password" autocomplete="current-password"></label><p class="er" id="le" role="alert"></p><button class="btn full" id="lb">로그인</button></form></div>`};
 let S=load(),tab='plan',day=null,flt='',bk=false,pk='pack',tt=0,form=null;
 const T=()=>S.trips.find(t=>t.id===S.on)||S.trips[0],num=n=>Math.round(n).toLocaleString('ko-KR'),won=n=>num(n)+'원',inW=(x,t=T())=>x.c==='KRW'?x.a:x.a*(x.r||t.rate),unit=c=>CUR[c]?.[2]||'원';
@@ -656,10 +656,11 @@ function plan(t){
   <button class="btn full" data-o="item" data-k="ni">일정 추가</button>${l.some(x=>x.at)&&!(off(t)>day)?`<button class="btn q full rbt" data-o="late" data-a="${day}" data-k="lt">늦었을 때 시간 미루기</button>`:''}<p style="text-align:center"><button class="lk" data-copy data-k="cp">${ic('copy')}이날 일정을 글로 복사</button></p>${lines(t)}</div>`}
 /* 예약 표: 준비물의 예약 묶음 가운데 날짜(d)가 있는 것 */
 const tks=t=>t.pack.filter(x=>x.g==='예약'&&x.d!==undefined&&x.d!=='').sort((a,b)=>a.d-b.d||((a.at||'99')<(b.at||'99')?-1:1));
+const bustks=t=>{const g=t.plan.find(y=>bsr(t,y)===BSR['新宿']&&tkok(y.tkt)),r=t.plan.find(y=>bsr(t,y)===BSR['河口湖']&&tkok(y.tkt));return [g&&['가는 편 승차권',g.tkt],r&&['오는 편 승차권',r.tkt]].filter(Boolean)},isbusp=x=>/고속버스|후지산.*버스|바스타/.test(x.t||'');
 function tick(t){
-  const l=tks(t),n=l.filter(full).length;
+  const l=tks(t),n=l.filter(full).length,bt=bustks(t);
   return seg(t)+`<div class="row"><h2>${!l.length?'예약 표':n===l.length?'모두 예약했어요':`${l.length}개 중 ${n}개 예약했어요`}</h2></div><p class="note">입장 QR과 예약 번호는 여기에 적지 말고 각자 휴대폰에 저장해 두세요.</p>
-  ${l.map(x=>{const f=full(x),D=t.start?dt(t,x.d):null;return `<article class="tk ${f?'on':''}"><button class="tm" data-o="tick" data-a="${E(x.id)}" data-k="${E(x.id)}"><span class="td2"><small>${D?md(D):`${x.d+1}일차`}</small><b>${E(x.at||'시간 미정')}</b></span><span class="tx2"><em>${f?'예약함':'예약 전'}</em><b>${E(x.t)}</b>${x.m?`<small>${E(x.m)}</small>`:''}</span></button><div class="ta">${x.w==='each'?'':`<button data-ok="${E(x.id)}|${x.w}" data-k="k${E(x.id)}">${f?'예약 전으로':'예약했어요'}</button>`}${!f&&/^https:\/\//.test(x.url||'')?`<a href="${E(x.url)}" target="_blank" rel="noopener">예매 사이트</a>`:''}${x.q?`<a href="https://www.google.com/maps/search/?api=1&query=${E(encodeURIComponent(x.q))}" target="_blank" rel="noopener">지도</a>`:''}</div></article>`}).join('')}
+  ${l.map(x=>{const f=full(x),D=t.start?dt(t,x.d):null,ib=isbusp(x),bl=ib?(bt.length?bt.map(([s,u])=>`<a href="${E(u)}" target="_blank" rel="noopener">${s}</a>`).join(''):'<button type="button" data-tkin>승차권 넣기</button>'):'';return `<article class="tk ${f?'on':''}"><button class="tm" data-o="tick" data-a="${E(x.id)}" data-k="${E(x.id)}"><span class="td2"><small>${D?md(D):`${x.d+1}일차`}</small><b>${E(x.at||'시간 미정')}</b></span><span class="tx2"><em>${f?'예약함':'예약 전'}</em><b>${E(x.t)}</b>${x.m?`<small>${E(x.m)}</small>`:''}</span></button><div class="ta">${x.w==='each'?'':`<button data-ok="${E(x.id)}|${x.w}" data-k="k${E(x.id)}">${f?'예약 전으로':'예약했어요'}</button>`}${bl}${!(ib&&bt.length)&&!f&&/^https:\/\//.test(x.url||'')?`<a href="${E(x.url)}" target="_blank" rel="noopener">예매 사이트</a>`:''}${x.q?`<a href="https://www.google.com/maps/search/?api=1&query=${E(encodeURIComponent(x.q))}" target="_blank" rel="noopener">지도</a>`:''}</div></article>`}).join('')}
   <button class="btn full" data-o="tick" data-k="nk">예약 표 추가</button>`}
 const seg=t=>{const l=t.gift||[],k=tks(t);return `<div class="sg"><button data-pk="pack" data-k="pk1" aria-pressed="${pk==='pack'}">챙길 것</button><button data-pk="tick" data-k="pk3" aria-pressed="${pk==='tick'}">예약 표${k.length?` ${k.filter(full).length}/${k.length}`:''}</button><button data-pk="gift" data-k="pk2" aria-pressed="${pk==='gift'}">사 올 것${l.length?` ${l.filter(x=>x.b).length}/${l.length}`:''}</button></div>`};
 const cash=(x,t)=>x.c==='KRW'?won(x.a):`${num(x.a)}${unit(x.c)}`;
@@ -668,19 +669,19 @@ function gift(t){
   return seg(t)+`${l.length?`<div class="sum"><span>앞으로 살 것</span><strong>약 ${won(L)}</strong><span>모두 ${l.length}개, 합계 약 ${won(W)}</span></div>`:'<p class="no">선물할 사람과 물건을 적어 두고, 산 것은 눌러 표시하세요.</p>'}<button class="btn full" data-o="gift" data-k="ng">사 올 것 추가</button>
   ${fs.map(f=>`<section class="g"><h3>${f?E(f)+'에게':'우리 가족 것'}</h3><ul>${l.filter(x=>(x.f||'')===f).map(x=>`<li class="${x.b?'dn':''}"><button class="ck" role="checkbox" aria-checked="${!!x.b}" aria-label="${E(x.t)} 샀어요" data-buy="${E(x.id)}" data-k="g${E(x.id)}"><span>${ic('ok')}</span></button><button class="tx" data-o="gift" data-a="${E(x.id)}" data-k="${E(x.id)}"><span>${E(x.t)}</span><small>${E([x.a?cash(x,t):'',x.d===''||x.d===undefined?'':`${x.d+1}일차`,x.w==='all'?'':nm(x.w)+' 담당'].filter(Boolean).join(', '))}${x.m?'\n'+E(x.m):''}</small></button></li>`).join('')}</ul></section>`).join('')}`}
 function pfcard(t){
-  const sw=!!navigator.serviceWorker?.controller,qr=t.cur==='JPY'?qrs(t).length:4,hm=!!(t.home?.n&&t.home?.a),bs=t.cur!=='JPY'||!!busd(t),ft=fon();
+  const sw=!!navigator.serviceWorker?.controller,qr=t.cur==='JPY'?qrs(t).length:4,hm=!!(t.home?.n&&t.home?.a),bt=bustks(t),bs=t.cur!=='JPY'||bt.length>=2,ft=fon();
   const rows=[
     ['오프라인 화면 저장',sw,'완료','새로고침 필요',''],
     ...(t.cur==='JPY'?[['입국 QR 등록',qr>=4,`${qr}/4명`,`${qr}/4명`,'data-tab="pay"']]:[]),
     ['숙소 일본어 주소',hm,'등록됨','넣기','data-o="homeed"'],
-    ...(t.cur==='JPY'?[['고속버스 승차권',bs,'등록됨','넣기','data-o="book"']]:[]),
+    ...(t.cur==='JPY'?[['고속버스 승차권',bs,`${bt.length}/2장`,`${bt.length}/2장 · 넣기`,'data-tkin']]:[]),
     ['이 휴대폰 발자취',ft,'켜짐','켜기','data-tab="foot"']
   ],ok=rows.filter(r=>r[1]).length,op=off(t)<=0&&ok<rows.length;
   return `<details class="pfk"${op?' open':''}><summary><span>출발 전 최종 점검</span><small>${ok}/${rows.length}</small></summary><ul>${rows.map(([n,v,y,no,at])=>`<li><span>${n}</span>${v?`<span class="ok">✓ ${y}</span>`:at?`<button type="button" class="lk no2" ${at}>${no} ›</button>`:`<span class="no2">${no}</span>`}</li>`).join('')}</ul></details>`}
 function pack(t){
   if(pk==='gift')return gift(t);if(pk==='tick')return tick(t);
-  const n=t.pack.length,d=t.pack.filter(full).length,cnt=k=>{const l=t.pack.filter(x=>mine(x,k));return [l.filter(x=>x.ok[k]).length,l.length]};
-  const row=x=>`<li class="${full(x)?'dn':''}">${x.w==='each'?'':`<button class="ck" role="checkbox" aria-checked="${!!x.ok[x.w]}" aria-label="${E(x.t)}" data-ok="${E(x.id)}|${x.w}" data-k="c${E(x.id)}"><span>${ic('ok')}</span></button>`}<button class="tx" data-o="thing" data-a="${E(x.id)}" data-k="${E(x.id)}"><span>${E(x.t)}</span>${x.m?`<small>${E(x.m)}</small>`:''}</button>${isvj(x)?'<a class="lk vjs" href="https://www.vjw.digital.go.jp/main/#/vjwplo001" target="_blank" rel="noopener" aria-label="Visit Japan Web 열기">열기</a>':''}${x.w==='each'?`<div class="ea">${P.map(([k,s])=>`<button role="checkbox" aria-checked="${!!x.ok[k]}" aria-label="${s}, ${E(x.t)}" data-ok="${E(x.id)}|${k}" data-k="c${E(x.id)}${k}">${face(k)}</button>`).join('')}</div>`:x.w==='all'?'':`<span class="who">${nm(x.w)}</span>`}</li>`;
+  const n=t.pack.length,d=t.pack.filter(full).length,cnt=k=>{const l=t.pack.filter(x=>mine(x,k));return [l.filter(x=>x.ok[k]).length,l.length]},bt=bustks(t);
+  const row=x=>`<li class="${full(x)?'dn':''}">${x.w==='each'?'':`<button class="ck" role="checkbox" aria-checked="${!!x.ok[x.w]}" aria-label="${E(x.t)}" data-ok="${E(x.id)}|${x.w}" data-k="c${E(x.id)}"><span>${ic('ok')}</span></button>`}<button class="tx" data-o="thing" data-a="${E(x.id)}" data-k="${E(x.id)}"><span>${E(x.t)}</span>${x.m?`<small>${E(x.m)}</small>`:''}</button>${isvj(x)?'<a class="lk vjs" href="https://www.vjw.digital.go.jp/main/#/vjwplo001" target="_blank" rel="noopener" aria-label="Visit Japan Web 열기">열기</a>':isbusp(x)?(bt.length?bt.map(([s,u])=>`<a class="lk vjs" href="${E(u)}" target="_blank" rel="noopener">${s.replace(' 승차권','')}</a>`).join(''):'<button type="button" class="lk vjs" data-tkin>승차권</button>'):''}${x.w==='each'?`<div class="ea">${P.map(([k,s])=>`<button role="checkbox" aria-checked="${!!x.ok[k]}" aria-label="${s}, ${E(x.t)}" data-ok="${E(x.id)}|${k}" data-k="c${E(x.id)}${k}">${face(k)}</button>`).join('')}</div>`:x.w==='all'?'':`<span class="who">${nm(x.w)}</span>`}</li>`;
   return seg(t)+`<div class="pkh"><div class="rng" style="--p:${n?d/n*100:0}%"><b>${d}<small>/${n}</small></b></div><div><h2>${n&&d===n?'모두 챙겼어요':`${n-d}개 남았어요`}</h2><p>${off(t)<0?`떠나기까지 ${-off(t)}일`:'여행 중에도 확인해요'}</p></div></div>${pfcard(t)}
   <div class="pp">${P.map(([k,s])=>{const [a,b]=cnt(k);return `<button data-f="${k}" data-k="f${k}" aria-pressed="${flt===k}">${face(k)}${s}<small>${b?`${a}/${b}`:'맡은 것 없음'}</small></button>`}).join('')}</div>
   <p class="note">${flt?`${nm(flt)}의 것만 보고 있어요. 다시 누르면 모두 보여요.`:'‘각자’ 챙길 것은 동물을 눌러 한 사람씩 표시해요.'}</p>
@@ -1206,8 +1207,8 @@ const SAY=[
 let ti=0,yen='1000';
 function cvx(t){
   if(t.cur!=='JPY')return '';const y=N(yen);if(!y||y<=0)return '';
-  const tf=Math.round(y/1.1),w=y*t.rate,tfw=tf*t.rate,me=ME(),u=dfs(t,me),add=w/dfr(t),left=DFL-u-add,ov=left<0;
-  return `<div class="cvx"><div><span>면세 10% 빼면${y<5500?' (¥5,500부터)':''}</span><b>¥${num(tf)} (약 ${won(tfw)})</b></div><div><span>${nm(me)} 면세 한도($${DFL})</span><b class="${ov?'ov':''}">${ov?`$${Math.ceil(-left)} 넘어요`:`$${Math.floor(left)} 남아요`}</b></div><button type="button" class="btn q" data-cvp="${y}">이 금액으로 쓴 돈 적기</button></div>`}
+  const tf=Math.round(y/1.1),w=y*t.rate,tfw=tf*t.rate,me=ME(),u=dfs(t,me),cur=DFL-u,add=w/dfr(t),left=cur-add,ov=left<0;
+  return `<div class="cvx"><div><span>면세 10% 빼면${y<5500?' (¥5,500부터)':''}</span><b>¥${num(tf)} (약 ${won(tfw)})</b></div><div><span>이 금액 사면 (${nm(me)} 한도)</span><b class="${ov?'ov':''}">${ov?`$${Math.ceil(-left)} 넘어요`:`$${Math.max(0,Math.floor(cur))} → $${Math.floor(left)} 남아요`}</b></div><button type="button" class="btn q" data-cvp="${y}">이 금액으로 쓴 돈 적기</button></div>`}
 function info(t){
   const TIP=t.info||S.trips.find(x=>x.info)?.info||[];if(!TIP[ti])ti=0;const SRC=t.src||S.trips.find(x=>x.src)?.src||[];const u=unit(t.cur),j=t.cur==='JPY',g=n=>n>=10000&&n%10000===0?n/10000+'만':num(n);
   return `<div class="sum cv"><div class="two"><label>${u}<input id="cy" inputmode="decimal" autocomplete="off" value="${E(yen)}"></label><b>=</b><label>원<input id="cw" inputmode="numeric" autocomplete="off" value="${N(yen)===null?'':num(N(yen)*t.rate)}"></label></div>${j?`<div class="qy">${[500,1000,3000,5000,10000].map(n=>`<button data-y="${n}" data-k="y${n}">${g(n)}엔</button>`).join('')}</div>`:''}<p>${j?`100엔에 ${(t.rate*100).toFixed(2)}원`:`1${u}에 ${t.rate}원`}${t.rd?`, ${+t.rd.slice(5,7)}월 ${+t.rd.slice(8)}일 기준`:''} <button class="lk" data-o="trip" data-k="rr">환율 고치기</button></p><div id="cvx">${cvx(t)}</div></div><p class="note">은행에서 바꾸거나 카드로 낼 때는 수수료가 붙어 이보다 2~3% 더 들 수 있어요.</p>
@@ -2114,7 +2115,7 @@ document.addEventListener('toggle',e=>{if(e.target.matches('.bk'))bk=e.target.op
 document.addEventListener('click',async e=>{
   const b=e.target.closest('button');if(e.target===$('dlg'))return shut();if(!b)return;const d=b.dataset;
   if('x' in d)shut();else if(d.rm){rm=d.rm;rgo()}else if(d.rd){rd=+d.rd;rgo()}else if(d.rz)zoom(+d.rz);else if(d.o)open(d.o,d.a,d.g);
-  else if(d.tab)glide(()=>{tab=d.tab;if(d.k==='td')pk=tks(T()).some(x=>!full(x))?'tick':'pack';draw();scrollTo(0,0)})
+  else if(d.tab)glide(()=>{tab=d.tab;if(d.k==='td')pk=tks(T()).some(x=>!full(x))?'tick':'pack';if(d.k==='stb')rs=['S',rd];draw();scrollTo(0,0)})
   else if(d.q||'qd' in d){const t=T(),f=$('dlg').firstChild,a=N($('qa').value),c=f.querySelector('[name=c]:checked')?.value||'KRW',w=(ON?S.who?.[UID()]:t.pay.filter(x=>x.w&&x.w!=='all').at(-1)?.w)||'p';
     if('qd' in d)return open('pay','',{a:a||'',c,t:'',k:'식비',w,d:today(t)});if(!a)return void(f.querySelector('.er').textContent='금액을 먼저 적어 주세요.',$('qa').focus());
     const x=nu({a,c,t:d.q,k:d.q,w,d:today(t),...WR()});t.pay.push(x);shut();const ok=save();draw();say(ok?`${d.q} ${cash(x,t)} 적었어요.`:'이 브라우저가 저장을 막고 있어요.',()=>{for(const t of S.trips)t.pay=t.pay.filter(y=>y.id!==x.id);save();draw()})}
