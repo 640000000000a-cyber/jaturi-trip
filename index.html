@@ -502,7 +502,7 @@ const RT=(()=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(Date.now()-at>30000)shutW();beat()}});
   return {open,on:false}})();
 const why=()=>er==='none'?'이 계정은 가족 명단에 없어요. 다른 계정으로 로그인해 주세요.':er==='table'?'Supabase에 여행 표가 아직 없어요. 설정 글을 실행한 뒤 다시 열어 주세요.':er==='lost'?'로그인이 풀렸어요. 다시 로그인하면 이 기기에 적어 둔 것까지 올라가요.':er;
-const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-11</footer>';
+const FOOT=()=>'<footer>'+(er?`<p>${E(why())}</p>`:'')+'네 식구가 함께 보고 고쳐요. 하루 한 줄은 쓴 사람만 고칠 수 있어요. 누가 고쳤는지는 메뉴의 최근 바뀐 내용에서 볼 수 있어요.<br>화면 버전 2027.1.2-12</footer>';
 const loginBox=()=>{const o=TODO.accts().filter(u=>!TODO.st(u).lost);return `<div class="no lg"><h2>가족 계정으로 로그인</h2><p>아빠, 엄마, 아들, 딸 누구나 자기 계정으로 로그인하면 쓴 돈을 적을 수 있어요. 다른 가족 앱에서 쓰던 이메일과 비밀번호예요.</p>${o.map(u=>`<button class="btn full" data-acc="${E(u)}">${E(TODO.name(u)||TODO.st(u).email)} 계정으로 열기</button>`).join('')}<form id="lf"><label>이메일<input id="lm" type="email" autocomplete="username" autocapitalize="none"></label><label>비밀번호<input id="lp" type="password" autocomplete="current-password"></label><p class="er" id="le" role="alert"></p><button class="btn full" id="lb">로그인</button></form></div>`};
 let S=load(),tab='plan',day=null,flt='',bk=false,pk='pack',tt=0,form=null;
 const T=()=>S.trips.find(t=>t.id===S.on)||S.trips[0],num=n=>Math.round(n).toLocaleString('ko-KR'),won=n=>num(n)+'원',inW=(x,t=T())=>x.c==='KRW'?x.a:x.a*(x.r||t.rate),unit=c=>CUR[c]?.[2]||'원';
@@ -1730,12 +1730,12 @@ if(!ON)setTimeout(()=>ci37()&&draw(),0);
 /* ---------- 입국 QR ----------
    Visit Japan Web의 QR을 점 모양 그대로(n칸, b는 한 칸이 1비트) book 줄에 담고, 화면에서는 t.qr로 따로 모은다.
    개인정보라서 이 파일에는 넣지 않는다. 로그인한 가족이 파일로 한 번 넣으면 서버를 거쳐 식구 휴대폰에 보이고, 자료 저장 파일과 글에는 넣지 않는다 */
-let qw='';
+let qw='',qm='';
 const qrs=t=>P.map(p=>(t.qr||[]).find(x=>x.k===p[0])).filter(Boolean),qk=()=>qw||ME(),qme=t=>qrs(t).find(x=>x.k===qk());
 function qsvg(x){if(x.qr.img)return `<img src="${E(x.qr.img)}" alt="${nm(x.k)} 입국 QR">`;const {n,b}=x.qr,s=atob(b);let d='';for(let j=0;j<n;j++)for(let i=0;i<n;i++){const on=q=>q<n&&s.charCodeAt((j*n+q)>>3)>>(7-(j*n+q)%8)&1;if(!on(i))continue;let w=1;while(on(i+w))w++;d+=`M${i+4} ${j+4}h${w}v1h-${w}z`;i+=w}
   return `<svg viewBox="0 0 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="${nm(x.k)} 입국 QR"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`}
 const qseg=(t,l)=>l.length>1?`<div class="sg qsg">${l.map(k=>`<button type="button" data-qw="${k}" data-k="qw${k}" aria-pressed="${k===qk()}">${nm(k)}</button>`).join('')}</div>`:'',
-  qpick=(s,c='q ')=>`<label class="btn ${c}full fl">${s}<input type="file" data-qf accept="image/*,.json,application/json"></label>`;
+  qpick=(s,c='q ')=>`<button type="button" class="btn ${c}full" data-qp data-k="qp">${s}</button>${qm?`<p class="note qst" role="status">${E(qm)}</p>`:''}`;
 function qcard(t){
   if(t.cur!=='JPY')return '';const x=qme(t),past=off(t)>0,k=qk();if(past&&!qrs(t).length)return '';
   const b=qseg(t,P.map(p=>p[0]))+(x?`<button type="button" class="qim" data-qb data-k="qb" aria-label="${nm(k)} 입국 QR 크게 보기">${qsvg(x)}</button><p class="note">${nm(k)}의 입국 QR이에요. 누르면 크게 나와요.</p>`
@@ -1755,15 +1755,21 @@ async function qread(f){
   if(!found)return null;
   const X=found.map(p=>p[0]),Y=found.map(p=>p[1]),a=Math.min(...X),b=Math.min(...Y),w=Math.max(Math.max(...X)-a,Math.max(...Y)-b),m=w*.07,[c,g]=cv(900,900);g.drawImage(im,a-m,b-m,w+2*m,w+2*m,0,0,900,900);return {img:c.toDataURL('image/jpeg',.92)}}
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-qw],[data-qb],[data-qx]');if(!b)return;const d=b.dataset;
-  if('qw' in d){qw=d.qw;if($('dlg').open)qbig();draw()}else if('qb' in d)qbig();
+  if('qw' in d){qw=d.qw;qm='';if($('dlg').open)qbig();draw()}else if('qb' in d)qbig();
   else{const t=T();shut();cut(()=>{t.qr=[]},'입국 QR을 지웠어요.')}});
-document.addEventListener('change',async e=>{const f=e.target;if(!f.matches?.('[data-qf]')||!f.files[0])return;let q=null;const F=f.files[0],K=qk(),t0=T()?.id,u0=ON?UID():'';
-  if(!/json/.test(F.type)&&!/\.json$/i.test(F.name)){say('사진에서 QR을 찾고 있어요.');let v=null,bad='';try{v=await qread(F)}catch(x){bad=window.jsQR?'이 사진은 열 수 없어요. 캡처한 사진을 골라 주세요.':'QR을 읽는 부분을 받지 못했어요. 인터넷이 되는 곳에서 다시 골라 주세요.'}f.value='';const t=T();if(t?.id!==t0||(ON?UID():'')!==u0)return;if(!v)return say(bad||'사진에서 QR을 찾지 못했어요. QR이 다 보이는 사진을 골라 주세요.');
-    t.qr=(t.qr||[]).filter(x=>x.k!==K).concat({id:'vjqr-'+K,t:'입국 QR',k:K,qr:v});if($('dlg').open)shut();return put(`${nm(K)} QR을 넣었어요.`)}
-  try{q=JSON.parse(await f.files[0].text())}catch(x){}
-  const l=q?.app==='jaturi-trip-qr'&&q.qr?P.filter(p=>{const v=q.qr[p[0]];return v&&v.n>20&&v.n<178&&typeof v.b==='string'&&/^[\w+/]+=*$/.test(v.b)&&v.b.length===Math.ceil(Math.ceil(v.n*v.n/8)/3)*4}):[];
-  if(!l.length){f.value='';return say('입국 QR 파일이 아니에요.')}
-  const t=T(),k=l.map(p=>p[0]);t.qr=(t.qr||[]).filter(x=>!k.includes(x.k)).concat(k.map(k=>({id:'vjqr-'+k,t:'입국 QR',k,qr:{n:q.qr[k].n,b:q.qr[k].b}})));if($('dlg').open)shut();put(`${l.map(p=>p[1]).join(', ')}의 QR을 넣었어요.`)});
+/* 사진을 고르는 동안 가족의 새 내용이 와서 화면을 다시 그리면 화면 안의 입력 칸은 사라지고 고른 사진도 놓친다.
+   그래서 입력 칸은 다시 그리지 않는 body에 두고, 누구 것인지는 누를 때 정해 둔다 */
+document.addEventListener('click',e=>{if(!e.target.closest?.('[data-qp]'))return;const K=qk(),t0=T().id,u0=ON?UID():'';$('qfi')?.remove();
+  const f=document.createElement('input');f.type='file';f.id='qfi';f.accept='image/*,.json,application/json';f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none';($('dlg').open?$('dlg'):document.body).append(f);
+  f.onchange=()=>{const F=f.files[0];f.remove();if(F)qadd(F,K,t0,u0)};f.click()});
+async function qadd(F,K,t0,u0){
+  const same=()=>T()?.id===t0&&(ON?UID():'')===u0,tell=m=>{qm=m;if($('dlg').open)shut();draw();say(m)};
+  let add=null;tell('사진에서 QR을 찾고 있어요.');
+  if(/json/.test(F.type)||/\.json$/i.test(F.name)){let q=null;try{q=JSON.parse(await F.text())}catch(x){}
+    add=q?.app==='jaturi-trip-qr'&&q.qr?P.map(p=>p[0]).filter(k=>{const v=q.qr[k];return v&&v.n>20&&v.n<178&&typeof v.b==='string'&&/^[\w+/]+=*$/.test(v.b)&&v.b.length===Math.ceil(Math.ceil(v.n*v.n/8)/3)*4}).map(k=>[k,{n:q.qr[k].n,b:q.qr[k].b}]):[];if(!same())return;if(!add.length)return tell('입국 QR 파일이 아니에요.')}
+  else{let v=null,bad='';try{v=await qread(F)}catch(x){bad=window.jsQR?'이 사진은 열 수 없어요. 캡처한 사진을 골라 주세요.':'QR을 읽는 부분을 받지 못했어요. 인터넷이 되는 곳에서 다시 골라 주세요.'}
+    if(!same())return;if(!v)return tell(bad||'사진에서 QR을 찾지 못했어요. QR이 다 보이는 사진을 골라 주세요.');add=[[K,v]]}
+  const t=T(),k=add.map(a=>a[0]);t.qr=(t.qr||[]).filter(x=>!k.includes(x.k)).concat(add.map(([k,v])=>({id:'vjqr-'+k,t:'입국 QR',k,qr:v})));if(k.length===1)qw=K;qm='';if($('dlg').open)shut();put(`${k.map(nm).join(', ')} QR을 넣었어요.`)}
 /* ---------- 예약한 고속버스 ----------
    1월 11일 예약 메일의 내용. 승차권 주소는 아는 사람이면 누구나 열 수 있어서 이 파일에 적지 않는다.
    로그인한 가족이 메일을 한 번 붙여 넣으면 두 버스 일정의 tkt에 담겨 식구 모두에게 보인다 */
