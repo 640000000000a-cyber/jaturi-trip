@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>가족 여행 디자인 시안</title>
+<style>
+:root{--bg:#e7eee9;--ink:#142018;--mute:#4d5c54;--card:#fff;--line:#c9d5ce;--f:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--f);word-break:keep-all}
+header.page{max-width:980px;margin:0 auto;padding:28px 18px 8px}
+header.page h1{margin:0;font-size:28px;letter-spacing:-.03em}
+header.page p{margin:8px 0 0;color:var(--mute)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.toc a{min-height:36px;padding:6px 12px;border-radius:18px;background:#fff;color:#1a6e45;text-decoration:none;font-weight:600;font-size:14px}
+main{max-width:980px;margin:0 auto;padding:8px 18px 60px}
+.prop{margin-top:28px;padding:18px;background:#f7faf8;border-radius:22px}
+.prop h2{margin:0;font-size:22px}
+.meta{margin:6px 0 0;color:var(--mute);font-size:14px}
+.desc{margin:8px 0 12px}
+.bar{display:flex;gap:8px;margin-bottom:12px}
+.bar button{min-height:40px;padding:0 14px;border:0;border-radius:20px;background:#dce6e0;font:inherit;font-weight:600;cursor:pointer}
+.bar button[aria-pressed=true]{background:#1f7a4d;color:#fff}
+.stage{display:flex;justify-content:center}
+.phone{width:390px;max-width:100%;background:#f0f5f1;color:#000;border-radius:28px;overflow:hidden;box-shadow:0 10px 30px #00000018;position:relative;min-height:720px;padding-bottom:78px}
+.phone.night{background:#000;color:#fff}
+.top{padding:16px 16px 8px}
+.top small{color:#5c6a62}
+.top h3{margin:2px 0 0;font-size:28px;letter-spacing:-.03em}
+.now{margin:8px 16px 0;padding:14px;background:#fff;border-radius:22px}
+.now b{color:#d70015;font-size:14px}
+.now h4{margin:4px 0;font-size:22px}
+.now p{margin:0;color:#5c6a62;font-size:14px}
+.ban{margin:12px 16px 0;height:148px;border-radius:22px;position:relative;overflow:hidden;color:#fff;background:linear-gradient(#7eb6e4,#d7ecf8 55%,#3d6b58)}
+.ban .skyline{position:absolute;inset:auto 0 0;height:70px;background:linear-gradient(#0000,#0a1230aa)}
+.ban div{position:absolute;left:16px;right:16px;bottom:12px}
+.ban p{margin:0;font-size:13px;font-weight:600}
+.ban h4{margin:2px 0 0;font-size:24px}
+.chips{display:flex;gap:8px;padding:12px 16px 0;overflow:hidden}
+.chips span{flex:none;padding:8px 12px;border-radius:16px;background:#fff;font-size:14px}
+.chips .on{background:#1f7a4d;color:#fff}
+.tl{margin:12px 16px 0;background:#fff;border-radius:22px;overflow:hidden}
+.rowi{display:grid;grid-template-columns:58px 4px 1fr;gap:0;padding:0 8px 0 0;border-top:.5px solid #2c4a3a2e}
+.rowi:first-child{border-top:0}
+.rowi time{padding:12px 0 0 12px;color:#5c6a62;font-size:14px;font-variant-numeric:tabular-nums}
+.rowi i{margin:12px 0;border-radius:2px;background:#1f7a4d}
+.rowi div{padding:10px 8px 10px 10px}
+.rowi b{display:block;font-size:16px}
+.rowi small{display:block;color:#5c6a62;margin-top:2px;font-size:13px}
+.rowi .ja{color:#5c6a62;font-weight:400}
+.nav{position:absolute;left:12px;right:12px;bottom:12px;display:flex;padding:4px;border-radius:28px;background:#ffffffd9;box-shadow:0 8px 24px #0000001a}
+.nav span{flex:1;text-align:center;padding:10px 0;font-size:12px;color:#5c6a62}
+.nav .on{color:#1a6e45;font-weight:700;background:#4f7a621f;border-radius:22px}
+.phone[data-side=before] .aft,.phone[data-side=after] .bef{display:none}
+.faces{display:flex;gap:6px;margin-top:8px}
+.face{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:#e7f2eb}
+/* 1 magazine */
+.aft .magban{margin:12px 16px 0;display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:end;padding:8px 4px 0}
+.aft .magban b{font:700 64px/0.8 Georgia,serif;letter-spacing:-.06em}
+.aft .magban p{margin:0;font-size:12px;letter-spacing:.16em;color:#1f7a4d}
+.aft .magban h4{margin:2px 0 0;font-size:26px}
+.aft .magban em{font-style:normal;color:#5c6a62;font-size:13px}
+.aft .magtl{margin:12px 16px 0}
+.aft .magtl article{padding:12px 0;border-top:1px solid #142018}
+.aft .magtl article:first-child{border-top:2px solid #142018}
+.aft .magtl time{font-weight:800;font-size:13px}
+.aft .magtl h5{margin:2px 0;font-size:20px}
+.aft .magtl p{margin:0;color:#5c6a62;font-size:13px}
+/* 2 poster */
+.aft .postban{margin:12px 16px 0;height:210px;background:#f3ead7;color:#1a120c;border-radius:8px;position:relative;overflow:hidden;box-shadow:0 0 0 2px #1a120c}
+.aft .postban .sun{position:absolute;right:18px;top:18px;width:64px;height:64px;border-radius:50%;background:#d23b2f}
+.aft .postban .vert{position:absolute;left:14px;top:16px;writing-mode:vertical-rl;font-size:28px;font-weight:800;letter-spacing:.12em}
+.aft .postban .cap{position:absolute;left:58px;right:16px;bottom:14px}
+.aft .postban .cap p{margin:0;font-size:12px;font-weight:700}
+.aft .postban .cap h4{margin:2px 0 0;font-size:26px}
+/* 3 timeline bands */
+.aft .band{margin:10px 16px 0}
+.aft .band h5{margin:0 0 6px;font-size:12px;letter-spacing:.14em;color:#1f7a4d}
+.aft .stop{background:#fff;border-radius:16px;padding:10px 12px;margin-bottom:6px}
+.aft .stop b{display:block}
+.aft .stop small{color:#5c6a62}
+.aft .hop{margin:0 8px 6px 18px;padding-left:12px;border-left:2px dashed #1f7a4d;color:#1a6e45;font-size:13px;font-weight:600}
+/* 4 type */
+.aft.ty .rowi b{font-size:17px;letter-spacing:-.02em}
+.aft.ty .pair{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.aft.ty .pair span{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;color:#3d4a44;font-size:13px}
+.aft.ty time{font-weight:700;color:#142018}
+/* 5 winter */
+.phone.winter{background:#e7eef3;color:#1a2430}
+.aft.winter .now,.aft.winter .tl,.aft.winter .chips span{background:#f7fbfe}
+.aft.winter .ban{background:linear-gradient(#9eb4c8,#e7eef3 48%,#6d8496)}
+.aft.winter .chips .on,.aft.winter .nav .on{background:#c45c26;color:#fff}
+.aft.winter .rowi i{background:#c45c26}
+.aft.winter .now b{color:#c45c26}
+.aft.winter .top small,.aft.winter .rowi small,.aft.winter .now p{color:#4d6170}
+/* 6 signage */
+.aft.sign .rowi.move{background:#f4f7f5}
+.aft.sign .badge{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:3px 8px;border-radius:6px;background:#f15a22;color:#fff;font-size:12px;font-weight:700}
+.aft.sign .badge.g{background:#00a650}
+.aft.sign .exit{display:inline-block;margin-left:6px;padding:2px 6px;border-radius:4px;background:#ffd400;color:#142018;font-size:12px;font-weight:800}
+/* 7 kids */
+.aft.kid .now{background:#fff7ea}
+.aft.kid .big{margin:12px 16px 0;padding:16px;border-radius:24px;background:#fff;display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center}
+.aft.kid .big .face{width:64px;height:64px;font-size:32px;background:#ffe7c2}
+.aft.kid .big h4{margin:0;font-size:22px}
+.aft.kid .mini{margin:8px 16px 0;display:grid;gap:8px}
+.aft.kid .mini div{display:flex;gap:10px;align-items:center;background:#fff;border-radius:18px;padding:10px 12px}
+.aft.kid .mini b{display:block}
+.aft.kid .mini small{color:#5c6a62}
+/* 8 night */
+.phone.night .top small,.phone.night .now p,.phone.night .rowi small,.phone.night .rowi time{color:#c5d0c8}
+.phone.night .now,.phone.night .tl,.phone.night .chips span{background:#18201b}
+.phone.night .nav{background:#18201bcc}
+.phone.night .chips .on{background:#23834f}
+.aft.nightwalk{background:#0c1424;color:#f4f1e6}
+.aft.nightwalk .now,.aft.nightwalk .tl,.aft.nightwalk .chips span{background:#162033}
+.aft.nightwalk .now b,.aft.nightwalk .rowi time{color:#ffd56a}
+.aft.nightwalk .rowi i{background:#ffd56a}
+.aft.nightwalk .chips .on,.aft.nightwalk .nav .on{background:#ffd56a;color:#0c1424}
+.aft.nightwalk .nav{background:#162033ee}
+.aft.nightwalk .ban{background:linear-gradient(#1a2744,#0c1424 60%,#243656)}
+.aft.nightwalk .top small,.aft.nightwalk .now p,.aft.nightwalk .rowi small{color:#c9d4e6}
+.aft.nightwalk time{font-size:18px;font-weight:700}
+/* 9 thumb */
+.aft.thumb .tl{margin-bottom:8px}
+.aft .dock{position:absolute;left:12px;right:12px;bottom:74px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.aft .dock button{min-height:48px;border:0;border-radius:16px;background:#1f7a4d;color:#fff;font:inherit;font-weight:700}
+.aft .dock button.q{background:#fff;color:#1a6e45}
+/* 10 scrapbook */
+.aft .book{margin:12px 16px 0;padding:14px;background:#f6efe2;border-radius:8px;box-shadow:0 0 0 1px #d9cbb3}
+.aft .book .tape{width:72px;height:16px;margin:-22px auto 8px;background:#f3d27a;transform:rotate(-4deg)}
+.aft .book h4{margin:0;font-size:22px}
+.aft .book .shot{height:92px;margin-top:10px;border-radius:4px;background:linear-gradient(#8eb7d8,#f0d7b0);position:relative}
+.aft .book .shot::after{content:"오늘의 1장";position:absolute;left:8px;bottom:8px;background:#fff;padding:2px 6px;font-size:12px}
+.aft .book .line{margin-top:10px;padding:8px 10px;background:#fff;border-radius:4px 14px 14px 14px}
+.aft .stamp{display:inline-block;margin-top:8px;padding:4px 8px;border:2px solid #c0392b;color:#c0392b;border-radius:50%;font-size:12px;font-weight:800;transform:rotate(-8deg)}
+.note{margin:10px 16px 0;color:#5c6a62;font-size:13px}
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>가족 여행 디자인 시안</h1>
+  <p>실제 앱은 그대로 두고, 휴대폰 너비 화면으로 전후를 비교합니다. 샘플 일정만 넣었고 가족 자료는 없습니다. 메뉴의 초록·잡지·포스터·하늘 테마 위에 얹을 수 있는 안입니다.</p>
+  <nav class="toc" id="toc"></nav>
+</header>
+<main id="list"></main>
+<script>
+const items=[
+ {n:1,title:'하루를 잡지 펼침면으로',who:'잡지 편집 디자이너',screen:'일정 탭의 날짜 배너와 하루 일정',risk:'보통',desc:'사진 배너 대신 큰 날짜 숫자와 굵은 제목을 두고, 일정은 기사처럼 선으로 나눕니다.',kind:'mag'},
+ {n:2,title:'날짜 배너를 역 앞 포스터로',who:'일본 그래픽·포스터 디자이너',screen:'일정 탭의 날짜 배너',risk:'보통',desc:'그날 동네 이름을 세로 글씨와 붉은 해로 크게 보여, 포스터 테마와 이어지게 합니다.',kind:'post'},
+ {n:3,title:'오전·오후·저녁으로 나눈 하루',who:'하루 일정 정보 디자이너',screen:'일정 탭의 타임라인',risk:'보통',desc:'긴 일정 목록을 시간대 띠로 나누고, 이동은 점선, 머무는 곳은 카드로 구분합니다.',kind:'band'},
+ {n:4,title:'한국어와 일본어를 한 줄에',who:'한글·일본어 타이포그래피 전문가',screen:'일정 카드와 길 안내',risk:'낮음',desc:'한국어 이름은 굵게, 일본어는 같은 줄 오른쪽에 두어 역 이름을 바로 대조하게 합니다.',kind:'type'},
+ {n:5,title:'1월 도쿄 겨울 색',who:'계절 색 디자이너',screen:'일정 탭 전체',risk:'보통',desc:'기본 초록을 겨울 하늘색과 귤빛 포인트로 바꿔, 1월 도쿄의 차가운 빛에 맞춥니다.',kind:'winter'},
+ {n:6,title:'이동 일정에 역 안내 표지',who:'길찾기·사인 디자이너',screen:'이동 일정 카드',risk:'보통',desc:'전철 노선 색, 출구 번호, 방면을 일정 카드에 표지처럼 붙여 걸으면서도 읽히게 합니다.',kind:'sign'},
+ {n:7,title:'아이들이 보는 다음 할 일',who:'어린이 그림 작가',screen:'일정 탭 위쪽',risk:'보통',desc:'아들과 딸에게는 다음 할 일 하나만 크게 보여 주고, 나머지는 짧은 그림 목록으로 줄입니다.',kind:'kid'},
+ {n:8,title:'밤에 걷는 어두운 화면',who:'야간 화면 디자이너',screen:'일정 탭의 어두운 화면',risk:'낮음',desc:'검정 바탕 대신 밤거리 남색과 노란 시각을 써서, 해 진 뒤 길에서 보기 쉽게 합니다.',kind:'night'},
+ {n:9,title:'엄지가 닿는 아래쪽 단추',who:'한 손 사용 디자이너',screen:'일정 탭 아래쪽',risk:'보통',desc:'다음 일정, 길 안내, 다녀왔어요를 화면 아래 엄지 구역에 고정합니다.',kind:'thumb'},
+ {n:10,title:'하루를 여행 수첩 한 장으로',who:'여행 수첩 디자이너',screen:'하루 한 줄과 오늘의 사진',risk:'보통',desc:'하루 끝에 사진, 한 줄, 도장을 수첩 페이지처럼 모아 그날의 기록으로 남깁니다.',kind:'book'}
+];
+const rows=[
+ ['09:10','아사쿠사로 이동','浅草','긴자선, 약 20분'],
+ ['10:00','센소지','浅草寺','날씨 좋으면 경내를 먼저'],
+ ['12:10','점심','','근처에서 먹기'],
+ ['14:30','스카이트리로 이동','スカイツリー','도보와 전철']
+];
+function before(){return `<div class="bef">
+  <div class="top"><small>1.12 화 · 샘플 여행</small><h3>가족 여행</h3></div>
+  <section class="now"><b>다음 일정 · 18분 뒤</b><h4>센소지</h4><p>10:00부터 · 날씨 좋으면 경내를 먼저</p></section>
+  <section class="ban"><div class="skyline"></div><div><p>2일차, 1.12 화</p><h4>아사쿠사</h4></div></section>
+  <div class="chips"><span>1일차</span><span class="on">2일차</span><span>3일차</span><span>4일차</span></div>
+  <div class="tl">${rows.map(r=>`<div class="rowi"><time>${r[0]}</time><i></i><div><b>${r[1]}</b><small>${r[2]?r[2]+' · ':''}${r[3]}</small></div></div>`).join('')}</div>
+  <p class="note">일정을 누르면 길 안내가 나와요.</p>
+  <nav class="nav"><span class="on">일정</span><span>지도</span><span>챙길 것</span><span>쓴 돈</span></nav>
+</div>`}
+function after(kind){
+  const nav=`<nav class="nav"><span class="on">일정</span><span>지도</span><span>챙길 것</span><span>쓴 돈</span></nav>`;
+  if(kind==='mag')return `<div class="aft"><div class="top"><small>여행 잡지 테마 위에</small></div>
+    <div class="magban"><b>12</b><div><p>TUESDAY · DAY 2</p><h4>아사쿠사</h4><em>浅草 · 오전에 절, 점심 뒤에 강</em></div></div>
+    <div class="magtl">${rows.map(r=>`<article><time>${r[0]}</time><h5>${r[1]}</h5><p>${r[3]}</p></article>`).join('')}</div>${nav}</div>`;
+  if(kind==='post')return `<div class="aft"><div class="top"><small>포스터 테마 위에</small><h3>가족 여행</h3></div>
+    <section class="postban"><i class="sun"></i><div class="vert">浅草</div><div class="cap"><p>2일차 · 1월 12일 화요일</p><h4>아사쿠사</h4></div></section>
+    <div class="tl">${rows.map(r=>`<div class="rowi"><time>${r[0]}</time><i></i><div><b>${r[1]}</b><small>${r[3]}</small></div></div>`).join('')}</div>${nav}</div>`;
+  if(kind==='band')return `<div class="aft"><div class="top"><small>2일차</small><h3>아사쿠사</h3></div>
+    <div class="band"><h5>오전</h5><div class="hop">09:10 긴자선으로 이동</div><div class="stop"><b>10:00 센소지</b><small>浅草寺 · 경내 먼저</small></div></div>
+    <div class="band"><h5>점심</h5><div class="stop"><b>12:10 점심</b><small>근처에서 먹기</small></div></div>
+    <div class="band"><h5>오후</h5><div class="hop">14:30 스카이트리로 이동</div></div>${nav}</div>`;
+  if(kind==='type')return `<div class="aft ty"><div class="top"><small>2일차</small><h3>아사쿠사</h3></div>
+    <div class="tl">${rows.map(r=>`<div class="rowi"><time>${r[0]}</time><i></i><div><div class="pair"><b>${r[1]}</b>${r[2]?`<span lang="ja">${r[2]}</span>`:''}</div><small>${r[3]}</small></div></div>`).join('')}</div>${nav}</div>`;
+  if(kind==='winter')return `<div class="aft winter"><div class="top"><small>1월의 도쿄</small><h3>가족 여행</h3></div>
+    <section class="now"><b>다음 일정 · 18분 뒤</b><h4>센소지</h4><p>바람이 차요. 겉옷을 챙겨요.</p></section>
+    <section class="ban"><div class="skyline"></div><div><p>2일차, 1.12 화 · 4°</p><h4>아사쿠사</h4></div></section>
+    <div class="chips"><span>1일차</span><span class="on">2일차</span><span>3일차</span></div>
+    <div class="tl">${rows.map(r=>`<div class="rowi"><time>${r[0]}</time><i></i><div><b>${r[1]}</b><small>${r[3]}</small></div></div>`).join('')}</div>${nav}</div>`;
+  if(kind==='sign')return `<div class="aft sign"><div class="top"><small>2일차</small><h3>아사쿠사</h3></div>
+    <div class="tl">
+      <div class="rowi move"><time>09:10</time><i></i><div><b>아사쿠사로 이동</b><small>우에노에서 갈아타요</small><span class="badge g">긴자선 G</span><span class="exit">1번 출구</span></div></div>
+      <div class="rowi"><time>10:00</time><i></i><div><b>센소지</b><small>浅草寺</small></div></div>
+      <div class="rowi move"><time>14:30</time><i></i><div><b>스카이트리로 이동</b><small>도보 뒤 도부선</small><span class="badge">도부 스카이트리라인</span></div></div>
+    </div>${nav}</div>`;
+  if(kind==='kid')return `<div class="aft kid"><div class="top"><small>아들·딸 보기</small><h3>오늘은 여기!</h3></div>
+    <div class="big"><span class="face">펭</span><div><small>다음은 10:00</small><h4>센소지 구경</h4><div class="faces"><span class="face">곰</span><span class="face">곰</span><span class="face">펭</span><span class="face">토</span></div></div></div>
+    <div class="mini"><div><span class="face">밥</span><div><b>12:10 점심</b><small>배고프면 여기</small></div></div><div><span class="face">탑</span><div><b>14:30 높은 탑</b><small>스카이트리</small></div></div></div>${nav}</div>`;
+  if(kind==='night')return `<div class="aft nightwalk"><div class="top"><small>밤 9시 · 숙소로</small><h3>가족 여행</h3></div>
+    <section class="now"><b>다음 일정 · 12분 뒤</b><h4>오시아게로 돌아가기</h4><p>막차까지 1시간 40분</p></section>
+    <div class="tl">${[['21:10','숙소로 이동','히비야선'],['21:40','하루 한 줄','오늘 좋았던 일']].map(r=>`<div class="rowi"><time>${r[0]}</time><i></i><div><b>${r[1]}</b><small>${r[2]}</small></div></div>`).join('')}</div>${nav}</div>`;
+  if(kind==='thumb')return `<div class="aft thumb"><div class="top"><small>2일차</small><h3>아사쿠사</h3></div>
+    <section class="now"><b>다음 일정</b><h4>센소지</h4><p>10:00부터</p></section>
+    <div class="tl">${rows.slice(0,3).map(r=>`<div class="rowi"><time>${r[0]}</time><i></i><div><b>${r[1]}</b><small>${r[3]}</small></div></div>`).join('')}</div>
+    <div class="dock"><button type="button">길 안내</button><button type="button" class="q">지도</button><button type="button" class="q">다녀옴</button></div>${nav}</div>`;
+  return `<div class="aft"><div class="top"><small>2일차가 끝나면</small><h3>오늘의 수첩</h3></div>
+    <section class="book"><div class="tape"></div><h4>아사쿠사의 하루</h4><div class="shot"></div>
+    <div class="line"><b>아들</b><div>종이 커서 올려다봤어요.</div></div>
+    <div class="line"><b>딸</b><div>과자 거리가 제일 좋았어요.</div></div>
+    <span class="stamp">浅草</span></section>${nav}</div>`;
+}
+const toc=document.getElementById('toc'), list=document.getElementById('list');
+for(const it of items){
+  toc.insertAdjacentHTML('beforeend',`<a href="#p${it.n}">${it.n}</a>`);
+  list.insertAdjacentHTML('beforeend',`<section class="prop" id="p${it.n}">
+    <h2>${it.n}. ${it.title}</h2>
+    <p class="meta">${it.who} · ${it.screen} · 위험 ${it.risk}</p>
+    <p class="desc">${it.desc}</p>
+    <div class="bar"><button type="button" data-side="before" aria-pressed="true">지금 화면</button><button type="button" data-side="after" aria-pressed="false">바꾼 화면</button></div>
+    <div class="stage"><div class="phone ${it.kind==='night'?'night':''}" data-kind="${it.kind}" data-side="before">${it.kind==='night'?before().replace('class="bef"','class="bef night"'):before()}${after(it.kind)}</div></div>
+  </section>`);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-side]'); if(!b||b.tagName!=='BUTTON')return;
+  const prop=b.closest('.prop'), phone=prop.querySelector('.phone');
+  phone.dataset.side=b.dataset.side;
+  if(phone.dataset.kind==='night') phone.classList.toggle('night', b.dataset.side==='before' || b.dataset.side==='after');
+  if(b.dataset.side==='after' && phone.dataset.kind==='winter') phone.classList.add('winter');
+  if(b.dataset.side==='before') phone.classList.remove('winter');
+  if(b.dataset.side==='after' && phone.dataset.kind==='night'){phone.classList.remove('night'); phone.classList.add('nightwalk'); phone.style.background='#0c1424'; phone.style.color='#f4f1e6'}
+  if(b.dataset.side==='before' && phone.dataset.kind==='night'){phone.classList.add('night'); phone.classList.remove('nightwalk'); phone.style.background=''; phone.style.color=''}
+  for(const x of prop.querySelectorAll('.bar button')) x.setAttribute('aria-pressed', x===b);
+});
+</script>
+</body>
+</html>
